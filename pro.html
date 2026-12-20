@@ -1,0 +1,2105 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>후킹 제목·홍보문구 생성기 PRO | 보들이 AI 실험실</title>
+<meta name="description" content="키워드 하나로 후킹 제목 30종(A/B), 스레드 홍보글 5종, 상세페이지 첫 줄 10종, 해시태그·CTA팩, 키워드 5개 일괄 생성까지 — 보들이 AI 실험실 PRO 웹툴.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#17786B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%2317786B'/%3E%3Ccircle cx='20' cy='20' r='11' fill='%23FFE3BD'/%3E%3Ccircle cx='20' cy='20' r='5' fill='%23E8663C'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAF5EC;
+  --card:#FFFDF9;
+  --cream:#FBF6EE;
+  --ink:#3B2A1E;
+  --muted:#7B6A5A;
+  --faint:#9C8B7A;
+  --teal:#17786B;
+  --teal-dark:#0F5C52;
+  --teal-soft:#E4F1EE;
+  --coral:#E8663C;
+  --coral-dark:#C9502A;
+  --coral-soft:#FCEBE2;
+  --gold:#D9A441;
+  --gold-soft:#FBF0D6;
+  --line:#E8DCCB;
+  --line-soft:#F0E7DA;
+  --shadow:0 14px 40px rgba(59,42,30,.09);
+  --radius:22px;
+  --serif:'Noto Serif KR','MaruBuri','Nanum Myeongjo',Georgia,serif;
+  --sans:'Noto Sans KR',system-ui,-apple-system,'Segoe UI',Roboto,'Malgun Gothic',sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:var(--sans);
+  color:var(--ink);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(900px 480px at 88% -100px, rgba(240,178,120,.22), transparent 62%),
+    radial-gradient(720px 520px at -10% 18%, rgba(23,120,107,.10), transparent 60%),
+    radial-gradient(700px 500px at 105% 68%, rgba(232,102,60,.08), transparent 60%),
+    linear-gradient(180deg,#FBF6EE 0%,#FAF5EC 45%,#F5EEE2 100%);
+  min-height:100vh;
+}
+body.locked{overflow:hidden}
+button{font-family:inherit;cursor:pointer}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* ── top bar ── */
+.topbar{max-width:1060px;margin:0 auto;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{width:34px;height:34px;flex:0 0 auto;border-radius:50%;box-shadow:0 4px 12px rgba(23,120,107,.25)}
+.brand-text{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.brand-text strong{font-family:var(--serif);font-size:16px;font-weight:900;letter-spacing:-.01em}
+.brand-text span{font-size:11px;color:var(--faint);font-weight:500;white-space:nowrap}
+.brand-chip{font-size:11.5px;font-weight:800;color:#fff;background:var(--coral);padding:4px 10px;border-radius:999px;white-space:nowrap;letter-spacing:.02em}
+.lang-toggle{display:flex;background:#F1E8DA;border-radius:999px;padding:3px;gap:2px}
+.lang-btn{border:0;background:transparent;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;color:var(--muted);transition:.15s}
+.lang-btn.active{background:var(--card);color:var(--teal);box-shadow:0 2px 8px rgba(59,42,30,.12)}
+
+/* ── lock screen ── */
+.lock{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:22px;background:
+  radial-gradient(700px 380px at 85% 0%, rgba(232,102,60,.28), transparent 62%),
+  linear-gradient(150deg,#0F5C52,#17786B 55%,#1E8A7B)}
+.lock-card{width:100%;max-width:520px;background:var(--card);border-radius:26px;padding:34px 30px 28px;box-shadow:0 30px 70px rgba(0,0,0,.3);text-align:center}
+.lock-card .logo{width:54px;height:54px;margin:0 auto 12px;display:block}
+.lock-badge{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.05em;color:var(--teal);background:var(--teal-soft);padding:5px 12px;border-radius:999px}
+.lock-card h2{font-family:var(--serif);font-size:26px;font-weight:900;margin:14px 0 8px;letter-spacing:-.01em;word-break:keep-all}
+.lock-lead{margin:0 auto 18px;font-size:14px;color:var(--muted);max-width:420px;word-break:keep-all;line-height:1.65}
+.lock-row{display:flex;gap:9px}
+#codeInput{flex:1;min-width:0;height:54px;border:1.5px solid var(--line);border-radius:15px;background:#FFFCF7;padding:0 16px;font-size:16px;font-weight:700;letter-spacing:.04em;color:var(--ink);outline:none;text-transform:uppercase;transition:.15s}
+#codeInput:focus{border-color:var(--teal);box-shadow:0 0 0 4px rgba(23,120,107,.14)}
+#codeInput::placeholder{color:#B4A595;font-weight:500;letter-spacing:0;text-transform:none}
+#unlockBtn{height:54px;padding:0 20px;border:0;border-radius:15px;background:var(--coral);color:#fff;font-size:15px;font-weight:800;white-space:nowrap;box-shadow:0 8px 20px rgba(232,102,60,.28)}
+#unlockBtn:hover{background:var(--coral-dark)}
+.lock-hint{margin:14px 0 0;font-size:12.5px;color:var(--faint)}
+.lock-err{margin:10px 0 0;font-size:13px;font-weight:700;color:var(--coral-dark);min-height:19px}
+.shake{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+
+/* ── layout ── */
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+
+/* ── hero ── */
+.hero{padding:26px 0 16px}
+.eyebrow{display:inline-flex;align-items:center;font-size:12.5px;font-weight:700;color:var(--teal);background:var(--teal-soft);padding:7px 13px;border-radius:999px;letter-spacing:.01em}
+.hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(34px,5.6vw,56px);line-height:1.16;letter-spacing:-.02em;margin:16px 0 12px;word-break:keep-all}
+.hero h1 em{font-style:normal;color:var(--coral)}
+.hero .lead{margin:0;font-size:16px;color:var(--muted);max-width:720px;line-height:1.72;word-break:keep-all}
+.hero-stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.stat{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.stat::before{content:"✓";color:var(--teal);font-weight:700}
+
+/* ── input panel ── */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin-top:10px}
+.field-label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:8px}
+.kw-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kw-field{position:relative;display:flex;align-items:center}
+.kw-idx{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;background:var(--teal-soft);color:var(--teal);font-family:var(--serif);font-weight:900;font-size:12.5px;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.kw-field.kw-1 .kw-idx{background:var(--coral);color:#fff}
+.kw-input{width:100%;height:54px;border:1.5px solid var(--line);border-radius:15px;background:#FFFCF7;padding:0 14px 0 46px;font-family:var(--serif);font-size:17px;font-weight:700;color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s}
+.kw-input:focus{border-color:var(--teal);box-shadow:0 0 0 4px rgba(23,120,107,.14)}
+.kw-input::placeholder{color:#B4A595;font-weight:500;font-size:14.5px;font-family:var(--sans)}
+.row{margin-top:16px}
+.mini-label{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:7px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:#FFF9F1;color:var(--ink);border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:600;transition:.15s}
+.chip:hover{border-color:var(--teal);color:var(--teal)}
+.chip.active{background:var(--teal);border-color:var(--teal);color:#fff;box-shadow:0 6px 14px rgba(23,120,107,.25)}
+.platform-tip{margin:8px 2px 0;font-size:12.5px;color:var(--faint);min-height:18px}
+#extra{width:100%;height:46px;border:1px dashed var(--line);border-radius:13px;background:transparent;padding:0 14px;font-size:14px;color:var(--ink);outline:none;transition:.15s}
+#extra::placeholder{color:#B4A595}
+#extra:focus{border-style:solid;border-color:var(--teal);background:#FFFCF7}
+.examples{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:14px}
+.examples .mini-label{display:inline;margin:0 2px 0 0}
+.ex-chip{border:0;background:var(--coral-soft);color:var(--coral-dark);font-size:12.5px;font-weight:700;border-radius:999px;padding:6px 11px;transition:.15s}
+.ex-chip:hover{background:#F9DCCF}
+.gen-row{display:flex;gap:10px;align-items:center;margin-top:18px;flex-wrap:wrap}
+.btn-primary{height:56px;padding:0 26px;border:0;border-radius:16px;background:var(--coral);color:#fff;font-size:16px;font-weight:800;white-space:nowrap;box-shadow:0 8px 20px rgba(232,102,60,.28);transition:background .15s,transform .12s}
+.btn-primary:hover{background:var(--coral-dark);transform:translateY(-1px)}
+.btn-primary:active{transform:translateY(0)}
+.batch-note{font-size:12.5px;color:var(--faint);font-weight:600}
+
+/* ── results ── */
+.results{margin-top:34px;scroll-margin-top:14px}
+.result-tabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.rtab{border:1.5px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:9px 15px;font-size:13.5px;font-weight:700;transition:.15s;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rtab:hover{border-color:var(--teal);color:var(--teal)}
+.rtab.active{background:var(--teal);border-color:var(--teal);color:#fff;box-shadow:0 6px 14px rgba(23,120,107,.22)}
+.result-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.time-pill{display:inline-flex;font-size:12px;font-weight:700;color:var(--teal);background:var(--teal-soft);padding:5px 10px;border-radius:999px;margin-bottom:8px}
+.result-head h2{font-family:var(--serif);font-size:28px;margin:0;font-weight:900;letter-spacing:-.01em}
+.head-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn-ghost{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:9px 13px;font-size:13px;font-weight:700;transition:.15s}
+.btn-ghost:hover{border-color:var(--teal);color:var(--teal)}
+.btn-ghost.gold{border-color:#E8CD96;color:#8A6414;background:var(--gold-soft)}
+.btn-teal{border:0;background:var(--teal);color:#fff;border-radius:12px;padding:10px 16px;font-size:13px;font-weight:700;box-shadow:0 6px 16px rgba(23,120,107,.25);transition:.15s}
+.btn-teal:hover{background:var(--teal-dark)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 8px 26px rgba(59,42,30,.06);margin-top:14px}
+.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.card-head h3{font-family:var(--serif);font-size:21px;margin:0 0 3px;font-weight:900;letter-spacing:-.01em}
+.card-sub{margin:0;font-size:12.5px;color:var(--faint)}
+.head-tools{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.btn-copy{border:1px solid var(--line);background:#FFF9F1;border-radius:10px;padding:7px 11px;font-size:12.5px;font-weight:700;color:var(--teal);white-space:nowrap;transition:.12s}
+.btn-copy:hover{background:var(--teal-soft);border-color:#BFDAD5}
+.btn-copy.done{background:var(--teal);color:#fff;border-color:var(--teal)}
+.btn-toggle{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:7px 11px;font-size:12.5px;font-weight:700;color:var(--muted);white-space:nowrap;transition:.12s}
+.btn-toggle.on{background:var(--teal-soft);border-color:#BFDAD5;color:var(--teal)}
+
+.title-list{list-style:none;margin:0;padding:0;counter-reset:tl}
+.title-list li{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:start;padding:12px 6px;border-top:1px dashed var(--line-soft);border-radius:10px;transition:background .12s}
+.title-list li:first-child{border-top:0}
+.title-list li:hover{background:#FBF4E9}
+.t-num{font-family:var(--serif);font-weight:900;color:var(--teal);font-size:15px;opacity:.85;padding-top:22px}
+.t-main{min-width:0}
+.t-tag{display:inline-block;font-size:11px;font-weight:700;color:var(--coral-dark);background:var(--coral-soft);padding:2px 8px;border-radius:999px;margin-bottom:4px;letter-spacing:.01em}
+.t-text{margin:0;font-family:var(--serif);font-size:18px;font-weight:700;line-height:1.45;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere;cursor:pointer}
+.t-alt{margin:5px 0 0;font-size:14px;line-height:1.5;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere;cursor:pointer}
+.t-alt b{display:inline-block;font-size:10.5px;font-weight:800;color:#8A6414;background:var(--gold-soft);border:1px solid #EAD5A3;border-radius:999px;padding:1px 6px;margin-right:5px;vertical-align:1px}
+.t-alt:hover{color:var(--ink)}
+.t-actions{display:flex;flex-direction:column;gap:5px;align-items:flex-end}
+.star-btn{border:1px solid var(--line);background:#FFFDF9;border-radius:10px;padding:5px 9px;font-size:13.5px;line-height:1;color:#C9B79F;transition:.12s}
+.star-btn:hover{border-color:#E8CD96;color:var(--gold)}
+.star-btn.on{background:var(--gold-soft);border-color:#E8CD96;color:var(--gold)}
+
+.grid-2{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}
+.grid-2 .card{margin-top:0}
+.grid-2b{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}
+.grid-2b .card{margin-top:0}
+.copy-block{background:var(--cream);border:1px solid var(--line-soft);border-radius:16px;padding:13px 15px 14px;margin-top:10px}
+.copy-block:first-child{margin-top:0}
+.cb-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.cb-label{font-size:12px;font-weight:700;color:var(--teal);background:var(--teal-soft);padding:3px 9px;border-radius:999px;white-space:nowrap}
+.cb-text{margin:0;white-space:pre-wrap;font-size:14.5px;line-height:1.68;color:#4A382A;word-break:keep-all;overflow-wrap:anywhere}
+.detail-block .cb-text{font-family:var(--serif);font-size:17px;font-weight:700;line-height:1.5;color:var(--ink)}
+.cb-tools{display:flex;gap:6px;align-items:center}
+.tag-cloud{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.htag{font-size:13px;font-weight:700;color:var(--teal);background:var(--teal-soft);border-radius:999px;padding:5px 10px;cursor:pointer;transition:.12s}
+.htag:hover{background:#D2E9E4}
+.cta-list{list-style:none;margin:0;padding:0}
+.cta-list li{display:grid;grid-template-columns:96px 1fr auto;gap:9px;align-items:center;padding:9px 2px;border-top:1px dashed var(--line-soft);font-size:14px;line-height:1.5}
+.cta-list li:first-child{border-top:0}
+.cta-kind{font-size:12px;font-weight:700;color:var(--coral-dark);background:var(--coral-soft);padding:3px 8px;border-radius:999px;text-align:center;white-space:nowrap}
+.cta-text{word-break:keep-all;overflow-wrap:anywhere;cursor:pointer}
+
+/* ── favorites ── */
+.fav-empty{margin:4px 0 0;font-size:13.5px;color:var(--faint)}
+.fav-item{display:grid;grid-template-columns:auto 1fr auto auto;gap:9px;align-items:center;padding:10px 2px;border-top:1px dashed var(--line-soft)}
+.fav-item:first-child{border-top:0}
+.fav-kind{font-size:11px;font-weight:800;color:#8A6414;background:var(--gold-soft);border:1px solid #EAD5A3;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.fav-text{font-size:14px;line-height:1.5;font-weight:600;word-break:keep-all;overflow-wrap:anywhere}
+.fav-kw{font-size:11.5px;color:var(--faint);font-weight:600;margin-right:6px}
+.btn-x{border:1px solid var(--line);background:#FFFDF9;border-radius:9px;width:28px;height:28px;font-size:13px;color:var(--faint);line-height:1}
+.btn-x:hover{border-color:var(--coral);color:var(--coral-dark)}
+
+/* ── batch table ── */
+.table-scroll{max-height:420px;overflow:auto;border:1px solid var(--line-soft);border-radius:14px;margin-top:12px;background:#FFFDF9}
+.batch-table{width:100%;border-collapse:collapse;font-size:13px}
+.batch-table th{position:sticky;top:0;background:#F6EEE1;color:var(--muted);font-weight:700;text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap;z-index:1}
+.batch-table td{padding:8px 10px;border-top:1px dashed var(--line-soft);vertical-align:top;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
+.batch-table tr.bt-row{cursor:pointer}
+.batch-table tr.bt-row:hover{background:#FBF4E9}
+.batch-table tr.bt-row.active{background:var(--teal-soft)}
+.batch-table td.bt-kw{font-weight:800;color:var(--teal);background:#FBF7EF;border-right:1px solid var(--line-soft);vertical-align:top;max-width:120px;line-height:1.4}
+.batch-table td.bt-kw:first-child{white-space:normal}
+.bt-style{color:var(--coral-dark);font-weight:700;white-space:nowrap}
+.bt-a{font-family:var(--serif);font-weight:700;color:var(--ink)}
+.bt-b{color:var(--muted)}
+.table-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+
+/* ── footer ── */
+footer{max-width:1060px;margin:26px auto 0;padding:22px 20px 42px;text-align:center;color:var(--muted);font-size:12.5px}
+.foot-credit{font-family:var(--serif);font-weight:900;font-size:14px;color:var(--teal)}
+.foot-line{margin-top:4px}
+.foot-tag{margin-top:6px;font-family:var(--serif);font-size:13px;color:var(--ink);font-weight:700}
+
+/* ── toast ── */
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);background:#3B2A1E;color:#FFF6E9;font-size:13.5px;font-weight:700;padding:11px 18px;border-radius:999px;box-shadow:0 12px 28px rgba(59,42,30,.3);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:300;max-width:calc(100vw - 32px);text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.pop{animation:pop .3s ease}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+@media(min-width:860px){
+  .grid-2{grid-template-columns:1.08fr .92fr;align-items:start}
+  .grid-2b{grid-template-columns:.8fr 1.2fr;align-items:start}
+}
+@media(max-width:640px){
+  .wrap{padding:0 14px}
+  .topbar{padding:14px 16px}
+  .brand-text span{display:none}
+  .hero{padding:14px 0 12px}
+  .hero .lead{font-size:15px}
+  .panel{padding:16px}
+  .kw-grid{grid-template-columns:1fr}
+  .btn-primary{width:100%}
+  .card{padding:17px}
+  .t-text{font-size:16.5px}
+  .t-alt{font-size:13px}
+  .title-list li{grid-template-columns:26px 1fr auto;gap:8px;padding:10px 2px}
+  .result-head h2{font-size:24px}
+  .cb-text{font-size:14px}
+  .detail-block .cb-text{font-size:16px}
+  .lock-card{padding:26px 18px 22px}
+  .lock-card h2{font-size:22px}
+  .lock-row{flex-direction:column}
+  .cta-list li{grid-template-columns:82px 1fr auto}
+  .fav-item{grid-template-columns:auto 1fr auto}
+  .fav-item .btn-copy{grid-column:2 / span 2;justify-self:start}
+}
+</style>
+</head>
+<body class="locked">
+
+<div id="lockScreen" class="lock" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+  <div class="lock-card">
+    <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#17786B"/><circle cx="20" cy="20" r="11" fill="#FFE3BD"/><circle cx="20" cy="20" r="5" fill="#E8663C"/></svg>
+    <span class="lock-badge" data-i18n="lockBadge">PRO WEB TOOL · 보들이 AI 실험실</span>
+    <h2 id="lockTitle" data-i18n="lockTitle">프로 이용 코드를 입력해 주세요</h2>
+    <p class="lock-lead" data-i18n="lockLead">구매 안내에 적힌 이용 코드를 넣으면 바로 열려요. 링크와 코드는 다른 분과 공유하지 말아 주세요.</p>
+    <div class="lock-row">
+      <input id="codeInput" type="text" maxlength="40" autocomplete="off" spellcheck="false" autocapitalize="characters" aria-label="Access code" data-i18n-ph="lockPh" placeholder="이용 코드">
+      <button type="button" id="unlockBtn" data-i18n="lockBtn">잠금 해제 →</button>
+    </div>
+    <p class="lock-hint" data-i18n="lockHint">처음 한 번만 입력하면 이 브라우저에서 계속 열려요.</p>
+    <p class="lock-err" id="lockErr" role="alert"></p>
+  </div>
+</div>
+
+<header class="topbar">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#17786B"/><circle cx="20" cy="20" r="11" fill="#FFE3BD"/><circle cx="20" cy="20" r="5" fill="#E8663C"/></svg>
+    <div class="brand-text">
+      <strong data-i18n="brandName">보들이 AI 실험실</strong>
+      <span data-i18n="topTag">0원부터 시작하는 보들이의 AI 실험실</span>
+    </div>
+    <span class="brand-chip" data-i18n="brandChip">PRO 웹툴</span>
+  </div>
+  <div class="lang-toggle" role="group" aria-label="Language / 언어">
+    <button type="button" class="lang-btn active" data-lang="ko">한국어</button>
+    <button type="button" class="lang-btn" data-lang="en">EN</button>
+  </div>
+</header>
+
+<main class="wrap" id="app" hidden>
+
+  <section class="hero">
+    <span class="eyebrow" data-i18n="heroEyebrow">● PRO · 스타일 30종 · 키워드 5개 일괄 · 클린 복사</span>
+    <h1 data-i18n="heroTitle">후킹 문구 생성기 <em>PRO</em></h1>
+    <p class="lead" data-i18n="heroLead">키워드 하나로 후킹 제목 30종(A/B), 스레드 홍보글 5종, 상세페이지 첫 줄 10종, 해시태그·CTA팩까지 — 크레딧 없이 깔끔하게 복사해 바로 발행하세요.</p>
+    <div class="hero-stats">
+      <span class="stat" data-i18n="stat1">제목 스타일 30종</span>
+      <span class="stat" data-i18n="stat2">스레드 홍보글 5종</span>
+      <span class="stat" data-i18n="stat3">상세 첫 줄 10종</span>
+      <span class="stat" data-i18n="stat4">키워드 5개 일괄</span>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="kwLabel">
+    <label class="field-label" id="kwLabel" data-i18n="kwLabel">키워드 (최대 5개 · 첫 번째는 필수)</label>
+    <div class="kw-grid" id="kwGrid"></div>
+    <div class="row">
+      <span class="mini-label" data-i18n="platformLabel">어디에 쓸까요?</span>
+      <div class="chips" id="platformChips" role="group" aria-label="Platform"></div>
+      <p class="platform-tip" id="platformTip"></p>
+    </div>
+    <div class="row">
+      <label class="sr-only" for="extra" data-i18n="extraLabel">선택 입력 · 타깃이나 강조점</label>
+      <input id="extra" type="text" maxlength="60" autocomplete="off" data-i18n-ph="extraPh" placeholder="선택 · 타깃이나 강조점 한 마디 (예: 20대 직장인 · 3분 완성)">
+    </div>
+    <div class="examples">
+      <span class="mini-label" data-i18n="examplesLabel">예시 키워드</span>
+      <span class="chips" id="exampleChips"></span>
+    </div>
+    <div class="gen-row">
+      <button type="button" id="genBtn" class="btn-primary" data-i18n="genBtn">후킹 문구 30종 생성 →</button>
+      <span class="batch-note" id="batchNote"></span>
+    </div>
+  </section>
+
+  <section class="results" id="results">
+    <div class="result-tabs" id="resultTabs" role="tablist" aria-label="Keyword results"></div>
+    <div class="result-head">
+      <div>
+        <span class="time-pill" id="genTime"></span>
+        <h2 data-i18n="resultsTitle">생성 결과</h2>
+      </div>
+      <div class="head-actions">
+        <button type="button" class="btn-ghost" id="rerollBtn" data-i18n="rerollBtn">🎲 다시 뽑기</button>
+        <button type="button" class="btn-ghost" id="shareBtn" data-i18n="shareBtn">공유</button>
+        <button type="button" class="btn-ghost gold" id="favJumpBtn" data-i18n="favBtn">⭐ 즐겨찾기</button>
+        <button type="button" class="btn-teal" id="copyAllBtn" data-i18n="copyAllBtn">전체 복사 (클린)</button>
+      </div>
+    </div>
+
+    <article class="card" id="titlesCard">
+      <div class="card-head">
+        <div>
+          <h3 data-i18n="titlesHeading">후킹 제목 30선</h3>
+          <p class="card-sub" id="titlesSub"></p>
+        </div>
+        <div class="head-tools">
+          <button type="button" class="btn-toggle on" id="abToggleBtn" aria-pressed="true" data-i18n="abOn">A/B 함께 보기</button>
+          <button type="button" class="btn-copy" id="copyTitlesBtn" data-i18n="copy30Btn">30개 복사</button>
+        </div>
+      </div>
+      <ol class="title-list" id="titleList"></ol>
+    </article>
+
+    <div class="grid-2">
+      <article class="card" id="threadsCard">
+        <div class="card-head">
+          <div>
+            <h3 data-i18n="threadsHeading">스레드 홍보글 5종</h3>
+            <p class="card-sub" data-i18n="threadsSub">그대로 붙여넣어도 되는 5가지 버전 (복사 시 크레딧 없음)</p>
+          </div>
+        </div>
+        <div id="threadList"></div>
+      </article>
+      <article class="card" id="detailCard">
+        <div class="card-head">
+          <div>
+            <h3 data-i18n="detailHeading">상세페이지 첫 줄 카피 10종</h3>
+            <p class="card-sub" data-i18n="detailSub">첫 문장에서 시선을 잡는 10가지 버전</p>
+          </div>
+        </div>
+        <div id="detailList"></div>
+      </article>
+    </div>
+
+    <div class="grid-2b">
+      <article class="card" id="hashtagCard">
+        <div class="card-head">
+          <div>
+            <h3 data-i18n="hashtagHeading">해시태그 팩</h3>
+            <p class="card-sub" data-i18n="hashtagSub">키워드에 맞춰 자동으로 만든 해시태그 10개</p>
+          </div>
+          <button type="button" class="btn-copy" id="copyHashtagsBtn" data-i18n="copyBtn">복사</button>
+        </div>
+        <div class="tag-cloud" id="hashtagBox"></div>
+      </article>
+      <article class="card" id="ctaCard">
+        <div class="card-head">
+          <div>
+            <h3 data-i18n="ctaHeading">CTA 문장 팩</h3>
+            <p class="card-sub" data-i18n="ctaSub">마지막 한 줄로 반응을 부르는 6가지 문장</p>
+          </div>
+        </div>
+        <ul class="cta-list" id="ctaList"></ul>
+      </article>
+    </div>
+
+    <article class="card" id="favCard">
+      <div class="card-head">
+        <div>
+          <h3 id="favHeading">⭐ 즐겨찾기 (0)</h3>
+          <p class="card-sub" data-i18n="favSub">마음에 든 문장은 ★를 눌러 모아 두고 한 번에 복사하세요 (이 브라우저에 저장)</p>
+        </div>
+        <div class="head-tools">
+          <button type="button" class="btn-copy" id="favCopyAllBtn" data-i18n="favCopyAll">즐겨찾기 전체 복사</button>
+          <button type="button" class="btn-copy" id="favClearBtn" data-i18n="favClear">비우기</button>
+        </div>
+      </div>
+      <div id="favList"></div>
+    </article>
+
+    <article class="card" id="batchCard">
+      <div class="card-head">
+        <div>
+          <h3 data-i18n="batchHeading">키워드 5개 일괄 결과 표</h3>
+          <p class="card-sub" data-i18n="batchSub">행을 누르면 해당 키워드 결과 탭으로 이동해요 · TSV·CSV로 스프레드시트에 바로 붙여넣기</p>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table class="batch-table" id="batchTable">
+          <thead>
+            <tr>
+              <th data-i18n="thKeyword">키워드</th>
+              <th data-i18n="thStyle">스타일</th>
+              <th data-i18n="thA">제목 A</th>
+              <th data-i18n="thB">제목 B</th>
+            </tr>
+          </thead>
+          <tbody id="batchBody"></tbody>
+        </table>
+      </div>
+      <div class="table-actions">
+        <button type="button" class="btn-ghost" id="tsvBtn" data-i18n="tsvBtn">TSV 복사</button>
+        <button type="button" class="btn-ghost" id="csvBtn" data-i18n="csvBtn">CSV 복사</button>
+      </div>
+    </article>
+  </section>
+
+</main>
+
+<footer id="foot">
+  <div class="foot-credit" data-i18n="footerCredit">보들이 AI 실험실 · 후킹 문구 생성기 PRO</div>
+  <div class="foot-line" data-i18n="footerLine">PRO 이용자 전용 · 결과 복사물에는 크레딧이 들어가지 않아요</div>
+  <div class="foot-tag" data-i18n="footerTag">천천히, 오래 같이 가요.</div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="text-align:center;padding:20px">이 웹툴은 자바스크립트가 필요해요. 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+
+<script>
+(function(){
+  'use strict';
+
+  // ── PRO access code (obfuscated; normalized compare) ──
+  var CODE_OBF = 'GBUeHw8IE3cKCBV3bmNoag=='; // 'BODEURI-PRO-4920' — 이용 안내 PDF와 동일
+  var UNLOCK_STORE = 'bodeuri_pro_unlock_v1';
+  var FAV_STORE = 'bodeuri_pro_favs_v1';
+
+  var DEFAULT_KW = { ko: '다이어트 도시락', en: 'AI Ebook' };
+  var MAX_KW = 5;
+
+  // ───────────────────────── i18n ─────────────────────────
+  var I18N = {
+    ko: {
+      docTitle: '후킹 제목·홍보문구 생성기 PRO | 보들이 AI 실험실',
+      lockBadge: 'PRO WEB TOOL · 보들이 AI 실험실',
+      lockTitle: '프로 이용 코드를 입력해 주세요',
+      lockLead: '구매 안내에 적힌 이용 코드를 넣으면 바로 열려요. 링크와 코드는 다른 분과 공유하지 말아 주세요.',
+      lockPh: '이용 코드',
+      lockBtn: '잠금 해제 →',
+      lockHint: '처음 한 번만 입력하면 이 브라우저에서 계속 열려요.',
+      lockErr: '코드가 맞지 않아요. 다시 확인해 주세요.',
+      toastUnlocked: '잠금 해제 완료! 프로 웹툴을 시작합니다.',
+      brandName: '보들이 AI 실험실',
+      topTag: '0원부터 시작하는 보들이의 AI 실험실',
+      brandChip: 'PRO 웹툴',
+      heroEyebrow: '● PRO · 스타일 30종 · 키워드 5개 일괄 · 클린 복사',
+      heroTitle: '후킹 문구 생성기 <em>PRO</em>',
+      heroLead: '키워드 하나로 후킹 제목 30종(A/B), 스레드 홍보글 5종, 상세페이지 첫 줄 10종, 해시태그·CTA팩까지 — 크레딧 없이 깔끔하게 복사해 바로 발행하세요.',
+      stat1: '제목 스타일 30종',
+      stat2: '스레드 홍보글 5종',
+      stat3: '상세 첫 줄 10종',
+      stat4: '키워드 5개 일괄',
+      kwLabel: '키워드 (최대 5개 · 첫 번째는 필수)',
+      kwPh: '예: 다이어트 도시락',
+      kwPhOpt: '키워드 {n} (선택)',
+      platformLabel: '어디에 쓸까요?',
+      extraLabel: '선택 입력 · 타깃이나 강조점',
+      extraPh: '선택 · 타깃이나 강조점 한 마디 (예: 20대 직장인 · 3분 완성)',
+      examplesLabel: '예시 키워드',
+      genBtn: '후킹 문구 30종 생성 →',
+      batchNoteTpl: '입력한 키워드 {n}개를 한 번에 생성해요',
+      batchNoteOne: '키워드를 넣고 버튼을 누르면 바로 30종이 나와요',
+      timeTpl: '실제 {t}초 만에 완성 · 키워드 {n}개',
+      resultsTitle: '생성 결과',
+      rerollBtn: '🎲 다시 뽑기',
+      shareBtn: '공유',
+      favBtn: '⭐ 즐겨찾기',
+      copyAllBtn: '전체 복사 (클린)',
+      titlesHeading: '후킹 제목 30선',
+      titlesSubTpl: '{platform}에 맞춘 30가지 스타일 · 각 스타일 A/B 변형',
+      copy30Btn: '30개 복사',
+      abOn: 'A/B 함께 보기',
+      abOff: 'A만 보기',
+      threadsHeading: '스레드 홍보글 5종',
+      threadsSub: '그대로 붙여넣어도 되는 5가지 버전 (복사 시 크레딧 없음)',
+      detailHeading: '상세페이지 첫 줄 카피 10종',
+      detailSub: '첫 문장에서 시선을 잡는 10가지 버전',
+      hashtagHeading: '해시태그 팩',
+      hashtagSub: '키워드에 맞춰 자동으로 만든 해시태그 10개',
+      ctaHeading: 'CTA 문장 팩',
+      ctaSub: '마지막 한 줄로 반응을 부르는 6가지 문장',
+      copyBtn: '복사',
+      copiedBtn: '복사됨 ✓',
+      copyHint: '클릭하면 복사돼요',
+      favHeadingTpl: '⭐ 즐겨찾기 ({n})',
+      favSub: '마음에 든 문장은 ★를 눌러 모아 두고 한 번에 복사하세요 (이 브라우저에 저장)',
+      favCopyAll: '즐겨찾기 전체 복사',
+      favClear: '비우기',
+      favEmpty: '아직 저장한 문장이 없어요. 결과 옆 ★를 누르면 여기에 모여요.',
+      batchHeading: '키워드 5개 일괄 결과 표',
+      batchSub: '행을 누르면 해당 키워드 결과 탭으로 이동해요 · TSV·CSV로 스프레드시트에 바로 붙여넣기',
+      thKeyword: '키워드', thStyle: '스타일', thA: '제목 A', thB: '제목 B',
+      tsvBtn: 'TSV 복사', csvBtn: 'CSV 복사',
+      footerCredit: '보들이 AI 실험실 · 후킹 문구 생성기 PRO',
+      footerLine: 'PRO 이용자 전용 · 결과 복사물에는 크레딧이 들어가지 않아요',
+      footerTag: '천천히, 오래 같이 가요.',
+      toastNeedKw: '키워드를 먼저 입력해 주세요',
+      toastCopied: '복사됐어요!',
+      toastTitlesCopied: '제목 30개를 복사했어요!',
+      toastAllCopied: '전체 결과를 클린 복사했어요!',
+      toastShare: '공유 링크를 복사했어요!',
+      toastTsv: 'TSV 표를 복사했어요! (시트에 붙여넣기)',
+      toastCsv: 'CSV를 복사했어요!',
+      toastFavAdded: '즐겨찾기에 저장했어요 ⭐',
+      toastFavRemoved: '즐겨찾기에서 뺐어요',
+      toastFavCopied: '즐겨찾기를 복사했어요!',
+      toastFavEmpty: '복사할 즐겨찾기가 없어요',
+      toastFavCleared: '즐겨찾기를 비웠어요',
+      shareText: '키워드 하나로 후킹 제목 30종 뽑았어요 — {kw} · 보들이 AI 실험실 PRO',
+      copyAllHeader: '[{kw} · {platform}]',
+      copyAllTitles: '■ 후킹 제목 30선 (A / B)',
+      copyAllThreads: '■ 스레드 홍보글 5종',
+      copyAllDetails: '■ 상세페이지 첫 줄 카피 10종',
+      copyAllHashtags: '■ 해시태그 팩',
+      copyAllCtas: '■ CTA 문장 팩',
+      extraPrefix: '✳︎ 이런 분께 특히 잘 맞아요: ',
+      favKindTitle: '제목', favKindThread: '스레드', favKindDetail: '상세 첫 줄', favKindCta: 'CTA',
+      favCopyHeader: '⭐ 즐겨찾기 모음 (보들이 AI 실험실 PRO)'
+    },
+    en: {
+      docTitle: 'Hook Title & Promo Copy Generator PRO | Bodeuri AI Lab',
+      lockBadge: 'PRO WEB TOOL · Bodeuri AI Lab',
+      lockTitle: 'Enter your PRO access code',
+      lockLead: 'Enter the access code from your purchase guide to open the tool. Please do not share the link or code with others.',
+      lockPh: 'Access code',
+      lockBtn: 'Unlock →',
+      lockHint: 'You only enter it once on this browser.',
+      lockErr: "That code doesn't match. Please check it again.",
+      toastUnlocked: 'Unlocked! Starting the PRO web tool.',
+      brandName: 'Bodeuri AI Lab',
+      topTag: "Bodeuri's AI Lab · Starting from ₩0",
+      brandChip: 'PRO Tool',
+      heroEyebrow: '● PRO · 30 styles · 5 keywords at once · clean copy',
+      heroTitle: 'Hook Copy Generator <em>PRO</em>',
+      heroLead: 'One keyword gives you 30 hook titles (A/B), 5 Threads promo posts, 10 product-page first lines, and hashtag + CTA packs — copy clean with no credit, ready to publish.',
+      stat1: '30 title styles',
+      stat2: '5 Threads posts',
+      stat3: '10 detail hooks',
+      stat4: '5 keywords in bulk',
+      kwLabel: 'Keywords (up to 5 · the first one is required)',
+      kwPh: 'e.g. AI Ebook',
+      kwPhOpt: 'Keyword {n} (optional)',
+      platformLabel: 'Where will you use it?',
+      extraLabel: 'Optional · target or selling point',
+      extraPh: 'Optional · one line on target or selling point (e.g. busy office workers, ready in 3 min)',
+      examplesLabel: 'Example keywords',
+      genBtn: 'Generate 30 hook titles →',
+      batchNoteTpl: 'Generate {n} keywords at once',
+      batchNoteOne: 'Type a keyword and press the button to get 30 titles instantly',
+      timeTpl: 'Done in {t}s · {n} keyword(s)',
+      resultsTitle: 'Your results',
+      rerollBtn: '🎲 Re-roll',
+      shareBtn: 'Share',
+      favBtn: '⭐ Favorites',
+      copyAllBtn: 'Copy all (clean)',
+      titlesHeading: '30 Hook Titles',
+      titlesSubTpl: '30 styles tuned for {platform} · A/B variants for every style',
+      copy30Btn: 'Copy all 30',
+      abOn: 'Show A/B',
+      abOff: 'Show A only',
+      threadsHeading: '5 Threads Promo Posts',
+      threadsSub: '5 versions you can paste as-is (no credit when copied)',
+      detailHeading: '10 Product Page First-Line Hooks',
+      detailSub: '10 versions that stop the scroll on the first line',
+      hashtagHeading: 'Hashtag Pack',
+      hashtagSub: '10 hashtags generated for your keyword',
+      ctaHeading: 'CTA Sentence Pack',
+      ctaSub: '6 closing lines that invite a response',
+      copyBtn: 'Copy',
+      copiedBtn: 'Copied ✓',
+      copyHint: 'Click to copy',
+      favHeadingTpl: '⭐ Favorites ({n})',
+      favSub: 'Tap ★ on the lines you like and copy them all at once (saved in this browser)',
+      favCopyAll: 'Copy all favorites',
+      favClear: 'Clear',
+      favEmpty: 'Nothing saved yet. Tap ★ next to a result and it lands here.',
+      batchHeading: '5-Keyword Batch Table',
+      batchSub: 'Click a row to jump to that keyword tab · paste into a spreadsheet with TSV/CSV',
+      thKeyword: 'Keyword', thStyle: 'Style', thA: 'Title A', thB: 'Title B',
+      tsvBtn: 'Copy TSV', csvBtn: 'Copy CSV',
+      footerCredit: 'Bodeuri AI Lab · Hook Copy Generator PRO',
+      footerLine: 'For PRO users · results copy clean with no credit',
+      footerTag: 'Slowly, together, for a long time.',
+      toastNeedKw: 'Please enter a keyword first',
+      toastCopied: 'Copied!',
+      toastTitlesCopied: 'Copied all 30 titles!',
+      toastAllCopied: 'Copied the full result, clean!',
+      toastShare: 'Share link copied!',
+      toastTsv: 'TSV table copied! (paste into a sheet)',
+      toastCsv: 'CSV copied!',
+      toastFavAdded: 'Saved to favorites ⭐',
+      toastFavRemoved: 'Removed from favorites',
+      toastFavCopied: 'Favorites copied!',
+      toastFavEmpty: 'No favorites to copy',
+      toastFavCleared: 'Favorites cleared',
+      shareText: 'Got 30 hook titles from one keyword — {kw} · Bodeuri AI Lab PRO',
+      copyAllHeader: '[{kw} · {platform}]',
+      copyAllTitles: '■ 30 Hook Titles (A / B)',
+      copyAllThreads: '■ 5 Threads Promo Posts',
+      copyAllDetails: '■ 10 Product Page First-Line Hooks',
+      copyAllHashtags: '■ Hashtag Pack',
+      copyAllCtas: '■ CTA Sentence Pack',
+      extraPrefix: '✳︎ Especially good for: ',
+      favKindTitle: 'Title', favKindThread: 'Threads', favKindDetail: 'Detail hook', favKindCta: 'CTA',
+      favCopyHeader: '⭐ Favorites (Bodeuri AI Lab PRO)'
+    }
+  };
+
+  var PLATFORMS = {
+    yt: { ko: '유튜브 · 쇼츠', en: 'YouTube · Shorts', tip: { ko: '썸네일과 함께 보여 주세요. 첫 10초의 궁금증을 남기는 제목이에요.', en: 'Pair with your thumbnail — these leave a curiosity gap for the first 10 seconds.' } },
+    blog: { ko: '블로그 · 티스토리', en: 'Blog · Tistory', tip: { ko: '검색으로 들어온 분이 끝까지 읽도록 정보와 약속을 앞세웠어요.', en: 'Built for search visitors — info first, so they keep reading.' } },
+    threads: { ko: '스레드 · 인스타', en: 'Threads · Instagram', tip: { ko: '짧고 솔직하게 말 거는 제목이 잘 통해요. 첫 줄은 한 문장으로.', en: 'Short, honest, and conversational works best here. Keep the first line to one sentence.' } },
+    store: { ko: '스마트스토어 · 쿠팡', en: 'SmartStore · Coupang', tip: { ko: '혜택과 구매 이유가 먼저 보이도록 만들었어요.', en: 'Benefit first — make the reason to buy obvious.' } }
+  };
+
+  var EXAMPLES = {
+    ko: ['다이어트 도시락', 'AI 전자책', '제주 감성숙소', '강아지 간식'],
+    en: ['AI Ebook', 'Diet Lunchbox', 'Cozy Cabin Stay', 'Dog Treats']
+  };
+  // ───────────────────────── TITLE STYLES — 30 styles × 4 variants (PRO) ─────────────────────────
+  // {K} keyword · {K_은/이/을/과/로} particle · {N} number · {D} days · {X} target (extra) · p: platform fit
+  var TITLE_STYLES = {
+    ko: [
+      { id:'curiosity', label:'호기심 갭', templates:[
+        { t:'{K}, 아무도 안 알려준 {N}가지', p:['blog','store'] },
+        { t:'{K_이} 왜 다를까? 직접 확인해 봤어요', p:['yt','threads'] },
+        { t:'{K} 하나로 끝낸 이유', p:['store','yt'] },
+        { t:'{K}, 다들 모르는 이야기', p:['threads','blog'] }
+      ]},
+      { id:'numbers', label:'숫자 기록', templates:[
+        { t:'{K} {D}일 써보고 남은 건 {N}가지', p:['blog','yt'] },
+        { t:'{K} {D}일 기록을 공개합니다', p:['threads','yt'] },
+        { t:'{K}, {N}가지 숫자로 정리했어요', p:['blog','store'] },
+        { t:'{K} {N}번 써보고 알게 된 것', p:['store','threads'] }
+      ]},
+      { id:'shock', label:'숫자 충격', templates:[
+        { t:'{K}, 10명 중 {N}명은 모릅니다', p:['yt','threads'] },
+        { t:'{K} 하나로 {N}만 원 아낀 방법', p:['store','blog'] },
+        { t:'{N}분이면 끝나는 {K}, 진짜예요?', p:['yt','store'] },
+        { t:'{K_을} {N}배 더 잘 고르는 법', p:['blog','threads'] }
+      ]},
+      { id:'question', label:'질문형', templates:[
+        { t:'{K}, 정말 괜찮을까요?', p:['threads','yt'] },
+        { t:'{K} 뭐가 좋을까? {N}가지 비교해 봤어요', p:['blog','yt'] },
+        { t:'{K}, 지금 시작해도 될까요?', p:['yt','threads'] },
+        { t:'{K} 초보라면? 먼저 이 {N}가지를 보세요', p:['blog','store'] }
+      ]},
+      { id:'warning', label:'경고형', templates:[
+        { t:'{K}, 이렇게 고르면 후회해요 (실수 {N}가지)', p:['store','blog'] },
+        { t:'{K} 고민 중이라면 잠깐만 멈춰 주세요', p:['threads','yt'] },
+        { t:'이것만은 사지 마세요 — {K} {N}가지 주의점', p:['store','yt'] },
+        { t:'{K} 시작 전에 꼭 읽어야 할 {N}가지', p:['blog','threads'] }
+      ]},
+      { id:'contrast', label:'비교·반전', templates:[
+        { t:'{K} vs 비싼 제품, {D}일 써보니 결론은', p:['store','blog'] },
+        { t:'{K}, 싼 게 아니었어요', p:['threads','store'] },
+        { t:'{K} 비교해 봤어요: {N}가지 중 결론은 이것', p:['yt','blog'] },
+        { t:'{K} 전과 후, {N}가지가 달라졌어요', p:['yt','threads'] }
+      ]},
+      { id:'review', label:'솔직 후기', templates:[
+        { t:'{K} {D}일 솔직 후기 (좋은 점·아쉬운 점)', p:['blog','store'] },
+        { t:'{K} 써보고 현실적으로 느낀 점', p:['threads','blog'] },
+        { t:'제가 {K_을} 고른 진짜 이유', p:['yt','threads'] },
+        { t:'{K} 해보고 달라진 점 {N}가지', p:['yt','blog'] }
+      ]},
+      { id:'secret', label:'꿀팁·비밀', templates:[
+        { t:'{K} 잘 아는 사람만 하는 {N}가지', p:['blog','threads'] },
+        { t:'{K} 고를 때 꼭 알아야 할 꿀팁 {N}개', p:['yt','blog'] },
+        { t:'{K}, 이거 모르면 손해예요', p:['store','threads'] },
+        { t:'아직도 {K} 이렇게 고르세요? 꿀팁 {N}가지', p:['store','blog'] }
+      ]},
+      { id:'listicle', label:'리스트·총정리', templates:[
+        { t:'{K} 총정리: 초보가 먼저 보는 {N}가지', p:['blog','yt'] },
+        { t:'{K} {N}가지 추천 (2026년 기준)', p:['blog','store'] },
+        { t:'{K} 한눈에 정리해 드려요', p:['blog','threads'] },
+        { t:'{K} 고를 때 체크리스트 {N}가지', p:['store','blog'] }
+      ]},
+      { id:'benefit', label:'혜택 직격', templates:[
+        { t:'{K}, 이걸로 고민 끝내세요', p:['store','threads'] },
+        { t:'{K} 하나면 충분했어요', p:['store','threads'] },
+        { t:'{K}, 지금 시작해도 늦지 않아요', p:['yt','blog'] },
+        { t:'{K_로} 바꾸고 달라진 {N}가지', p:['yt','blog'] }
+      ]},
+      { id:'relatable', label:'공감 한마디', templates:[
+        { t:'{K} 찾다가 이걸 발견했어요', p:['threads','store'] },
+        { t:'{K} 고민하던 분들께 (솔직한 이야기)', p:['threads','blog'] },
+        { t:'{K} 시작하고 바뀐 건 딱 하나', p:['threads','yt'] },
+        { t:'{K} 때문에 고민했다면, 이 글을 보세요', p:['blog','threads'] }
+      ]},
+      { id:'confession', label:'고백형', templates:[
+        { t:'솔직히 말하면, {K_은} 이게 전부였어요', p:['threads','blog'] },
+        { t:'고백합니다. {K} {D}일 해보고 느낀 점', p:['threads','yt'] },
+        { t:'아무에게도 말 안 했는데, {K} 이렇게 썼어요', p:['threads','store'] },
+        { t:'내돈내산 {K}, 솔직히 말씀드립니다', p:['store','blog'] }
+      ]},
+      { id:'pov', label:'POV·상황극', templates:[
+        { t:'POV: {K_을} 처음 써보는 순간', p:['yt','threads'] },
+        { t:'출근길에 {K} 생각만 하던 당신에게', p:['threads','yt'] },
+        { t:'친구가 {K} 추천해 달라고 할 때 해줄 말 {N}가지', p:['threads','blog'] },
+        { t:'{K} 검색하다가 3시간 날린 사람의 후기', p:['threads','store'] }
+      ]},
+      { id:'hook3', label:'3초 훅', templates:[
+        { t:'3초만 주세요. {K} 고르는 기준이 바뀝니다', p:['yt','threads'] },
+        { t:'잠깐, {K} 그렇게 사면 손해예요', p:['yt','store'] },
+        { t:'{K}, 딱 한 줄로 정리해 드립니다', p:['threads','blog'] },
+        { t:'스크롤 멈추세요. {K} 이야기 {N}가지입니다', p:['yt','blog'] }
+      ]},
+      { id:'trend', label:'시즌·트렌드', templates:[
+        { t:'2026년 {K}, 지금이 가장 좋은 타이밍이에요', p:['blog','store'] },
+        { t:'요즘 다들 {K} 찾는 이유 {N}가지', p:['threads','yt'] },
+        { t:'올해 마지막 {K} 고르기 가이드', p:['blog','store'] },
+        { t:'{K} 트렌드, {N}가지만 알면 됩니다', p:['yt','blog'] }
+      ]},
+      { id:'beginner', label:'초보 탈출', templates:[
+        { t:'{K} 처음이라면? 이 {N}가지만 기억하세요', p:['blog','yt'] },
+        { t:'{K} 초보가 가장 많이 하는 실수', p:['threads','store'] },
+        { t:'왕초보도 오늘 바로 하는 {K} {N}단계', p:['yt','blog'] },
+        { t:'{K} 시작 전 5분만 투자하세요', p:['threads','store'] }
+      ]},
+      { id:'value', label:'가격·가성비', templates:[
+        { t:'{K}, 가격만 보고 고르면 안 되는 이유', p:['store','threads'] },
+        { t:'{K} 가성비 비교: {N}가지 중 승자는', p:['store','blog'] },
+        { t:'{K_을} 비싸게 사지 않는 {N}가지 방법', p:['store','yt'] },
+        { t:'{K} 한 번만 제대로 사는 법', p:['store','blog'] }
+      ]},
+      { id:'mistake', label:'실패담', templates:[
+        { t:'{K} {N}번 실패하고 알게 된 것들', p:['blog','yt'] },
+        { t:'제가 {K}에서 돈 날린 이야기 (다들 피하세요)', p:['threads','yt'] },
+        { t:'{K} 실패한 이유, 딱 {N}가지였어요', p:['blog','threads'] },
+        { t:'{K} 이렇게 했다가 후회했습니다', p:['store','threads'] }
+      ]},
+      { id:'howto', label:'방법·단계', templates:[
+        { t:'{K} {N}단계로 끝내는 방법', p:['blog','yt'] },
+        { t:'{K_을} 처음부터 제대로 하는 순서', p:['blog','store'] },
+        { t:'누구나 따라 하는 {K} {N}단계 가이드', p:['yt','blog'] },
+        { t:'{K} 하는 법, 1분 만에 정리해 드려요', p:['threads','yt'] }
+      ]},
+      { id:'beforeafter', label:'전/후 변화', templates:[
+        { t:'{K} 쓰기 전과 후, {N}가지가 달라졌어요', p:['yt','threads'] },
+        { t:'{K} 시작 전에 꼭 보세요 (변화 정리)', p:['blog','threads'] },
+        { t:'{K} {D}일 전과 후를 비교해 봤어요', p:['blog','yt'] },
+        { t:'{K} 하나로 바뀐 일상 {N}가지', p:['threads','store'] }
+      ]},
+      { id:'authority', label:'근거·전문가', templates:[
+        { t:'전문가가 {K} 고를 때 꼭 보는 {N}가지', p:['blog','store'] },
+        { t:'{K}, 기준부터 따져 봤습니다', p:['blog','yt'] },
+        { t:'{K} 고르는 기준 {N}가지 (정리본)', p:['store','blog'] },
+        { t:'데이터로 본 {K} 선택 가이드', p:['blog','threads'] }
+      ]},
+      { id:'myth', label:'오해 깨기', templates:[
+        { t:'{K}에 대한 흔한 오해 {N}가지', p:['blog','yt'] },
+        { t:'{K}, 다들 이렇게 생각하는데 아니에요', p:['threads','yt'] },
+        { t:'사실 {K_은} 이렇습니다', p:['threads','blog'] },
+        { t:'{K} 초보가 꼭 아셔야 할 진짜 이야기', p:['store','threads'] }
+      ]},
+      { id:'checklist', label:'체크리스트', templates:[
+        { t:'{K} 구매 전 체크리스트 {N}항목', p:['store','blog'] },
+        { t:'{K} 고르기 전에 이것만 체크하세요', p:['threads','store'] },
+        { t:'{K} 시작 전 최종 점검표', p:['blog','store'] },
+        { t:'저장해 두면 좋은 {K} 체크리스트', p:['threads','yt'] }
+      ]},
+      { id:'shortcut', label:'지름길', templates:[
+        { t:'{K} 10분 만에 끝내는 지름길', p:['yt','threads'] },
+        { t:'{K}, 이것만 알면 반나절 아껴요', p:['threads','store'] },
+        { t:'{K} 고민을 3초로 줄이는 방법', p:['store','yt'] },
+        { t:'{K} 초보가 시간 아끼는 {N}가지 꿀팁', p:['blog','yt'] }
+      ]},
+      { id:'story', label:'짧은 스토리', templates:[
+        { t:'어느 날 {K_을} 만나고 달라진 이야기', p:['threads','blog'] },
+        { t:'{K} 때문에 하루가 바뀐 날', p:['threads','yt'] },
+        { t:'{D}일 동안 {K}만 생각했던 기록', p:['blog','threads'] },
+        { t:'{K_과} 함께한 한 달, 솔직한 기록', p:['store','blog'] }
+      ]},
+      { id:'callout', label:'타깃 호명', templates:[
+        { t:'{X_을} 위한 {K} 고르는 법 {N}가지', p:['blog','store'] },
+        { t:'{X} 여러분, {K} 이렇게 고르세요', p:['threads','yt'] },
+        { t:'{X_은} {K} 할 때 이것부터 보세요', p:['threads','blog'] },
+        { t:'{X_을} 위한 {K} {N}가지 팁', p:['store','threads'] }
+      ]},
+      { id:'ranking', label:'TOP 순위', templates:[
+        { t:'{K} 인기 순위 TOP {N} (2026)', p:['blog','store'] },
+        { t:'{K} TOP {N}, 제가 직접 골라봤어요', p:['yt','store'] },
+        { t:'{K} 순위 {N}위까지 정리해 드려요', p:['blog','threads'] },
+        { t:'{K} TOP {N} 한눈에 비교', p:['store','yt'] }
+      ]},
+      { id:'challenge', label:'도전·챌린지', templates:[
+        { t:'{K} {D}일 챌린지, 함께해요', p:['threads','yt'] },
+        { t:'{K} {D}일 도전 결과 공개합니다', p:['blog','yt'] },
+        { t:'{K}, 오늘부터 {D}일만 해보세요', p:['threads','store'] },
+        { t:'{K} 챌린지 시작 전 체크 {N}가지', p:['blog','store'] }
+      ]},
+      { id:'quote', label:'한마디 인용', templates:[
+        { t:'“{K}, 이 정도면 충분합니다” — 한 줄 정리', p:['threads','blog'] },
+        { t:'“{K_은} 결국 {N}가지입니다”', p:['yt','blog'] },
+        { t:'“{K}, 이거 하나만 기억하세요”', p:['threads','store'] },
+        { t:'“{K} 고민 끝.” 한 문장으로 정리해 드려요', p:['store','yt'] }
+      ]},
+      { id:'emotional', label:'감성·라이프', templates:[
+        { t:'{K_과} 함께한 주말, 조용한 기록', p:['threads','blog'] },
+        { t:'천천히 {K} 시작해 봤어요', p:['threads','yt'] },
+        { t:'{K_이} 있어서 좋았던 {N}가지 순간', p:['blog','threads'] },
+        { t:'오늘의 작은 {K}, 내일의 여유', p:['store','blog'] }
+      ]}
+    ],
+    en: [
+      { id:'curiosity', label:'Curiosity Gap', templates:[
+        { t:"{K}: The {N} Things Nobody Tells You", p:['blog','store'] },
+        { t:"Why {K} Feels Different — I Checked", p:['yt','threads'] },
+        { t:"The Real Reason {K} Worked for Me", p:['store','yt'] },
+        { t:"{K}: The Story Nobody Talks About", p:['threads','blog'] }
+      ]},
+      { id:'numbers', label:'Numbers Log', templates:[
+        { t:"I Tried {K} for {D} Days — {N} Things Left", p:['blog','yt'] },
+        { t:"{D} Days of {K}: The Honest Log", p:['threads','yt'] },
+        { t:"{K} in {N} Numbers", p:['blog','store'] },
+        { t:"{N} Things I Learned from {K}", p:['store','threads'] }
+      ]},
+      { id:'shock', label:'Number Shock', templates:[
+        { t:"{K}: {N} in 10 People Don't Know This", p:['yt','threads'] },
+        { t:"{K} — {N} Times More Value Than You Think", p:['store','blog'] },
+        { t:"Can {K} Really Take {N} Minutes?", p:['yt','store'] },
+        { t:"Pick {K} {N}x Better With This", p:['blog','threads'] }
+      ]},
+      { id:'question', label:'Question', templates:[
+        { t:"Is {K} Actually Worth It?", p:['threads','yt'] },
+        { t:"{K}: Which One Is Best? I Compared {N}", p:['blog','yt'] },
+        { t:"Should You Start {K} Now?", p:['yt','threads'] },
+        { t:"New to {K}? Check These {N} Things First", p:['blog','store'] }
+      ]},
+      { id:'warning', label:'Warning', templates:[
+        { t:"{K}: {N} Mistakes to Avoid Before You Buy", p:['store','blog'] },
+        { t:"Thinking About {K}? Pause for a Second", p:['threads','yt'] },
+        { t:"Don't Buy {K} Until You Read These {N} Warnings", p:['store','yt'] },
+        { t:"{K} — {N} Things to Know Before You Start", p:['blog','threads'] }
+      ]},
+      { id:'contrast', label:'Contrast', templates:[
+        { t:"{K} vs. the Pricey Option: {D}-Day Test", p:['store','blog'] },
+        { t:"{K}: Cheap Isn't Always Better", p:['threads','store'] },
+        { t:"{K} Compared: {N} Options, One Winner", p:['yt','blog'] },
+        { t:"Before {K} vs. After: {N} Real Changes", p:['yt','threads'] }
+      ]},
+      { id:'review', label:'Honest Review', templates:[
+        { t:"My Honest {K} Review After {D} Days (Good & Bad)", p:['blog','store'] },
+        { t:"I Tried {K} — What It's Really Like", p:['threads','blog'] },
+        { t:"Why I Finally Chose {K}", p:['yt','threads'] },
+        { t:"{K}: {N} Things That Changed for Me", p:['yt','blog'] }
+      ]},
+      { id:'secret', label:'Insider Tips', templates:[
+        { t:"{N} {K} Tips People Don't Share", p:['blog','threads'] },
+        { t:"{K}: {N} Tips Worth Knowing Before You Pick", p:['yt','blog'] },
+        { t:"{K} — Miss This and You'll Overpay", p:['store','threads'] },
+        { t:"Still Picking {K} Like That? Try These {N} Tips", p:['store','blog'] }
+      ]},
+      { id:'listicle', label:'Listicle', templates:[
+        { t:"{K} 101: {N} Things Beginners Need", p:['blog','yt'] },
+        { t:"Top {N} {K} Picks for 2026", p:['blog','store'] },
+        { t:"{K}: Everything You Need in One Place", p:['blog','threads'] },
+        { t:"{K} Checklist: {N} Things to Check", p:['store','blog'] }
+      ]},
+      { id:'benefit', label:'Direct Benefit', templates:[
+        { t:"{K} — Done Thinking, Start Here", p:['store','threads'] },
+        { t:"{K}: One Thing Was Enough", p:['store','threads'] },
+        { t:"{K} — It's Not Too Late to Start", p:['yt','blog'] },
+        { t:"Switched to {K}, {N} Things Changed", p:['yt','blog'] }
+      ]},
+      { id:'relatable', label:'Relatable', templates:[
+        { t:"I Found This While Searching for {K}", p:['threads','store'] },
+        { t:"To Everyone Struggling with {K}", p:['threads','blog'] },
+        { t:"One Small {K} Change, One Big Difference", p:['threads','yt'] },
+        { t:"If {K} Is on Your Mind, Read This", p:['blog','threads'] }
+      ]},
+      { id:'confession', label:'Confession', templates:[
+        { t:"Honestly? {K} Was Never the Hard Part", p:['threads','blog'] },
+        { t:"Confession: {D} Days with {K}", p:['threads','yt'] },
+        { t:"I Never Told Anyone This About {K}", p:['threads','store'] },
+        { t:"My Honest, Paid-for {K} Review", p:['store','blog'] }
+      ]},
+      { id:'pov', label:'POV', templates:[
+        { t:"POV: Your First Day Trying {K}", p:['yt','threads'] },
+        { t:"For Everyone Who Thinks About {K} on the Commute", p:['threads','yt'] },
+        { t:"{N} Things I Tell Friends Who Ask About {K}", p:['threads','blog'] },
+        { t:"Me After 3 Hours of {K} Research", p:['threads','store'] }
+      ]},
+      { id:'hook3', label:'3-Second Hook', templates:[
+        { t:"3 Seconds. That's All {K} Needs", p:['yt','threads'] },
+        { t:"Wait — You're Buying {K} Wrong", p:['yt','store'] },
+        { t:"{K} in One Line, Simplified", p:['threads','blog'] },
+        { t:"Stop Scrolling: {N} Things About {K}", p:['yt','blog'] }
+      ]},
+      { id:'trend', label:'Seasonal Trend', templates:[
+        { t:"2026 Is the Best Time for {K}", p:['blog','store'] },
+        { t:"{N} Reasons Everyone Is Talking About {K}", p:['threads','yt'] },
+        { t:"The Last {K} Guide of the Year", p:['blog','store'] },
+        { t:"{K} Trends: Just {N} Things to Know", p:['yt','blog'] }
+      ]},
+      { id:'beginner', label:'Beginner Escape', templates:[
+        { t:"New to {K}? Just Remember These {N} Things", p:['blog','yt'] },
+        { t:"The Most Common {K} Mistakes Beginners Make", p:['threads','store'] },
+        { t:"{K} in {N} Steps — Start Today", p:['yt','blog'] },
+        { t:"Give {K} 5 Minutes Before You Start", p:['threads','store'] }
+      ]},
+      { id:'value', label:'Price & Value', templates:[
+        { t:"{K}: Why Price Alone Misleads You", p:['store','threads'] },
+        { t:"{K} Value Check: {N} Options, One Winner", p:['store','blog'] },
+        { t:"{N} Ways to Avoid Overpaying for {K}", p:['store','yt'] },
+        { t:"Buy {K} Right, Just Once", p:['store','blog'] }
+      ]},
+      { id:'mistake', label:'Failure Story', templates:[
+        { t:"{N} {K} Failures That Taught Me Everything", p:['blog','yt'] },
+        { t:"How I Wasted Money on {K} (So You Don't)", p:['threads','yt'] },
+        { t:"Why My {K} Failed — Just {N} Reasons", p:['blog','threads'] },
+        { t:"I Regret Trying {K} Like This", p:['store','threads'] }
+      ]},
+      { id:'howto', label:'How-To', templates:[
+        { t:"{K} in {N} Simple Steps", p:['blog','yt'] },
+        { t:"The Right Order to Start {K}", p:['blog','store'] },
+        { t:"{K}: Step-by-Step for Anyone", p:['yt','blog'] },
+        { t:"How to Do {K} in One Minute", p:['threads','yt'] }
+      ]},
+      { id:'beforeafter', label:'Before & After', templates:[
+        { t:"Before and After {K}: {N} Real Changes", p:['yt','threads'] },
+        { t:"Read This Before You Start {K}", p:['blog','threads'] },
+        { t:"{K}: {D} Days Before vs. After", p:['blog','yt'] },
+        { t:"{N} Everyday Changes from One {K} Habit", p:['threads','store'] }
+      ]},
+      { id:'authority', label:'Expert Proof', templates:[
+        { t:"{N} Things Experts Check Before Choosing {K}", p:['blog','store'] },
+        { t:"{K}, Checked Against the Criteria", p:['blog','yt'] },
+        { t:"{K} Criteria: {N} Points to Compare", p:['store','blog'] },
+        { t:"A Data-Backed {K} Buying Guide", p:['blog','threads'] }
+      ]},
+      { id:'myth', label:'Myth Buster', templates:[
+        { t:"{N} Myths About {K} — Busted", p:['blog','yt'] },
+        { t:"Everyone Thinks This About {K} — They're Wrong", p:['threads','yt'] },
+        { t:"Here's the Truth About {K}", p:['threads','blog'] },
+        { t:"What Beginners Get Wrong About {K}", p:['store','threads'] }
+      ]},
+      { id:'checklist', label:'Checklist', templates:[
+        { t:"{K} Checklist: {N} Items Before You Buy", p:['store','blog'] },
+        { t:"Check This Before You Pick {K}", p:['threads','store'] },
+        { t:"{K} Final Checklist Before You Start", p:['blog','store'] },
+        { t:"Save This {K} Checklist", p:['threads','yt'] }
+      ]},
+      { id:'shortcut', label:'Shortcut', templates:[
+        { t:"The 10-Minute Shortcut to {K}", p:['yt','threads'] },
+        { t:"{K}: Half a Day Saved, One Tip", p:['threads','store'] },
+        { t:"Cut Your {K} Decision to 3 Seconds", p:['store','yt'] },
+        { t:"{N} Time-Saving {K} Tips for Beginners", p:['blog','yt'] }
+      ]},
+      { id:'story', label:'Short Story', templates:[
+        { t:"The Day I Found {K} and Everything Changed", p:['threads','blog'] },
+        { t:"One {K} Moment That Made My Day", p:['threads','yt'] },
+        { t:"{D} Days Thinking Only About {K}: A Log", p:['blog','threads'] },
+        { t:"One Month with {K}: An Honest Note", p:['store','blog'] }
+      ]},
+      { id:'callout', label:'Call-Out', templates:[
+        { t:"For {X}: How to Pick {K} in {N} Steps", p:['blog','store'] },
+        { t:"{X}, This {K} Guide Is for You", p:['threads','yt'] },
+        { t:"{X}: {N} Things to Check Before {K}", p:['blog','store'] },
+        { t:"Only for {X}: {N} {K} Tips", p:['store','threads'] }
+      ]},
+      { id:'ranking', label:'Top Ranking', templates:[
+        { t:"Top {N} {K} Picks (2026)", p:['blog','store'] },
+        { t:"{K} Top {N} — I Picked Them Myself", p:['yt','store'] },
+        { t:"{K} Ranked: Through No. {N}", p:['blog','threads'] },
+        { t:"{K} Top {N} Compared at a Glance", p:['store','yt'] }
+      ]},
+      { id:'challenge', label:'Challenge', templates:[
+        { t:"Join the {D}-Day {K} Challenge", p:['threads','yt'] },
+        { t:"{D} Days of {K} Challenge: Results", p:['blog','yt'] },
+        { t:"Try {K} for Just {D} Days", p:['threads','store'] },
+        { t:"{N} Checks Before Your {K} Challenge", p:['blog','store'] }
+      ]},
+      { id:'quote', label:'One-Liner Quote', templates:[
+        { t:"“{K}: That's Enough.” A One-Line Take", p:['threads','blog'] },
+        { t:"“{K} Comes Down to {N} Things”", p:['yt','blog'] },
+        { t:"“Just Remember This One Thing About {K}”", p:['threads','store'] },
+        { t:"“{K} — Done.” The Whole Thing in One Line", p:['store','yt'] }
+      ]},
+      { id:'emotional', label:'Emotional Lifestyle', templates:[
+        { t:"A Quiet Weekend with {K}", p:['threads','blog'] },
+        { t:"Slowly Trying {K} for the First Time", p:['threads','yt'] },
+        { t:"{N} Small {K} Moments I Loved", p:['blog','threads'] },
+        { t:"Tiny {K} Today, Calm Tomorrow", p:['store','blog'] }
+      ]}
+    ]
+  };
+  // ───────────────────────── THREADS — 5 types (PRO) ─────────────────────────
+  var THREADS = {
+    ko: [
+      { label: '공감형', t:
+'요즘 {K} 찾고 계셨나요?\n\n' +
+'저도 여러 가지 알아보다가 알게 됐어요.\n' +
+'중요한 건 ‘유명한 것’이 아니라 ‘내 상황에 맞는 것’이더라고요.\n\n' +
+'그래서 {D}일 동안 직접 써보고 느낀 점을 솔직하게 적어 둡니다.\n' +
+'잘 맞으면 정말 편하고, 기대만큼 안 맞을 수도 있어요.\n' +
+'시작 전에 한 번 꺼내 보세요. 후회는 줄이자고요 :)\n\n' +
+'{EXTRA}\n\n' +
+'{HASHTAGS}' },
+      { label: '실속 체크형', t:
+'{K} 고르기 전에, 딱 3가지만 확인하세요.\n\n' +
+'1. 내 상황에 맞는지\n' +
+'2. {D}일 뒤에도 계속 쓸 만한지\n' +
+'3. 아쉬운 점을 미리 알았는지\n\n' +
+'이 3가지만 보면 고민이 절반으로 줄어요.\n' +
+'저장해 두고 필요할 때 꺼내 보세요 :)\n\n' +
+'{EXTRA}\n\n' +
+'{HASHTAGS}' },
+      { label: '질문형', t:
+'{K}, 하나만 물어볼게요.\n\n' +
+'지금 고민하고 계신 이유가 ‘정보가 없어서’인가요, ‘비교가 어려워서’인가요?\n\n' +
+'저는 둘 다였어요.\n' +
+'그래서 {D}일 써보고 남은 걸 한 줄로 정리했습니다.\n\n' +
+'{EXTRA}\n\n' +
+'댓글로 궁금한 점 남겨 주세요. 같이 봐요 :)\n' +
+'{HASHTAGS}' },
+      { label: '솔직 후기형', t:
+'{K} {D}일 써본 솔직 후기입니다.\n\n' +
+'좋았던 점: 내 일상에 자연스럽게 들어왔어요.\n' +
+'아쉬운 점: 처음 며칠은 적응이 조금 필요했어요.\n' +
+'결론: {K_은} “있으면 편한 것”이지 “없으면 안 되는 것”은 아니에요.\n\n' +
+'비슷한 걸 고민 중이라면 저장해 두세요 :)\n\n' +
+'{EXTRA}\n\n' +
+'{HASHTAGS}' },
+      { label: '리스트형', t:
+'{K} 시작 전에 알아두면 좋은 {N}가지\n\n' +
+'1. 내 목적을 한 줄로 적어보기\n' +
+'2. 비슷한 선택지 {N}개 비교하기\n' +
+'3. {D}일만 써보고 결정하기\n\n' +
+'이 순서대로만 해도 실패가 줄어요.\n' +
+'필요할 때 꺼내 보시라고 저장해 둘게요 :)\n\n' +
+'{EXTRA}\n\n' +
+'{HASHTAGS}' }
+    ],
+    en: [
+      { label: 'Relatable', t:
+'Looking for {K} lately?\n\n' +
+'After trying a few things, I realized one thing:\n' +
+"what matters isn't what's popular — it's what fits MY routine.\n\n" +
+'So I tried {K} for {D} days and wrote down what I actually felt.\n' +
+'It can be really handy when it fits, and not quite what you hoped when it doesn\'t.\n' +
+'Save this before you start — fewer regrets that way :)\n\n' +
+'{EXTRA}\n\n' +
+'{HASHTAGS}' },
+      { label: 'Practical checklist', t:
+'Before you pick {K}, check these 3 things:\n\n' +
+'1. Does it fit your daily routine?\n' +
+'2. Will you still use it after {D} days?\n' +
+'3. Do you know the downsides in advance?\n\n' +
+'Three checks and your decision gets twice as easy.\n' +
+'Save it for later :)\n\n' +
+'{EXTRA}\n\n' +
+'{HASHTAGS}' },
+      { label: 'Question', t:
+'Quick question about {K}:\n\n' +
+'Is the hard part "not enough info" or "too many options"?\n\n' +
+'For me it was both.\n' +
+'So I tried it for {D} days and summed up what really mattered in one line.\n\n' +
+'{EXTRA}\n\n' +
+"What are you wondering about? Drop it in the comments — let's look together :)\n" +
+'{HASHTAGS}' },
+      { label: 'Honest review', t:
+'An honest review after {D} days with {K}.\n\n' +
+'What I liked: it slid into my routine naturally.\n' +
+"What I didn't: the first few days took some adjusting.\n" +
+"Bottom line: {K} is a nice-to-have — not a must-have.\n\n" +
+"Save this if you're weighing similar options :)\n\n" +
+'{EXTRA}\n\n' +
+'{HASHTAGS}' },
+      { label: 'List', t:
+'{N} things to know before you start {K}\n\n' +
+'1. Write your goal in one line\n' +
+'2. Compare {N} similar options\n' +
+'3. Give it {D} days before deciding\n\n' +
+"Follow this order and you'll make fewer mistakes.\n" +
+'Save it for later :)\n\n' +
+'{EXTRA}\n\n' +
+'{HASHTAGS}' }
+    ]
+  };
+
+  // ───────────────────────── DETAIL PAGE FIRST LINES — 10 types (PRO) ─────────────────────────
+  var DETAILS = {
+    ko: [
+      { label: '직격형', t: '{K}, 이제 고민 없이 한 번에 끝내세요.' },
+      { label: '공감형', t: '{K} 찾느라 지치셨다면, 여기서 멈추고 확인해 보세요.' },
+      { label: '호기심형', t: '아직도 {K} 고르고 계셨나요?' },
+      { label: '혜택형', t: '{K}, 지금 알면 더 실속 있게 시작할 수 있어요.' },
+      { label: '수치형', t: '{K} 고민, {N}가지만 확인하면 정리가 끝납니다.' },
+      { label: '질문형', t: '당신에게 딱 맞는 {K_은} 어떻게 찾으시나요?' },
+      { label: '반전형', t: '{K}, 비싼 것보다 순서가 먼저입니다.' },
+      { label: '경고형', t: '{K} 고르기 전에 꼭 확인하세요. 실수는 줄일 수 있어요.' },
+      { label: '초보형', t: '{K} 처음이라도 괜찮아요. 이렇게 시작하면 됩니다.' },
+      { label: '브랜드 톤형', t: '천천히, 오래 쓸 수 있는 {K_을} 골랐습니다.' }
+    ],
+    en: [
+      { label: 'Direct', t: '{K} — stop comparing and start here.' },
+      { label: 'Empathetic', t: 'Tired of searching for {K}? Pause here and take a look.' },
+      { label: 'Curious', t: 'Still comparing {K}?' },
+      { label: 'Benefit', t: 'Know this now and start {K} smarter.' },
+      { label: 'Number', t: '{K} sorted — just {N} things to check.' },
+      { label: 'Question', t: 'How do you find the {K} that fits you?' },
+      { label: 'Twist', t: 'With {K}, the order matters more than the price.' },
+      { label: 'Warning', t: 'Check this before you pick {K}. You can avoid the common mistakes.' },
+      { label: 'Beginner', t: "New to {K}? It's okay — start like this." },
+      { label: 'Brand tone', t: "Chosen for the long run — {K} you'll keep using." }
+    ]
+  };
+
+  // ───────────────────────── CTA SENTENCE PACK — 6 types (PRO) ─────────────────────────
+  var CTAS = {
+    ko: [
+      { label: '댓글 유도', t: '궁금한 점은 댓글로 남겨 주세요. 하나씩 답해 드릴게요 :)' },
+      { label: '저장 유도', t: '나중에 필요할 때 꺼내 보시라고, 저장해 두세요!' },
+      { label: '질문 던지기', t: '{K} 고민 중이신가요? 어디서 막히는지 한 줄만 알려 주세요.' },
+      { label: '링크 클릭 유도', t: '자세한 내용은 프로필 링크에 정리해 뒀어요.' },
+      { label: '공유 유도', t: '{K} 고민하는 친구에게 한 번 보내 주세요.' },
+      { label: '팔로우 유도', t: '매일 쓰는 {K} 꿀팁, 팔로우해 두시면 놓치지 않아요.' }
+    ],
+    en: [
+      { label: 'Comment', t: "Questions? Drop them in the comments — I'll answer each one :)" },
+      { label: 'Save', t: 'Save this for later when you need it!' },
+      { label: 'Ask', t: 'Thinking about {K}? Tell me in one line where you are stuck.' },
+      { label: 'Link', t: 'Full details are in the link in bio.' },
+      { label: 'Share', t: 'Send this to a friend weighing {K}.' },
+      { label: 'Follow', t: "Daily tips like this — follow so you don't miss it." }
+    ]
+  };
+  // ───────────────────────── helpers ─────────────────────────
+  function $(id){ return document.getElementById(id); }
+  function pick(arr, rng){ return arr[Math.floor(rng() * arr.length)]; }
+  function randNum(rng){ return pick([3, 5, 7, 9], rng); }
+  function randDays(rng){ return pick([3, 7, 14, 30], rng); }
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+
+  function mulberry32(a){
+    return function(){
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      var t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+
+  var DIGIT_HAS_BATCHIM = { '0': true, '1': true, '2': false, '3': true, '4': false, '5': false, '6': true, '7': true, '8': true, '9': false };
+
+  function lastJong(word){
+    var s = String(word || '').trim();
+    for(var i = s.length - 1; i >= 0; i--){
+      var ch = s.charAt(i), code = ch.charCodeAt(0);
+      if(code >= 0xAC00 && code <= 0xD7A3){ return (code - 0xAC00) % 28; }
+      if(ch >= '0' && ch <= '9'){ return DIGIT_HAS_BATCHIM[ch] ? 21 : 0; }
+      if(/[A-Za-z]/.test(ch)){ return 0; }
+    }
+    return 0;
+  }
+
+  function josa(word, kind){
+    var j = lastJong(word), has = j !== 0, out;
+    if(kind === '은') out = has ? '은' : '는';
+    else if(kind === '이') out = has ? '이' : '가';
+    else if(kind === '을') out = has ? '을' : '를';
+    else if(kind === '과') out = has ? '과' : '와';
+    else if(kind === '로') out = (j === 0 || j === 8) ? '로' : '으로';
+    else out = '';
+    return word + out;
+  }
+
+  var DEFAULT_X = { ko: '초보', en: 'Beginners' };
+
+  function fill(tpl, kw, rng, x, defX){
+    var s = tpl;
+    if(rng){
+      s = s.replace(/\{N\}/g, function(){ return randNum(rng); });
+      s = s.replace(/\{D\}/g, function(){ return randDays(rng); });
+    } else {
+      s = s.replace(/\{N\}/g, '3').replace(/\{D\}/g, '7');
+    }
+    var xv = (x && String(x).trim()) ? String(x).trim() : (defX || DEFAULT_X.ko);
+    s = s.replace(/\{X_(은|이|을|과|로)\}/g, function(m, p){ return josa(xv, p); });
+    s = s.replace(/\{X\}/g, xv);
+    s = s.replace(/\{K(?:_(은|이|을|과|로))?\}/g, function(m, p){ return p ? josa(kw, p) : kw; });
+    return s;
+  }
+
+  // ───────────────────────── builders ─────────────────────────
+  function buildTitles(lang, platform, kw, rng, x){
+    var defX = DEFAULT_X[lang];
+    return TITLE_STYLES[lang].map(function(style){
+      // platform-fit templates first, then the rest (so A is always platform-fit when possible)
+      var pref = style.templates.filter(function(t){ return t.p && t.p.indexOf(platform) !== -1; });
+      var rest = style.templates.filter(function(t){ return pref.indexOf(t) === -1; });
+      var pool = pref.concat(rest);
+      var aIdx = pref.length ? Math.floor(rng() * pref.length) : Math.floor(rng() * pool.length);
+      var aText = fill(pool[aIdx].t, kw, rng, x, defX);
+      var bIdx = -1, bText = aText, tries = 0;
+      while(tries < 24 && pool.length > 1){
+        var cand = Math.floor(rng() * pool.length);
+        if(cand !== aIdx){
+          var cText = fill(pool[cand].t, kw, rng, x, defX);
+          if(cText !== aText){ bIdx = cand; bText = cText; break; }
+        }
+        tries++;
+      }
+      if(bIdx < 0){
+        for(var i = 0; i < pool.length; i++){
+          if(i !== aIdx){
+            var t2 = fill(pool[i].t, kw, rng, x, defX);
+            bIdx = i; bText = t2; if(t2 !== aText) break;
+          }
+        }
+      }
+      return { style: style.label, a: aText, b: bText };
+    });
+  }
+
+  function buildThreads(lang, kw, extra, hashtags, rng){
+    var d = I18N[lang];
+    var extraLine = extra ? (d.extraPrefix + extra) : '';
+    return THREADS[lang].map(function(item){
+      var s = item.t
+        .replace(/\{D\}/g, function(){ return randDays(rng); })
+        .replace(/\{N\}/g, function(){ return randNum(rng); })
+        .replace(/\{EXTRA\}/g, extraLine)
+        .replace(/\{HASHTAGS\}/g, hashtags.join(' '))
+        .replace(/\{K_은\}/g, josa(kw, '은'))
+        .replace(/\{K\}/g, kw);
+      s = s.replace(/\n{3,}/g, '\n\n').replace(/^[\n\s]+|[\n\s]+$/g, '').replace(/[ \t]+\n/g, '\n');
+      return { label: item.label, text: s };
+    });
+  }
+
+  function buildDetails(lang, kw, rng, x){
+    var defX = DEFAULT_X[lang];
+    return DETAILS[lang].map(function(item){
+      return { label: item.label, text: fill(item.t, kw, rng, x, defX) };
+    });
+  }
+
+  var HT_EXTRA = {
+    ko: { yt: ['#쇼츠', '#유튜브쇼츠'], blog: ['#블로그', '#정보글'], threads: ['#일상기록', '#소통해요'], store: ['#추천상품', '#쇼핑정보'] },
+    en: { yt: ['#shorts', '#youtubeshorts'], blog: ['#blogging', '#seotips'], threads: ['#threads', '#instagramtips'], store: ['#shopnow', '#productreview'] }
+  };
+
+  function buildHashtags(lang, kw, platform){
+    var extra = HT_EXTRA[lang][platform] || HT_EXTRA[lang].threads;
+    if(lang === 'ko'){
+      var b = String(kw).replace(/\s+/g, '').replace(/[^\w가-힣]/g, '') || '키워드';
+      return ['#' + b, '#' + b + '추천', '#' + b + '정보', '#꿀팁', '#정보공유', '#추천템', '#리뷰', '#초보탈출', extra[0], extra[1]];
+    }
+    var e = String(kw).replace(/[^A-Za-z0-9]/g, '') || 'keyword';
+    return ['#' + e, '#' + e + 'tips', '#' + e + 'review', '#tipsandtricks', '#recommendations', '#contentcreator', '#beginnerfriendly', '#lifestyle', extra[0], extra[1]];
+  }
+
+  function buildCtas(lang, kw, x){
+    var defX = DEFAULT_X[lang];
+    return CTAS[lang].map(function(item){
+      return { label: item.label, text: fill(item.t, kw, null, x, defX) };
+    });
+  }
+
+  // ───────────────────────── state & storage ─────────────────────────
+  var state = { lang: 'ko', platform: 'yt', seed: 1, extra: '', showAB: true, batch: [], active: 0, favs: [], kwAuto: true };
+  var appStarted = false;
+
+  function storageGet(k){ try { return window.localStorage.getItem(k); } catch(e){ return null; } }
+  function storageSet(k, v){ try { window.localStorage.setItem(k, v); return true; } catch(e){ return false; } }
+
+  function normalizeCode(s){ return String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
+  function expectedCode(){
+    try {
+      var bin = atob(CODE_OBF), out = '';
+      for(var i = 0; i < bin.length; i++){ out += String.fromCharCode(bin.charCodeAt(i) ^ 0x5A); }
+      return normalizeCode(out);
+    } catch(e){ return ''; }
+  }
+
+  // ───────────────────────── clipboard & toast ─────────────────────────
+  function copyText(text){
+    if(navigator.clipboard && window.isSecureContext){
+      return navigator.clipboard.writeText(text).then(function(){ return true; }, function(){ return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+
+  function legacyCopy(text){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch(e){ return false; }
+  }
+
+  var toastTimer = null;
+  function toast(msg){
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 2300);
+  }
+
+  function flash(btn){
+    var orig = btn.dataset.orig || btn.textContent;
+    btn.dataset.orig = orig;
+    btn.textContent = I18N[state.lang].copiedBtn;
+    btn.classList.add('done');
+    clearTimeout(btn._t);
+    btn._t = setTimeout(function(){
+      btn.classList.remove('done');
+      btn.textContent = btn.dataset.orig || orig;
+    }, 1400);
+  }
+
+  function copyWithFeedback(btn, text, msgKey){
+    var d = I18N[state.lang];
+    var p = copyText(text).then(function(ok){
+      if(ok){ toast(d[msgKey] || d.toastCopied); if(btn) flash(btn); }
+      return ok;
+    });
+    return p;
+  }
+
+  // ───────────────────────── favorites ─────────────────────────
+  function loadFavs(){
+    var raw = storageGet(FAV_STORE);
+    if(!raw){ state.favs = []; return; }
+    try {
+      var arr = JSON.parse(raw);
+      state.favs = Array.isArray(arr) ? arr.filter(function(x){ return x && typeof x.text === 'string'; }) : [];
+    } catch(e){ state.favs = []; }
+  }
+
+  function saveFavs(){ storageSet(FAV_STORE, JSON.stringify(state.favs)); }
+  function isFav(text){ for(var i = 0; i < state.favs.length; i++){ if(state.favs[i].text === text) return true; } return false; }
+
+  function toggleFav(item, btn){
+    var d = I18N[state.lang];
+    var idx = -1;
+    for(var i = 0; i < state.favs.length; i++){ if(state.favs[i].text === item.text){ idx = i; break; } }
+    if(idx >= 0){
+      state.favs.splice(idx, 1);
+      toast(d.toastFavRemoved);
+      if(btn){ btn.classList.remove('on'); btn.textContent = '☆'; btn.setAttribute('aria-pressed', 'false'); }
+    } else {
+      state.favs.unshift({ text: item.text, kind: item.kind, label: item.label, kw: item.kw });
+      toast(d.toastFavAdded);
+      if(btn){ btn.classList.add('on'); btn.textContent = '★'; btn.setAttribute('aria-pressed', 'true'); }
+    }
+    saveFavs();
+    renderFavs();
+  }
+
+  function favKindLabel(kind){
+    var d = I18N[state.lang];
+    if(kind === 'title') return d.favKindTitle;
+    if(kind === 'thread') return d.favKindThread;
+    if(kind === 'detail') return d.favKindDetail;
+    return d.favKindCta;
+  }
+
+  function renderFavs(){
+    var d = I18N[state.lang];
+    $('favHeading').textContent = d.favHeadingTpl.replace('{n}', state.favs.length);
+    $('favJumpBtn').textContent = d.favHeadingTpl.replace('{n}', state.favs.length);
+    var wrap = $('favList');
+    wrap.innerHTML = '';
+    if(!state.favs.length){
+      var p = document.createElement('p');
+      p.className = 'fav-empty';
+      p.textContent = d.favEmpty;
+      wrap.appendChild(p);
+      return;
+    }
+    state.favs.forEach(function(fav){
+      var row = document.createElement('div');
+      row.className = 'fav-item';
+      var kind = document.createElement('span');
+      kind.className = 'fav-kind';
+      kind.textContent = favKindLabel(fav.kind);
+      var txt = document.createElement('div');
+      txt.className = 'fav-text';
+      var kw = document.createElement('span');
+      kw.className = 'fav-kw';
+      kw.textContent = fav.kw || fav.label || '';
+      txt.appendChild(kw);
+      txt.appendChild(document.createTextNode(fav.text));
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn-copy';
+      btn.textContent = d.copyBtn;
+      btn.addEventListener('click', function(){ copyWithFeedback(btn, fav.text, 'toastCopied'); });
+      var x = document.createElement('button');
+      x.type = 'button';
+      x.className = 'btn-x';
+      x.setAttribute('aria-label', 'remove');
+      x.textContent = '✕';
+      x.addEventListener('click', function(){
+        var i = -1;
+        for(var k = 0; k < state.favs.length; k++){ if(state.favs[k].text === fav.text){ i = k; break; } }
+        if(i >= 0){ state.favs.splice(i, 1); saveFavs(); renderFavs(); renderActive(true); toast(d.toastFavRemoved); }
+      });
+      row.appendChild(kind);
+      row.appendChild(txt);
+      row.appendChild(btn);
+      row.appendChild(x);
+      wrap.appendChild(row);
+    });
+  }
+
+  function buildFavCopy(){
+    var d = I18N[state.lang];
+    var lines = [d.favCopyHeader, ''];
+    state.favs.forEach(function(fav){
+      lines.push('[' + favKindLabel(fav.kind) + '] ' + fav.text);
+    });
+    return lines.join('\n');
+  }
+  // ───────────────────────── copy builders (CLEAN · no credit) ─────────────────────────
+  function buildCopyAll(r){
+    var d = I18N[state.lang];
+    var L = [];
+    L.push(d.copyAllHeader.replace('{kw}', r.kw).replace('{platform}', r.platformName));
+    L.push('');
+    L.push(d.copyAllTitles);
+    r.titles.forEach(function(x, i){
+      L.push(pad2(i + 1) + '. [' + x.style + '] ' + x.a);
+      L.push('    B. ' + x.b);
+    });
+    L.push('');
+    L.push(d.copyAllThreads);
+    r.threads.forEach(function(x){
+      L.push('[' + x.label + ']');
+      L.push(x.text);
+      L.push('');
+    });
+    L.push(d.copyAllDetails);
+    r.details.forEach(function(x){ L.push('· [' + x.label + '] ' + x.text); });
+    L.push('');
+    L.push(d.copyAllHashtags);
+    L.push(r.hashtags.join(' '));
+    L.push('');
+    L.push(d.copyAllCtas);
+    r.ctas.forEach(function(x){ L.push('· ' + x.label + ': ' + x.text); });
+    return L.join('\n');
+  }
+
+  function buildCopyTitles(r){
+    return r.titles.map(function(x, i){ return pad2(i + 1) + '. ' + x.a; }).join('\n');
+  }
+
+  function tsvCell(s){ return String(s == null ? '' : s).replace(/\t/g, ' ').replace(/\r?\n/g, ' '); }
+  function csvCell(s){
+    var v = String(s == null ? '' : s);
+    if(/[",\r\n]/.test(v)) return '"' + v.replace(/"/g, '""') + '"';
+    return v;
+  }
+
+  function buildBatchTSV(){
+    var d = I18N[state.lang];
+    var rows = [[d.thKeyword, d.thStyle, d.thA, d.thB].join('\t')];
+    state.batch.forEach(function(r){
+      r.titles.forEach(function(t){
+        rows.push([tsvCell(r.kw), tsvCell(t.style), tsvCell(t.a), tsvCell(t.b)].join('\t'));
+      });
+    });
+    return rows.join('\n');
+  }
+
+  function buildBatchCSV(){
+    var d = I18N[state.lang];
+    var bom = '\ufeff';
+    var rows = [[d.thKeyword, d.thStyle, d.thA, d.thB].map(csvCell).join(',')];
+    state.batch.forEach(function(r){
+      r.titles.forEach(function(t){
+        rows.push([r.kw, t.style, t.a, t.b].map(csvCell).join(','));
+      });
+    });
+    return bom + rows.join('\r\n');
+  }
+
+  // ───────────────────────── render: chrome ─────────────────────────
+  function applyI18n(){
+    var d = I18N[state.lang];
+    document.documentElement.lang = state.lang;
+    document.title = d.docTitle;
+    var meta = document.querySelector('meta[name="description"]');
+    if(meta) meta.setAttribute('content', d.heroLead.replace(/<[^>]+>/g, ''));
+    var nodes = document.querySelectorAll('[data-i18n]');
+    for(var i = 0; i < nodes.length; i++){
+      var k = nodes[i].getAttribute('data-i18n');
+      if(d[k] != null) nodes[i].innerHTML = d[k];
+    }
+    var phs = document.querySelectorAll('[data-i18n-ph]');
+    for(var j = 0; j < phs.length; j++){
+      var pk = phs[j].getAttribute('data-i18n-ph');
+      phs[j].setAttribute('placeholder', d[pk] || '');
+    }
+  }
+
+  function renderPlatformChips(){
+    var wrap = $('platformChips');
+    wrap.innerHTML = '';
+    Object.keys(PLATFORMS).forEach(function(id){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip' + (state.platform === id ? ' active' : '');
+      b.textContent = PLATFORMS[id][state.lang];
+      b.setAttribute('aria-pressed', state.platform === id ? 'true' : 'false');
+      b.addEventListener('click', function(){
+        if(state.platform === id) return;
+        state.platform = id;
+        renderPlatformChips();
+        if(state.batch.length) generateAll(false);
+      });
+      wrap.appendChild(b);
+    });
+    $('platformTip').textContent = PLATFORMS[state.platform].tip[state.lang];
+  }
+
+  function renderExampleChips(){
+    var wrap = $('exampleChips');
+    wrap.innerHTML = '';
+    EXAMPLES[state.lang].forEach(function(kw){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'ex-chip';
+      b.textContent = kw;
+      b.addEventListener('click', function(){
+        var first = document.querySelector('.kw-input');
+        if(first) first.value = kw;
+        state.kwAuto = false;
+        updateBatchNote();
+        if(generateAll(true)) scrollToResultsIfNeeded();
+      });
+      wrap.appendChild(b);
+    });
+  }
+
+  function refreshKwPlaceholders(){
+    var d = I18N[state.lang];
+    var inputs = document.querySelectorAll('.kw-input');
+    for(var i = 0; i < inputs.length; i++){
+      var ph = i === 0 ? d.kwPh : d.kwPhOpt.replace('{n}', i + 1);
+      inputs[i].placeholder = ph;
+      inputs[i].setAttribute('aria-label', i === 0 ? d.kwLabel : ph);
+    }
+  }
+
+  function updateBatchNote(){
+    var d = I18N[state.lang];
+    var n = readKws().length;
+    $('batchNote').textContent = n > 0 ? d.batchNoteTpl.replace('{n}', n) : d.batchNoteOne;
+  }
+
+  // ───────────────────────── render: results ─────────────────────────
+  function makeStar(item){
+    var d = I18N[state.lang];
+    var on = isFav(item.text);
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'star-btn' + (on ? ' on' : '');
+    b.textContent = on ? '★' : '☆';
+    b.title = d.favBtn;
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.addEventListener('click', function(e){ e.stopPropagation(); toggleFav(item, b); });
+    return b;
+  }
+
+  function renderTabs(){
+    var tabs = $('resultTabs');
+    tabs.innerHTML = '';
+    if(state.batch.length <= 1){ tabs.style.display = 'none'; return; }
+    tabs.style.display = '';
+    state.batch.forEach(function(r, i){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'rtab' + (i === state.active ? ' active' : '');
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', i === state.active ? 'true' : 'false');
+      b.textContent = (i + 1) + '. ' + r.kw;
+      b.addEventListener('click', function(){ setActive(i); });
+      tabs.appendChild(b);
+    });
+  }
+
+  function setActive(i){
+    if(i === state.active || !state.batch[i]) return;
+    state.active = i;
+    renderTabs();
+    renderActive();
+    highlightBatchRows();
+    syncUrl();
+  }
+
+  function renderTitles(r){
+    var d = I18N[state.lang];
+    $('titlesSub').textContent = d.titlesSubTpl.replace('{platform}', r.platformName);
+    var tl = $('titleList');
+    tl.innerHTML = '';
+    r.titles.forEach(function(item, idx){
+      var li = document.createElement('li');
+      var num = document.createElement('span');
+      num.className = 't-num';
+      num.textContent = pad2(idx + 1);
+      var main = document.createElement('div');
+      main.className = 't-main';
+      var tag = document.createElement('span');
+      tag.className = 't-tag';
+      tag.textContent = item.style;
+      var p = document.createElement('p');
+      p.className = 't-text';
+      p.textContent = item.a;
+      p.title = d.copyHint;
+      p.addEventListener('click', function(){ copyWithFeedback(null, item.a, 'toastCopied'); });
+      main.appendChild(tag);
+      main.appendChild(p);
+      if(state.showAB && item.b){
+        var alt = document.createElement('p');
+        alt.className = 't-alt';
+        alt.title = d.copyHint;
+        var bb = document.createElement('b');
+        bb.textContent = 'B';
+        alt.appendChild(bb);
+        alt.appendChild(document.createTextNode(item.b));
+        alt.addEventListener('click', function(){ copyWithFeedback(null, item.b, 'toastCopied'); });
+        main.appendChild(alt);
+      }
+      var acts = document.createElement('div');
+      acts.className = 't-actions';
+      var star = makeStar({ text: item.a, kind: 'title', label: item.style, kw: r.kw });
+      var copyBtn = document.createElement('button');
+      copyBtn.type = 'button';
+      copyBtn.className = 'btn-copy';
+      copyBtn.textContent = d.copyBtn;
+      copyBtn.addEventListener('click', function(e){ e.stopPropagation(); copyWithFeedback(copyBtn, item.a, 'toastCopied'); });
+      acts.appendChild(star);
+      acts.appendChild(copyBtn);
+      li.appendChild(num);
+      li.appendChild(main);
+      li.appendChild(acts);
+      tl.appendChild(li);
+    });
+  }
+
+  function buildCopyBlock(item, kw, kindKey){
+    var d = I18N[state.lang];
+    var wrap = document.createElement('div');
+    wrap.className = 'copy-block' + (kindKey === 'detail' ? ' detail-block' : '');
+    var head = document.createElement('div');
+    head.className = 'cb-head';
+    var label = document.createElement('span');
+    label.className = 'cb-label';
+    label.textContent = item.label;
+    var tools = document.createElement('div');
+    tools.className = 'cb-tools';
+    var star = makeStar({ text: item.text, kind: kindKey, label: item.label, kw: kw });
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn-copy';
+    btn.textContent = d.copyBtn;
+    btn.addEventListener('click', function(){ copyWithFeedback(btn, item.text, 'toastCopied'); });
+    tools.appendChild(star);
+    tools.appendChild(btn);
+    head.appendChild(label);
+    head.appendChild(tools);
+    var p = document.createElement('p');
+    p.className = 'cb-text';
+    p.textContent = item.text;
+    p.title = d.copyHint;
+    p.addEventListener('click', function(){ copyWithFeedback(null, item.text, 'toastCopied'); });
+    wrap.appendChild(head);
+    wrap.appendChild(p);
+    return wrap;
+  }
+
+  function renderHashtags(r){
+    var d = I18N[state.lang];
+    var box = $('hashtagBox');
+    box.innerHTML = '';
+    r.hashtags.forEach(function(tag){
+      var s = document.createElement('span');
+      s.className = 'htag';
+      s.textContent = tag;
+      s.title = d.copyHint;
+      s.addEventListener('click', function(){ copyWithFeedback(null, tag, 'toastCopied'); });
+      box.appendChild(s);
+    });
+  }
+
+  function renderCtas(r){
+    var d = I18N[state.lang];
+    var list = $('ctaList');
+    list.innerHTML = '';
+    r.ctas.forEach(function(item){
+      var li = document.createElement('li');
+      var kind = document.createElement('span');
+      kind.className = 'cta-kind';
+      kind.textContent = item.label;
+      var txt = document.createElement('span');
+      txt.className = 'cta-text';
+      txt.textContent = item.text;
+      txt.title = d.copyHint;
+      txt.addEventListener('click', function(){ copyWithFeedback(null, item.text, 'toastCopied'); });
+      var tools = document.createElement('div');
+      tools.className = 'cb-tools';
+      var star = makeStar({ text: item.text, kind: 'cta', label: item.label, kw: r.kw });
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn-copy';
+      btn.textContent = d.copyBtn;
+      btn.addEventListener('click', function(){ copyWithFeedback(btn, item.text, 'toastCopied'); });
+      tools.appendChild(star);
+      tools.appendChild(btn);
+      li.appendChild(kind);
+      li.appendChild(txt);
+      li.appendChild(tools);
+      list.appendChild(li);
+    });
+  }
+
+  function renderActive(){
+    var r = state.batch[state.active];
+    if(!r) return;
+    var d = I18N[state.lang];
+    $('genTime').textContent = d.timeTpl.replace('{t}', r.elapsed.toFixed(3)).replace('{n}', state.batch.length);
+    $('platformTip').textContent = PLATFORMS[state.platform].tip[state.lang];
+    renderTitles(r);
+    var th = $('threadList');
+    th.innerHTML = '';
+    r.threads.forEach(function(it){ th.appendChild(buildCopyBlock(it, r.kw, 'thread')); });
+    var dl = $('detailList');
+    dl.innerHTML = '';
+    r.details.forEach(function(it){ dl.appendChild(buildCopyBlock(it, r.kw, 'detail')); });
+    renderHashtags(r);
+    renderCtas(r);
+    var ab = $('abToggleBtn');
+    ab.classList.toggle('on', state.showAB);
+    ab.setAttribute('aria-pressed', state.showAB ? 'true' : 'false');
+    ab.textContent = state.showAB ? d.abOn : d.abOff;
+  }
+
+  function renderBatchTable(){
+    var body = $('batchBody');
+    body.innerHTML = '';
+    state.batch.forEach(function(r, ki){
+      r.titles.forEach(function(t, si){
+        var tr = document.createElement('tr');
+        tr.className = 'bt-row' + (ki === state.active ? ' active' : '');
+        tr.dataset.ki = ki;
+        if(si === 0){
+          var td1 = document.createElement('td');
+          td1.className = 'bt-kw';
+          td1.rowSpan = r.titles.length;
+          td1.textContent = (ki + 1) + '. ' + r.kw;
+          tr.appendChild(td1);
+        }
+        var td2 = document.createElement('td');
+        td2.className = 'bt-style';
+        td2.textContent = pad2(si + 1) + ' ' + t.style;
+        var td3 = document.createElement('td');
+        td3.className = 'bt-a';
+        td3.textContent = t.a;
+        var td4 = document.createElement('td');
+        td4.className = 'bt-b';
+        td4.textContent = t.b;
+        tr.appendChild(td2);
+        tr.appendChild(td3);
+        tr.appendChild(td4);
+        tr.addEventListener('click', function(){
+          var k = parseInt(tr.dataset.ki, 10);
+          if(k !== state.active) setActive(k);
+          $('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+        body.appendChild(tr);
+      });
+    });
+  }
+
+  function highlightBatchRows(){
+    var rows = document.querySelectorAll('.bt-row');
+    for(var i = 0; i < rows.length; i++){
+      rows[i].classList.toggle('active', parseInt(rows[i].dataset.ki, 10) === state.active);
+    }
+  }
+
+  function scrollToResultsIfNeeded(){
+    var res = $('results');
+    var rect = res.getBoundingClientRect();
+    if(rect.top > window.innerHeight * 0.55 || rect.bottom < 0){
+      res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  // ───────────────────────── generate ─────────────────────────
+  function readKws(){
+    var inputs = document.querySelectorAll('.kw-input');
+    var out = [];
+    for(var i = 0; i < inputs.length; i++){
+      var v = inputs[i].value.trim();
+      if(v) out.push(v);
+    }
+    return out;
+  }
+
+  function generateAll(isNew){
+    var d = I18N[state.lang];
+    var kws = readKws();
+    if(!kws.length){
+      var first = document.querySelector('.kw-input');
+      if(first){ first.focus(); first.classList.remove('shake'); void first.offsetWidth; first.classList.add('shake'); }
+      toast(d.toastNeedKw);
+      return false;
+    }
+    state.extra = $('extra').value.trim();
+    var t0 = (window.performance && performance.now) ? performance.now() : Date.now();
+    var rng = mulberry32((state.seed >>> 0) || 1);
+    state.batch = kws.map(function(kw){
+      var hashtags = buildHashtags(state.lang, kw, state.platform);
+      var titles = buildTitles(state.lang, state.platform, kw, rng, state.extra);
+      var threads = buildThreads(state.lang, kw, state.extra, hashtags, rng);
+      var details = buildDetails(state.lang, kw, rng, state.extra);
+      var ctas = buildCtas(state.lang, kw, state.extra);
+      return { kw: kw, titles: titles, threads: threads, details: details, hashtags: hashtags, ctas: ctas, platformName: PLATFORMS[state.platform][state.lang] };
+    });
+    var t1 = (window.performance && performance.now) ? performance.now() : Date.now();
+    var elapsed = Math.max(0.001, (t1 - t0) / 1000);
+    state.batch.forEach(function(r){ r.elapsed = elapsed; });
+    if(isNew || state.active >= state.batch.length) state.active = 0;
+    renderTabs();
+    renderActive();
+    renderBatchTable();
+    updateBatchNote();
+    syncUrl();
+    var res = $('results');
+    res.classList.remove('pop');
+    void res.offsetWidth;
+    res.classList.add('pop');
+    return true;
+  }
+
+  // ───────────────────────── share & url ─────────────────────────
+  function buildShareUrl(){
+    var base = location.href.split('#')[0].split('?')[0];
+    var kws = readKws();
+    var r = state.batch[state.active];
+    var p = new URLSearchParams();
+    p.set('q', r ? r.kw : (kws[0] || ''));
+    if(kws.length > 1) p.set('qs', kws.join('|'));
+    p.set('p', state.platform);
+    p.set('lang', state.lang);
+    p.set('s', String(state.seed));
+    if(state.extra) p.set('x', state.extra);
+    return base + '?' + p.toString();
+  }
+
+  function syncUrl(){
+    try {
+      if(location.protocol === 'file:') return;
+      history.replaceState(null, '', buildShareUrl());
+    } catch(e){ /* ignore */ }
+  }
+  // ───────────────────────── events & boot ─────────────────────────
+  function bindEvents(){
+    $('genBtn').addEventListener('click', function(){ if(generateAll(true)) scrollToResultsIfNeeded(); });
+
+    $('rerollBtn').addEventListener('click', function(){
+      state.seed = Math.floor(Math.random() * 1000000000) + 1;
+      generateAll(false);
+    });
+
+    $('shareBtn').addEventListener('click', function(){
+      var d = I18N[state.lang];
+      var url = buildShareUrl();
+      var r = state.batch[state.active];
+      var text = d.shareText.replace('{kw}', r ? r.kw : '').replace('{platform}', PLATFORMS[state.platform][state.lang]);
+      var isMobile = /Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent || '');
+      if(navigator.share && isMobile){
+        navigator.share({ title: d.docTitle, text: text, url: url }).catch(function(err){
+          if(err && err.name === 'AbortError') return;
+          copyText(url).then(function(ok){ if(ok) toast(d.toastShare); });
+        });
+        return;
+      }
+      copyText(url).then(function(ok){ if(ok) toast(d.toastShare); });
+    });
+
+    $('copyAllBtn').addEventListener('click', function(){
+      var r = state.batch[state.active]; if(!r) return;
+      copyWithFeedback($('copyAllBtn'), buildCopyAll(r), 'toastAllCopied');
+    });
+
+    $('copyTitlesBtn').addEventListener('click', function(){
+      var r = state.batch[state.active]; if(!r) return;
+      copyWithFeedback($('copyTitlesBtn'), buildCopyTitles(r), 'toastTitlesCopied');
+    });
+
+    $('abToggleBtn').addEventListener('click', function(){
+      state.showAB = !state.showAB;
+      renderActive();
+    });
+
+    $('copyHashtagsBtn').addEventListener('click', function(){
+      var r = state.batch[state.active]; if(!r) return;
+      copyWithFeedback($('copyHashtagsBtn'), r.hashtags.join(' '), 'toastCopied');
+    });
+
+    $('favCopyAllBtn').addEventListener('click', function(){
+      var d = I18N[state.lang];
+      if(!state.favs.length){ toast(d.toastFavEmpty); return; }
+      copyWithFeedback($('favCopyAllBtn'), buildFavCopy(), 'toastFavCopied');
+    });
+
+    $('favClearBtn').addEventListener('click', function(){
+      if(!state.favs.length) return;
+      state.favs = [];
+      saveFavs();
+      renderFavs();
+      renderActive();
+      toast(I18N[state.lang].toastFavCleared);
+    });
+
+    $('favJumpBtn').addEventListener('click', function(){
+      $('favCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    $('tsvBtn').addEventListener('click', function(){ copyWithFeedback($('tsvBtn'), buildBatchTSV(), 'toastTsv'); });
+    $('csvBtn').addEventListener('click', function(){ copyWithFeedback($('csvBtn'), buildBatchCSV(), 'toastCsv'); });
+
+    $('extra').addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); $('genBtn').click(); } });
+
+    var langBtns = document.querySelectorAll('.lang-btn');
+    for(var i = 0; i < langBtns.length; i++){
+      (function(b){ b.addEventListener('click', function(){ setLang(b.dataset.lang); }); })(langBtns[i]);
+    }
+  }
+
+  function buildKwInputs(params){
+    var grid = $('kwGrid');
+    grid.innerHTML = '';
+    var d = I18N[state.lang];
+    var qs = params && params.get('qs') ? params.get('qs').split('|') : [];
+    for(var i = 0; i < MAX_KW; i++){
+      var f = document.createElement('div');
+      f.className = 'kw-field' + (i === 0 ? ' kw-1' : '');
+      var idx = document.createElement('span');
+      idx.className = 'kw-idx';
+      idx.textContent = String(i + 1);
+      var inp = document.createElement('input');
+      inp.type = 'text';
+      inp.className = 'kw-input';
+      inp.id = 'kw' + i;
+      inp.maxLength = 40;
+      inp.autocomplete = 'off';
+      inp.spellcheck = false;
+      inp.placeholder = i === 0 ? d.kwPh : d.kwPhOpt.replace('{n}', i + 1);
+      inp.setAttribute('aria-label', i === 0 ? d.kwLabel : d.kwPhOpt.replace('{n}', i + 1));
+      if(i === 0){
+        if(params && params.get('q')){ inp.value = params.get('q').slice(0, 40); state.kwAuto = false; }
+        else inp.value = DEFAULT_KW[state.lang];
+      } else if(qs[i]){
+        inp.value = qs[i].slice(0, 40);
+      }
+      inp.addEventListener('input', function(){ state.kwAuto = false; updateBatchNote(); });
+      inp.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); $('genBtn').click(); } });
+      f.appendChild(idx);
+      f.appendChild(inp);
+      grid.appendChild(f);
+    }
+    updateBatchNote();
+  }
+
+  function setLang(lang){
+    if(lang === state.lang) return;
+    state.lang = lang;
+    var btns = document.querySelectorAll('.lang-btn');
+    for(var i = 0; i < btns.length; i++) btns[i].classList.toggle('active', btns[i].dataset.lang === lang);
+    applyI18n();
+    refreshKwPlaceholders();
+    renderPlatformChips();
+    renderExampleChips();
+    if(state.kwAuto){
+      var first = document.querySelector('.kw-input');
+      if(first) first.value = DEFAULT_KW[lang];
+    }
+    renderFavs();
+    if(state.batch.length) generateAll(false);
+  }
+
+  function bootApp(){
+    if(appStarted) return;
+    appStarted = true;
+    var params = new URLSearchParams(location.search);
+    state.lang = params.get('lang') === 'en' ? 'en' : 'ko';
+    var p = params.get('p');
+    state.platform = (p && PLATFORMS[p]) ? p : 'yt';
+    var s = parseInt(params.get('s'), 10);
+    state.seed = (isFinite(s) && s > 0) ? s : (Math.floor(Math.random() * 1000000000) + 1);
+    var x = params.get('x');
+    if(x) $('extra').value = x.slice(0, 60);
+
+    var btns = document.querySelectorAll('.lang-btn');
+    for(var i = 0; i < btns.length; i++){
+      btns[i].classList.toggle('active', btns[i].dataset.lang === state.lang);
+    }
+
+    applyI18n();
+    buildKwInputs(params);
+    renderPlatformChips();
+    renderExampleChips();
+    bindEvents();
+    loadFavs();
+    renderFavs();
+    generateAll(true);
+  }
+
+  // ───────────────────────── lock ─────────────────────────
+  function unlockApp(greet){
+    var lock = $('lockScreen');
+    if(lock) lock.hidden = true;
+    document.body.classList.remove('locked');
+    $('app').hidden = false;
+    if(!appStarted) bootApp();
+    if(greet) toast(I18N[state.lang].toastUnlocked);
+  }
+
+  function tryUnlock(value){
+    var d = I18N[state.lang];
+    var exp = expectedCode();
+    if(!exp || normalizeCode(value) !== exp){
+      $('lockErr').textContent = d.lockErr;
+      var inp = $('codeInput');
+      inp.classList.remove('shake');
+      void inp.offsetWidth;
+      inp.classList.add('shake');
+      return false;
+    }
+    $('lockErr').textContent = '';
+    storageSet(UNLOCK_STORE, '1');
+    unlockApp(true);
+    return true;
+  }
+
+  function initPro(){
+    if(storageGet(UNLOCK_STORE) === '1'){ unlockApp(false); return; }
+    var btn = $('unlockBtn');
+    var inp = $('codeInput');
+    btn.addEventListener('click', function(){ tryUnlock(inp.value); });
+    inp.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); tryUnlock(inp.value); } });
+    try { inp.focus(); } catch(e){}
+  }
+
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', initPro);
+  } else {
+    initPro();
+  }
+})();
+</script>
+</body>
+</html>
