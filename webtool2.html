@@ -128,7 +128,7 @@ button{font-family:inherit;cursor:pointer}
 .hc-badge.bad{background:rgba(232,102,60,.3);color:#FFE7DB}
 .hc-badge.hide{display:none}
 .hc-value{font-family:var(--serif);font-size:clamp(42px,7vw,66px);font-weight:900;color:#FFE0B8;line-height:1.12;margin:10px 0 6px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;word-break:break-all}
-.hc-unit{font-family:var(--sans);font-size:16px;font-weight:700;color:rgba(253,246,234,.75);margin-left:8px;letter-spacing:0}
+.hc-unit{font-family:var(--sans);font-size:16px;font-weight:700;color:rgba(253,246,234,.75);margin-left:2px;letter-spacing:0}
 .hc-formula{margin:0;font-size:13.5px;color:rgba(253,246,234,.86);word-break:keep-all}
 .hc-comment{margin:8px 0 0;font-size:13.5px;font-weight:700;color:#FBF3E6;word-break:keep-all}
 .hc-comment:empty{display:none}
@@ -473,7 +473,7 @@ footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:cent
       shareBtn: '공유',
       copyAllBtn: '전체 복사',
       hourlyLabel: '내 부업의 실질 시급',
-      hourlyUnit: '/ 시간',
+      hourlyUnit: ' / 시간',
       hourlyFormulaTpl: '월 순수익 {profit} ÷ 월 투입 시간 {h} → 실질 시급 {hourly}',
       hourlyNeedH: '월 투입 시간을 1시간 이상 입력하면 계산돼요',
       wageBadgeTpl: '본업 시급의 {ratio}%',
@@ -609,7 +609,7 @@ footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:cent
       shareBtn: 'Share',
       copyAllBtn: 'Copy all',
       hourlyLabel: 'Your real hourly rate',
-      hourlyUnit: '/ hour',
+      hourlyUnit: ' / hour',
       hourlyFormulaTpl: 'Monthly net profit {profit} ÷ {h} worked → {hourly} per hour',
       hourlyNeedH: 'Enter at least 1 hour per month to see your hourly rate',
       wageBadgeTpl: '{ratio}% of day-job wage',
@@ -897,7 +897,7 @@ footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:cent
     // ── KPI: time to goal ──
     var kt = $('kpiTime');
     if(x.goalHours != null){
-      kt.textContent = tpl(d.timeValueTpl, m);
+      kt.textContent = tpl(d.timeValueTpl, { h: m.hours });
       $('kpiTimeSub').textContent = tpl(d.timeSubTpl, m);
     } else {
       kt.textContent = '—';
@@ -963,7 +963,7 @@ footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:cent
     rows.push({
       label: d.brGoalTime,
       f: x.goalHours != null ? tpl(d.brGoalTimeF, { g: fmtN(x.G), hourly: fmtN(x.hourly) }) : '—',
-      r: x.goalHours != null ? (tpl(d.timeValueTpl, m) + ' (' + m.daily + ')') : '—'
+      r: x.goalHours != null ? (tpl(d.timeValueTpl, { h: m.hours }) + ' (' + m.daily + ')') : '—'
     });
     var bl = $('breakList');
     bl.innerHTML = '';
@@ -1056,7 +1056,7 @@ footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:cent
     L2.push('■ ' + d.kpiProfitLabel + ': ' + m.profit + (x.R > 0 ? ' (' + tpl(d.kpiProfitSubTpl, m) + ')' : ''));
     L2.push('■ ' + d.kpiBepLabel + ': ' + (x.bepUnits != null ? tpl(d.bepValueTpl, { n: m.bep }) : '—') + (x.bepUnits != null && x.bepUnits > 0 ? ' (' + tpl(d.bepSubTpl, m) + ')' : ''));
     L2.push('■ ' + d.kpiGoalLabel + ': ' + (x.goalUnits == null ? '—' : (x.gapUnits <= 0 ? (d.goalDoneValue + ' (' + tpl(d.goalDoneSubTpl, m) + ')') : (tpl(d.goalValueTpl, { n: m.gap }) + ' (' + tpl(d.goalSubTpl, m) + ')'))));
-    L2.push('■ ' + d.kpiTimeLabel + ': ' + (x.goalHours != null ? (tpl(d.timeValueTpl, m) + ' (' + m.daily + ')') : '—'));
+    L2.push('■ ' + d.kpiTimeLabel + ': ' + (x.goalHours != null ? (tpl(d.timeValueTpl, { h: m.hours }) + ' (' + m.daily + ')') : '—'));
     L2.push('');
     L2.push(d.copyFooter);
     return L2.join('\n');
