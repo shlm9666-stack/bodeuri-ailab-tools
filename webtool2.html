@@ -494,7 +494,7 @@ footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:cent
       goalDoneSubTpl: '목표 {g}을 {over} 넘었어요',
       goalNone: '목표 월 순수익을 입력해 주세요',
       kpiTimeLabel: '목표 달성 필요 시간',
-      timeValueTpl: '월 {h}시간',
+      timeValueTpl: '월 {h}',
       timeSubTpl: '하루 약 {daily} (월 30일 기준) · 목표 {g} ÷ 시급 {hourly}',
       timeLoss: '적자 상태라 목표까지 필요한 시간을 계산할 수 없어요',
       timeNeedHourly: '실질 시급이 계산되면 같이 보여드려요',
@@ -506,7 +506,7 @@ footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:cent
       diagProfitNeg: '월 {loss} 적자예요. 지금 속도로는 일할수록 손해예요.',
       diagWageHigh: '본업 시급 {w}보다 시급이 시간당 {diff} 더 높아요 ({ratio}%).',
       diagWageLow: '본업 시급 {w}의 {ratio}% 수준이에요 — 시간당 {diff} 부족해요.',
-      diagBepOk: '손익분기 판매량은 월 {bep}개예요. 지금 월 {sold}개를 팔고 있으니 이미 {over}개 넘게 팔고 있어요.',
+      diagBepOk: '손익분기 판매량은 월 {bep}개예요. 지금 월 {sold}개를 팔고 있으니 이미 {overBep}개 넘게 팔고 있어요.',
       diagBepShort: '손익분기 판매량은 월 {bep}개({bepRev}어치)예요. 지금 {sold}개를 팔고 있으니 {need}개 더 팔면 본전이에요.',
       diagBepNoFixed: '고정비가 0원이라 첫 판매부터 바로 이익이에요.',
       diagBepImpossible: '판매가가 개당 변동비보다 낮아요 — 한 개 팔 때마다 손해라 판매가·변동비를 먼저 점검해 보세요.',
@@ -642,7 +642,7 @@ footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:cent
       diagProfitNeg: 'You are {loss} in the red each month. At this pace, more work means more loss.',
       diagWageHigh: 'Your hourly rate is {diff} above your day-job wage of {w} ({ratio}%).',
       diagWageLow: 'Your hourly rate is {ratio}% of your day-job wage {w} — {diff} short per hour.',
-      diagBepOk: 'Break-even is {bep} sales/month. You are already selling {sold}/month — {over} above break-even.',
+      diagBepOk: 'Break-even is {bep} sales/month. You are already selling {sold}/month — {overBep} above break-even.',
       diagBepShort: 'Break-even is {bep} sales/month ({bepRev}). You sell {sold}/month — {need} more to cover costs.',
       diagBepNoFixed: 'No fixed costs, so the first sale is already profit.',
       diagBepImpossible: 'Your unit price is below variable cost — check price and variable cost first.',
@@ -723,11 +723,11 @@ footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:cent
   function fmtPct(p){
     if(p == null || !isFinite(p)) return '—';
     var v = Math.round(p * 10) / 10;
-    return v.toLocaleString('ko-KR') + '%';
+    return v.toLocaleString('ko-KR');
   }
   function fmtRatio(r){
     if(r == null || !isFinite(r)) return '—';
-    return Math.round(r).toLocaleString('ko-KR') + '%';
+    return Math.round(r).toLocaleString('ko-KR');
   }
   function fmtUnits(n){
     if(n == null || !isFinite(n)) return '—';
@@ -877,7 +877,7 @@ footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:cent
       kb.textContent = tpl(d.bepValueTpl, { n: '0' });
       $('kpiBepSub').textContent = d.bepZero;
     } else {
-      kb.textContent = tpl(d.bepValueTpl, m);
+      kb.textContent = tpl(d.bepValueTpl, { n: m.bep });
       $('kpiBepSub').textContent = tpl(d.bepSubTpl, m);
     }
 
@@ -890,7 +890,7 @@ footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:cent
       kg.textContent = d.goalDoneValue;
       $('kpiGoalSub').textContent = tpl(d.goalDoneSubTpl, m);
     } else {
-      kg.textContent = tpl(d.goalValueTpl, m);
+      kg.textContent = tpl(d.goalValueTpl, { n: m.gap });
       $('kpiGoalSub').textContent = tpl(d.goalSubTpl, m);
     }
 
@@ -1054,8 +1054,8 @@ footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:cent
     L2.push('');
     L2.push('■ ' + d.hourlyLabel + ': ' + (x.hourly != null ? m.hourly : '—') + (x.wageRatio != null ? ' (' + tpl(d.wageBadgeTpl, m) + ')' : ''));
     L2.push('■ ' + d.kpiProfitLabel + ': ' + m.profit + (x.R > 0 ? ' (' + tpl(d.kpiProfitSubTpl, m) + ')' : ''));
-    L2.push('■ ' + d.kpiBepLabel + ': ' + (x.bepUnits != null ? tpl(d.bepValueTpl, m) : '—') + (x.bepUnits != null && x.bepUnits > 0 ? ' (' + tpl(d.bepSubTpl, m) + ')' : ''));
-    L2.push('■ ' + d.kpiGoalLabel + ': ' + (x.goalUnits == null ? '—' : (x.gapUnits <= 0 ? (d.goalDoneValue + ' (' + tpl(d.goalDoneSubTpl, m) + ')') : (tpl(d.goalValueTpl, m) + ' (' + tpl(d.goalSubTpl, m) + ')'))));
+    L2.push('■ ' + d.kpiBepLabel + ': ' + (x.bepUnits != null ? tpl(d.bepValueTpl, { n: m.bep }) : '—') + (x.bepUnits != null && x.bepUnits > 0 ? ' (' + tpl(d.bepSubTpl, m) + ')' : ''));
+    L2.push('■ ' + d.kpiGoalLabel + ': ' + (x.goalUnits == null ? '—' : (x.gapUnits <= 0 ? (d.goalDoneValue + ' (' + tpl(d.goalDoneSubTpl, m) + ')') : (tpl(d.goalValueTpl, { n: m.gap }) + ' (' + tpl(d.goalSubTpl, m) + ')'))));
     L2.push('■ ' + d.kpiTimeLabel + ': ' + (x.goalHours != null ? (tpl(d.timeValueTpl, m) + ' (' + m.daily + ')') : '—'));
     L2.push('');
     L2.push(d.copyFooter);
