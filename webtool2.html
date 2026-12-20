@@ -262,7 +262,7 @@ footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:cent
   </section>
 
   <section class="panel" aria-labelledby="calcTitle">
-    <h2 id="calcTitle" class="sr-only">입력</h2>
+    <h2 id="calcTitle" class="sr-only" data-i18n="calcTitle">입력</h2>
     <div>
       <span class="mini-label" data-i18n="presetLabel">예시 시나리오로 빠르게 채우기</span>
       <div class="chips" id="presetChips" role="group" aria-label="Presets"></div>
@@ -438,6 +438,7 @@ footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:cent
       brandChip: '무료 웹툴 2호',
       tool1Link: '← 웹툴 1호 · 후킹 문구 생성기',
       heroEyebrow: '● 0원 · 가입 없이 바로 쓰는 무료 웹툴',
+      calcTitle: '입력',
       heroTitle: '1인 부업 <em>시급 · 손익분기</em><br>계산기',
       heroLead: '매출·시간·비용만 넣으면 — 내 부업의 실질 시급, 손익분기 판매량, 목표까지 필요한 개수와 시간이 바로 나와요. 크몽 전자책 · 디지털 템플릿 · 쿠팡 파트너스 · 블로그 수익화에 모두 쓸 수 있어요.',
       stat1: '실질 시급 한눈에',
@@ -574,6 +575,7 @@ footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:cent
       brandChip: 'Free Tool #2',
       tool1Link: '← Tool #1 · Hook Copy Generator',
       heroEyebrow: '● ₩0 · No sign-up, use it right now',
+      calcTitle: 'Inputs',
       heroTitle: 'Side-Hustle <em>Hourly Rate</em><br>& Break-Even Calculator',
       heroLead: 'Enter revenue, hours and costs — get your real hourly rate, break-even volume, and the sales and time you need to reach your goal instantly. Works for ebooks, digital templates, Coupang Partners, blogs and more.',
       stat1: 'Real hourly rate',
@@ -901,7 +903,7 @@ footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:cent
       $('kpiTimeSub').textContent = tpl(d.timeSubTpl, m);
     } else {
       kt.textContent = '—';
-      $('kpiTimeSub').textContent = (x.hourly != null && x.hourly <= 0) ? d.timeLoss : d.timeNeedHourly;
+      $('kpiTimeSub').textContent = (x.hourly != null && x.hourly <= 0) ? d.timeLoss : (x.G <= 0 ? d.goalNone : d.timeNeedHourly);
     }
 
     // ── diagnosis ──
