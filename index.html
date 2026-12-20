@@ -60,6 +60,9 @@ button{font-family:inherit;cursor:pointer}
 .brand-text strong{font-family:var(--serif);font-size:16px;font-weight:900;letter-spacing:-.01em}
 .brand-text span{font-size:11px;color:var(--faint);font-weight:500;white-space:nowrap}
 .brand-chip{font-size:11.5px;font-weight:700;color:var(--teal);background:var(--teal-soft);padding:4px 9px;border-radius:999px;white-space:nowrap}
+.top-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tool-link{font-size:12.5px;font-weight:700;color:var(--teal-dark);background:var(--teal-soft);padding:6px 12px;border-radius:999px;text-decoration:none;white-space:nowrap;transition:.15s}
+.tool-link:hover{background:#D4EAE5}
 .lang-toggle{display:flex;background:#F1E8DA;border-radius:999px;padding:3px;gap:2px}
 .lang-btn{border:0;background:transparent;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;color:var(--muted);transition:.15s}
 .lang-btn.active{background:var(--card);color:var(--teal);box-shadow:0 2px 8px rgba(59,42,30,.12)}
@@ -145,6 +148,14 @@ button{font-family:inherit;cursor:pointer}
 .credit-brand{font-family:var(--serif);font-weight:900;color:var(--teal);font-size:14px}
 .credit-pro{margin:4px 0 0;font-size:12.5px;color:var(--coral-dark);font-weight:700}
 
+/* ── cross link ── */
+.cross{margin-top:26px}
+.cross-card{display:flex;flex-direction:column;gap:4px;background:var(--card);border:1.5px dashed #BFDAD5;border-radius:20px;padding:18px 20px;text-decoration:none;color:var(--ink);box-shadow:0 8px 22px rgba(59,42,30,.05);transition:.15s}
+.cross-card:hover{border-style:solid;border-color:var(--teal);transform:translateY(-1px)}
+.cross-badge{align-self:flex-start;font-size:11.5px;font-weight:700;color:var(--teal);background:var(--teal-soft);padding:3px 9px;border-radius:999px}
+.cross-title{font-family:var(--serif);font-size:19px;font-weight:900;color:var(--teal-dark);letter-spacing:-.01em}
+.cross-sub{font-size:13px;color:var(--muted);word-break:keep-all}
+
 /* ── pro banner ── */
 .pro{margin-top:26px;border-radius:26px;padding:26px 26px 28px;background:radial-gradient(500px 240px at 100% 0%, rgba(232,102,60,.32), transparent 65%),linear-gradient(135deg,#125C53,#17786B 55%,#1E8A7B);color:#FDF6EA;box-shadow:0 18px 44px rgba(15,92,82,.28);position:relative;overflow:hidden}
 .pro-badge{display:inline-block;background:var(--coral);color:#fff;font-size:12px;font-weight:800;padding:5px 11px;border-radius:999px;letter-spacing:.02em}
@@ -210,9 +221,12 @@ footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:cent
     </div>
     <span class="brand-chip" data-i18n="brandChip">무료 웹툴 1호</span>
   </div>
-  <div class="lang-toggle" role="group" aria-label="Language / 언어">
-    <button type="button" class="lang-btn active" data-lang="ko">한국어</button>
-    <button type="button" class="lang-btn" data-lang="en">EN</button>
+  <div class="top-right">
+    <a class="tool-link" href="webtool2.html" data-i18n="tool2Link">웹툴 2호 · 손익분기 계산기 →</a>
+    <div class="lang-toggle" role="group" aria-label="Language / 언어">
+      <button type="button" class="lang-btn active" data-lang="ko">한국어</button>
+      <button type="button" class="lang-btn" data-lang="en">EN</button>
+    </div>
   </div>
 </header>
 
@@ -302,6 +316,14 @@ footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:cent
     </div>
   </section>
 
+  <section class="cross" aria-label="다른 무료 웹툴">
+    <a class="cross-card" href="webtool2.html">
+      <span class="cross-badge" data-i18n="cross2Badge">무료 웹툴 2호</span>
+      <span class="cross-title" data-i18n="cross2Title">1인 부업 시급 · 손익분기 계산기 →</span>
+      <span class="cross-sub" data-i18n="cross2Sub">매출·시간·비용만 넣으면 실질 시급, 손익분기 판매량, 목표까지 필요한 개수와 시간이 바로 나와요</span>
+    </a>
+  </section>
+
   <section class="pro" id="pro" aria-labelledby="proTitle">
     <span class="pro-badge" data-i18n="proBadge">PRO 패키지 · 런칭 특가</span>
     <h2 id="proTitle" data-i18n="proTitle">더 많이, 더 다양하게 뽑고 싶다면</h2>
@@ -388,6 +410,10 @@ footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:cent
       footerCredit: 'Powered by 보들이 AI 실험실 (@bodeuri_ailab-w8h)',
       footerLine: '0원부터 시작하는 보들이의 AI 실험실 · 무료 웹툴 1호',
       footerTag: '천천히, 오래 같이 가요.',
+      tool2Link: '웹툴 2호 · 손익분기 계산기 →',
+      cross2Badge: '무료 웹툴 2호',
+      cross2Title: '1인 부업 시급 · 손익분기 계산기 →',
+      cross2Sub: '매출·시간·비용만 넣으면 실질 시급, 손익분기 판매량, 목표까지 필요한 개수와 시간이 바로 나와요',
       toastCopied: '복사됐어요!',
       toastTitlesCopied: '제목 10개를 복사했어요!',
       toastAllCopied: '전체 결과를 복사했어요!',
@@ -455,6 +481,10 @@ footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:cent
       footerCredit: 'Powered by 보들이 AI 실험실 (@bodeuri_ailab-w8h)',
       footerLine: "Bodeuri's AI Lab, starting from ₩0 · Free Tool #1",
       footerTag: 'Slowly, together, for a long time.',
+      tool2Link: 'Tool #2 · Break-Even Calculator →',
+      cross2Badge: 'Free Tool #2',
+      cross2Title: 'Side-Hustle Hourly Rate & Break-Even Calculator →',
+      cross2Sub: 'Enter revenue, hours and costs → real hourly rate, break-even volume, and the sales and time left to your goal',
       toastCopied: 'Copied!',
       toastTitlesCopied: 'Copied all 10 titles!',
       toastAllCopied: 'Copied the full result!',
