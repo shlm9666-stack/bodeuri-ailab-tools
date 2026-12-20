@@ -1,9 +1,10 @@
-# 보들이 AI 실험실 — 무료 웹툴 1호 · 2호
+# 보들이 AI 실험실 — 무료 웹툴 1호 · 2호 · 3호
 
 0원으로 쓰는 정적 웹툴입니다. 외부 유료 API 없이 브라우저에서 바로 동작합니다.
 
 - 무료 웹툴 1호 (10초 후킹 제목 · 홍보문구 생성기): `index.html` → https://shlm9666-stack.github.io/bodeuri-ailab-tools/
 - 무료 웹툴 2호 (1인 부업 시급 · 손익분기 계산기): `webtool2.html` → https://shlm9666-stack.github.io/bodeuri-ailab-tools/webtool2.html
+- 무료 웹툴 3호 (유튜브 쇼츠·릴스 3초 후킹 대본 · 체크리스트 생성기): `webtool3.html` → https://shlm9666-stack.github.io/bodeuri-ailab-tools/webtool3.html
 - 프로 웹툴 (이용 코드 잠금): `pro.html` → https://shlm9666-stack.github.io/bodeuri-ailab-tools/pro.html
 
 문의·저작권: 보들이 AI 실험실. 이 저장소의 파일은 사전 허락 없이 재판매·재배포할 수 없습니다.

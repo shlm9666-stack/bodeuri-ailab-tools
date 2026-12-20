@@ -1,0 +1,1405 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>유튜브 쇼츠·릴스 3초 후킹 대본·체크리스트 생성기 | 보들이 AI 실험실 무료 웹툴 3호</title>
+<meta name="description" content="주제 키워드 하나로 유튜브 쇼츠·릴스 3초 후킹 문장 10선, 15·30·60초 타임코드 대본, 촬영 전 체크리스트, 제목·해시태그까지 0.1초 만에 만들어 주는 무료 웹툴. 보들이 AI 실험실 무료 웹툴 3호.">
+<meta property="og:title" content="유튜브 쇼츠·릴스 3초 후킹 대본·체크리스트 생성기 | 보들이 AI 실험실 무료 웹툴 3호">
+<meta property="og:description" content="키워드 하나로 3초 후킹 10선 · 타임코드 대본 · 촬영 체크리스트 · 제목·해시태그를 0원, 가입 없이 바로 뽑아 보세요.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#17786B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%2317786B'/%3E%3Ccircle cx='20' cy='20' r='11' fill='%23FFE3BD'/%3E%3Ccircle cx='20' cy='20' r='5' fill='%23E8663C'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAF5EC;
+  --card:#FFFDF9;
+  --cream:#FBF6EE;
+  --ink:#3B2A1E;
+  --muted:#7B6A5A;
+  --faint:#9C8B7A;
+  --teal:#17786B;
+  --teal-dark:#0F5C52;
+  --teal-soft:#E4F1EE;
+  --coral:#E8663C;
+  --coral-dark:#C9502A;
+  --coral-soft:#FCEBE2;
+  --line:#E8DCCB;
+  --line-soft:#F0E7DA;
+  --shadow:0 14px 40px rgba(59,42,30,.09);
+  --radius:22px;
+  --serif:'Noto Serif KR','MaruBuri','Nanum Myeongjo',Georgia,serif;
+  --sans:'Noto Sans KR',system-ui,-apple-system,'Segoe UI',Roboto,'Malgun Gothic',sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:var(--sans);
+  color:var(--ink);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(900px 480px at 88% -100px, rgba(240,178,120,.22), transparent 62%),
+    radial-gradient(720px 520px at -10% 18%, rgba(23,120,107,.10), transparent 60%),
+    radial-gradient(700px 500px at 105% 68%, rgba(232,102,60,.08), transparent 60%),
+    linear-gradient(180deg,#FBF6EE 0%,#FAF5EC 45%,#F5EEE2 100%);
+  min-height:100vh;
+}
+button{font-family:inherit;cursor:pointer}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* ── top bar ── */
+.topbar{max-width:1060px;margin:0 auto;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{width:34px;height:34px;flex:0 0 auto;border-radius:50%;box-shadow:0 4px 12px rgba(23,120,107,.25)}
+.brand-text{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.brand-text strong{font-family:var(--serif);font-size:16px;font-weight:900;letter-spacing:-.01em}
+.brand-text span{font-size:11px;color:var(--faint);font-weight:500;white-space:nowrap}
+.brand-chip{font-size:11.5px;font-weight:700;color:var(--teal);background:var(--teal-soft);padding:4px 9px;border-radius:999px;white-space:nowrap}
+.top-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tool-link{font-size:12.5px;font-weight:700;color:var(--teal-dark);background:var(--teal-soft);padding:6px 12px;border-radius:999px;text-decoration:none;white-space:nowrap;transition:.15s}
+.tool-link:hover{background:#D4EAE5}
+.lang-toggle{display:flex;background:#F1E8DA;border-radius:999px;padding:3px;gap:2px}
+.lang-btn{border:0;background:transparent;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;color:var(--muted);transition:.15s}
+.lang-btn.active{background:var(--card);color:var(--teal);box-shadow:0 2px 8px rgba(59,42,30,.12)}
+
+/* ── layout ── */
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+
+/* ── hero ── */
+.hero{padding:26px 0 16px}
+.eyebrow{display:inline-flex;align-items:center;font-size:12.5px;font-weight:700;color:var(--teal);background:var(--teal-soft);padding:7px 13px;border-radius:999px;letter-spacing:.01em}
+.hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(32px,5.4vw,54px);line-height:1.16;letter-spacing:-.02em;margin:16px 0 12px;word-break:keep-all}
+.hero h1 em{font-style:normal;color:var(--coral)}
+.hero .lead{margin:0;font-size:16px;color:var(--muted);max-width:720px;line-height:1.72;word-break:keep-all}
+.hero-stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.stat{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.stat::before{content:"✓";color:var(--teal);font-weight:700}
+
+/* ── input panel ── */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin-top:10px}
+.mini-label{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:7px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:#FFF9F1;color:var(--ink);border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:600;transition:.15s}
+.chip:hover{border-color:var(--teal);color:var(--teal)}
+.chip.active{background:var(--teal);border-color:var(--teal);color:#fff;box-shadow:0 6px 14px rgba(23,120,107,.25)}
+.platform-tip{margin:8px 2px 0;font-size:12.5px;color:var(--faint);min-height:18px;word-break:keep-all}
+.opt-row{margin-top:18px}
+.form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 14px;margin-top:18px}
+.fld.span2{grid-column:span 2}
+.field-label{display:block;font-size:13px;font-weight:700;color:var(--ink);margin-bottom:7px}
+.fld input{
+  width:100%;height:52px;border:1.5px solid var(--line);border-radius:14px;background:#FFFCF7;
+  padding:0 14px;font-family:var(--sans);font-size:16px;font-weight:700;color:var(--ink);outline:none;
+  transition:border-color .15s,box-shadow .15s;
+}
+.fld input:focus{border-color:var(--teal);box-shadow:0 0 0 4px rgba(23,120,107,.14)}
+.fld input::placeholder{color:#B4A595;font-weight:500}
+.hint{margin:6px 2px 0;font-size:11.5px;color:var(--faint);line-height:1.45;word-break:keep-all}
+.calc-row{display:flex;align-items:center;gap:14px;margin-top:22px;flex-wrap:wrap}
+.btn-primary{height:56px;padding:0 26px;border:0;border-radius:16px;background:var(--coral);color:#fff;font-size:16px;font-weight:700;white-space:nowrap;box-shadow:0 8px 20px rgba(232,102,60,.28);transition:background .15s,transform .12s}
+.btn-primary:hover{background:var(--coral-dark);transform:translateY(-1px)}
+.btn-primary:active{transform:translateY(0)}
+.calc-note{font-size:12.5px;color:var(--faint)}
+
+/* ── results ── */
+.results{margin-top:34px;scroll-margin-top:14px}
+.result-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.time-pill{display:inline-flex;font-size:12px;font-weight:700;color:var(--teal);background:var(--teal-soft);padding:5px 10px;border-radius:999px;margin-bottom:8px}
+.result-head h2{font-family:var(--serif);font-size:28px;margin:0;font-weight:900;letter-spacing:-.01em}
+.head-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn-ghost{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:9px 13px;font-size:13px;font-weight:700;transition:.15s}
+.btn-ghost:hover{border-color:var(--teal);color:var(--teal)}
+.btn-teal{border:0;background:var(--teal);color:#fff;border-radius:12px;padding:10px 16px;font-size:13px;font-weight:700;box-shadow:0 6px 16px rgba(23,120,107,.25);transition:.15s}
+.btn-teal:hover{background:var(--teal-dark)}
+
+.hero-card{
+  margin-top:14px;border-radius:26px;padding:26px 28px 24px;color:#FDF6EA;position:relative;overflow:hidden;
+  background:radial-gradient(520px 260px at 100% 0%, rgba(232,102,60,.34), transparent 65%),linear-gradient(135deg,#11544B,#17786B 55%,#1E8A7B);
+  box-shadow:0 18px 44px rgba(15,92,82,.28);
+}
+.hc-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hc-label{font-size:13.5px;font-weight:700;color:rgba(253,246,234,.85);letter-spacing:.02em}
+.hc-badge{display:inline-flex;align-items:center;font-size:12px;font-weight:800;padding:5px 11px;border-radius:999px;background:rgba(255,224,184,.2);color:#FFE0B8;white-space:nowrap}
+.hc-badge.hide{display:none}
+.hc-hook{font-family:var(--serif);font-size:clamp(24px,4.2vw,38px);font-weight:900;color:#FFE0B8;line-height:1.34;margin:12px 0 8px;letter-spacing:-.01em;word-break:keep-all}
+.hc-formula{margin:0;font-size:13.5px;color:rgba(253,246,234,.86);word-break:keep-all}
+.hc-comment{margin:8px 0 0;font-size:13.5px;font-weight:700;color:#FBF3E6;word-break:keep-all}
+
+.kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 8px 26px rgba(59,42,30,.06);margin-top:14px}
+.kpi-grid .card{margin-top:0}
+.kpi-label{display:inline-block;font-size:12px;font-weight:700;color:var(--teal);background:var(--teal-soft);padding:4px 10px;border-radius:999px}
+.kpi-value{font-family:var(--serif);font-size:26px;font-weight:900;margin:11px 0 5px;letter-spacing:-.01em;line-height:1.22;word-break:keep-all}
+.kpi-sub{margin:0;font-size:12px;color:var(--muted);line-height:1.55;word-break:keep-all}
+.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.card-head h3{font-family:var(--serif);font-size:21px;margin:0 0 3px;font-weight:900;letter-spacing:-.01em}
+.card-sub{margin:0;font-size:12.5px;color:var(--faint);word-break:keep-all}
+.count-pill{font-size:12px;font-weight:800;color:var(--teal);background:var(--teal-soft);padding:5px 11px;border-radius:999px;white-space:nowrap}
+
+/* hook list */
+.hook-list{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.hook-item{display:flex;gap:10px;align-items:flex-start;padding:12px 13px;background:var(--cream);border:1px solid var(--line-soft);border-radius:14px}
+.hook-num{flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.hook-body{flex:1 1 auto;min-width:0}
+.hook-style{display:inline-block;font-size:11px;font-weight:700;color:var(--teal-dark);background:var(--teal-soft);padding:2px 8px;border-radius:999px;margin-bottom:4px}
+.hook-text{display:block;font-size:15px;font-weight:700;line-height:1.58;word-break:keep-all}
+.hook-copy{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--teal-dark);border-radius:10px;padding:6px 10px;font-size:12px;font-weight:700;transition:.15s;white-space:nowrap}
+.hook-copy:hover{border-color:var(--teal);background:var(--teal-soft)}
+
+/* script */
+.script-list{display:grid;gap:10px}
+.sc-row{display:grid;grid-template-columns:84px 1fr;gap:14px;padding:13px 14px;background:var(--cream);border:1px solid var(--line-soft);border-radius:16px}
+.sc-time{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;background:var(--teal);color:#fff;border-radius:12px;padding:8px 6px;font-weight:800;font-size:13px;font-variant-numeric:tabular-nums;min-height:52px}
+.sc-time small{font-size:10.5px;font-weight:600;opacity:.85;margin-top:2px}
+.sc-purpose{display:inline-block;font-size:11px;font-weight:700;color:var(--coral-dark);background:var(--coral-soft);padding:2px 8px;border-radius:999px;margin-bottom:4px}
+.sc-line{display:block;font-size:15px;font-weight:700;line-height:1.62;word-break:keep-all}
+.sc-tip{display:block;margin-top:5px;font-size:12.5px;color:var(--muted);line-height:1.55;word-break:keep-all}
+.sc-tip::before{content:"🎬 ";}
+
+/* checklist */
+.check-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ck-item{display:flex;align-items:flex-start;gap:11px;padding:11px 13px;background:var(--cream);border:1px solid var(--line-soft);border-radius:14px;font-size:14.5px;line-height:1.55;word-break:keep-all;cursor:pointer;transition:.15s}
+.ck-item:hover{border-color:#BFDAD5}
+.ck-item input{flex:0 0 auto;width:20px;height:20px;margin:2px 0 0;accent-color:var(--teal);cursor:pointer}
+.ck-item.done{background:var(--teal-soft);border-color:#BFDAD5;color:var(--teal-dark)}
+.ck-item.done .ck-text{text-decoration:line-through;opacity:.8}
+.ck-text{flex:1}
+.ck-progress{font-size:12.5px;font-weight:700;color:var(--teal-dark)}
+
+/* titles & tags */
+.title-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.title-list li{padding:10px 13px;background:var(--cream);border:1px solid var(--line-soft);border-radius:12px;font-size:14.5px;font-weight:700;line-height:1.55;word-break:keep-all}
+.tag-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.tag{display:inline-flex;align-items:center;font-size:12.5px;font-weight:700;color:var(--teal-dark);background:var(--teal-soft);padding:6px 11px;border-radius:999px;word-break:break-all}
+
+.credit-box{margin-top:16px;text-align:center;padding:14px 16px;border-radius:16px;background:linear-gradient(180deg,#FFF9F1,#FBF3E7);border:1px solid var(--line-soft)}
+.credit-brand{font-family:var(--serif);font-weight:900;color:var(--teal);font-size:14px}
+.credit-pro{margin:4px 0 0;font-size:12.5px;color:var(--coral-dark);font-weight:700}
+
+/* ── cross link ── */
+.cross{margin-top:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cross-card{display:flex;flex-direction:column;gap:4px;background:var(--card);border:1.5px dashed #BFDAD5;border-radius:20px;padding:18px 20px;text-decoration:none;color:var(--ink);box-shadow:0 8px 22px rgba(59,42,30,.05);transition:.15s}
+.cross-card:hover{border-style:solid;border-color:var(--teal);transform:translateY(-1px)}
+.cross-badge{align-self:flex-start;font-size:11.5px;font-weight:700;color:var(--teal);background:var(--teal-soft);padding:3px 9px;border-radius:999px}
+.cross-title{font-family:var(--serif);font-size:18px;font-weight:900;color:var(--teal-dark);letter-spacing:-.01em;line-height:1.35;word-break:keep-all}
+.cross-sub{font-size:13px;color:var(--muted);word-break:keep-all}
+
+/* ── pro banner ── */
+.pro{margin-top:22px;border-radius:26px;padding:26px 26px 28px;background:radial-gradient(500px 240px at 100% 0%, rgba(232,102,60,.32), transparent 65%),linear-gradient(135deg,#125C53,#17786B 55%,#1E8A7B);color:#FDF6EA;box-shadow:0 18px 44px rgba(15,92,82,.28);position:relative;overflow:hidden}
+.pro-badge{display:inline-block;background:var(--coral);color:#fff;font-size:12px;font-weight:800;padding:5px 11px;border-radius:999px;letter-spacing:.02em}
+.pro h2{font-family:var(--serif);font-size:26px;margin:12px 0 4px;font-weight:900;letter-spacing:-.01em;word-break:keep-all}
+.pro-lead{margin:0;font-size:14px;color:rgba(253,246,234,.82);max-width:600px;word-break:keep-all}
+.price-row{display:flex;align-items:baseline;gap:10px;margin:16px 0 12px;flex-wrap:wrap}
+.price-reg{font-size:14px;color:rgba(253,246,234,.65);text-decoration:line-through}
+.price-now{font-family:var(--serif);font-size:40px;font-weight:900;color:#FFE0B8;line-height:1}
+.price-note{font-size:12.5px;font-weight:700;background:rgba(255,224,184,.16);color:#FFE0B8;padding:4px 9px;border-radius:999px}
+.pro-list{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:8px}
+.pro-list li{display:flex;gap:9px;align-items:flex-start;font-size:14px;color:#FBF3E6;line-height:1.5;word-break:keep-all}
+.pro-list li::before{content:"✓";flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:rgba(255,224,184,.22);color:#FFE0B8;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.btn-pro{border:0;background:#FFF4E2;color:var(--teal-dark);font-weight:800;font-size:15px;border-radius:14px;padding:13px 22px;box-shadow:0 10px 22px rgba(0,0,0,.16);transition:.15s}
+.btn-pro:hover{background:#fff;transform:translateY(-1px)}
+
+/* ── footer ── */
+footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:center;color:var(--muted);font-size:12.5px}
+.foot-credit{font-family:var(--serif);font-weight:900;font-size:14px;color:var(--teal)}
+.foot-line{margin-top:4px}
+.foot-tag{margin-top:6px;font-family:var(--serif);font-size:13px;color:var(--ink);font-weight:700}
+
+/* ── toast ── */
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);background:#3B2A1E;color:#FFF6E9;font-size:13.5px;font-weight:700;padding:11px 18px;border-radius:999px;box-shadow:0 12px 28px rgba(59,42,30,.3);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:99;max-width:calc(100vw - 32px);text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.pop{animation:pop .3s ease}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+@media(max-width:860px){
+  .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fld.span2{grid-column:span 2}
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cross{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .wrap{padding:0 14px}
+  .topbar{padding:14px 16px}
+  .brand-text span{display:none}
+  .hero{padding:14px 0 12px}
+  .hero .lead{font-size:15px}
+  .panel{padding:16px}
+  .form-grid{grid-template-columns:1fr;gap:14px}
+  .fld.span2{grid-column:auto}
+  .btn-primary{width:100%}
+  .calc-row{gap:10px}
+  .card{padding:17px}
+  .result-head h2{font-size:24px}
+  .hero-card{padding:22px 18px 20px;border-radius:22px}
+  .kpi-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .kpi-value{font-size:22px}
+  .sc-row{grid-template-columns:1fr;gap:8px}
+  .sc-time{flex-direction:row;gap:6px;min-height:0;padding:6px 12px;justify-self:start}
+  .hook-item{flex-wrap:wrap}
+  .hook-copy{margin-left:34px}
+  .pro{padding:22px 18px 24px;border-radius:22px}
+  .pro h2{font-size:22px}
+  .price-now{font-size:34px}
+  .credit-box{padding:12px 12px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#17786B"/><circle cx="20" cy="20" r="11" fill="#FFE3BD"/><circle cx="20" cy="20" r="5" fill="#E8663C"/></svg>
+    <div class="brand-text">
+      <strong data-i18n="brandName">보들이 AI 실험실</strong>
+      <span data-i18n="topTag">0원부터 시작하는 보들이의 AI 실험실</span>
+    </div>
+    <span class="brand-chip" data-i18n="brandChip">무료 웹툴 3호</span>
+  </div>
+  <div class="top-right">
+    <a class="tool-link" href="webtool2.html" data-i18n="tool2Link">← 웹툴 2호 · 손익분기 계산기</a>
+    <a class="tool-link" href="index.html" data-i18n="tool1Link">웹툴 1호 · 후킹 문구 →</a>
+    <div class="lang-toggle" role="group" aria-label="Language / 언어">
+      <button type="button" class="lang-btn active" data-lang="ko">한국어</button>
+      <button type="button" class="lang-btn" data-lang="en">EN</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow" data-i18n="heroEyebrow">● 0원 · 가입 없이 바로 쓰는 무료 웹툴</span>
+    <h1 data-i18n="heroTitle">유튜브 쇼츠·릴스 <em>3초 후킹</em><br>대본 · 체크리스트 생성기</h1>
+    <p class="lead" data-i18n="heroLead">주제 키워드 하나만 넣으면 — 3초 안에 손가락을 멈추게 하는 후킹 문장 10선, 15·30·60초 타임코드 대본, 촬영 전 체크리스트, 제목·해시태그까지 바로 나와요. 유튜브 쇼츠 · 인스타 릴스 · 틱톡에 그대로 쓸 수 있어요.</p>
+    <div class="hero-stats">
+      <span class="stat" data-i18n="stat1">3초 후킹 문장 10선</span>
+      <span class="stat" data-i18n="stat2">타임코드 대본 자동 생성</span>
+      <span class="stat" data-i18n="stat3">촬영 체크리스트</span>
+      <span class="stat" data-i18n="stat4">복사 한 번으로 끝</span>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="calcTitle">
+    <h2 id="calcTitle" class="sr-only" data-i18n="calcTitle">입력</h2>
+    <div>
+      <span class="mini-label" data-i18n="presetLabel">예시 시나리오로 빠르게 채우기</span>
+      <div class="chips" id="presetChips" role="group" aria-label="Presets"></div>
+      <p class="platform-tip" id="presetTip"></p>
+    </div>
+
+    <div class="form-grid">
+      <div class="fld span2">
+        <label class="field-label" for="kw" data-i18n="fKw">주제 키워드</label>
+        <input id="kw" type="text" maxlength="40" autocomplete="off" placeholder="예: 크몽 전자책">
+        <p class="hint" data-i18n="hKw">영상으로 다룰 주제를 한 단어~한 줄로 적어 주세요</p>
+      </div>
+      <div class="fld">
+        <label class="field-label" for="aud" data-i18n="fAud">시청자 (선택)</label>
+        <input id="aud" type="text" maxlength="40" autocomplete="off" placeholder="예: 퇴근 후 부업하는 직장인">
+        <p class="hint" data-i18n="hAud">누구에게 말하는지 정하면 문장이 더 날카로워져요</p>
+      </div>
+    </div>
+
+    <div class="opt-row">
+      <span class="mini-label" data-i18n="toneLabel">말투 · 후킹 스타일</span>
+      <div class="chips" id="toneChips" role="group" aria-label="Tone"></div>
+    </div>
+
+    <div class="opt-row">
+      <span class="mini-label" data-i18n="lenLabel">영상 길이</span>
+      <div class="chips" id="lenChips" role="group" aria-label="Length"></div>
+    </div>
+
+    <div class="opt-row">
+      <span class="mini-label" data-i18n="purposeLabel">이 영상의 목표</span>
+      <div class="chips" id="purposeChips" role="group" aria-label="Goal"></div>
+    </div>
+
+    <div class="calc-row">
+      <button type="button" id="genBtn" class="btn-primary" data-i18n="genBtn">대본 뽑기 →</button>
+      <span class="calc-note" data-i18n="genNote">다시 뽑기를 누르면 후킹 문장이 새로 섞여요</span>
+    </div>
+  </section>
+
+  <section class="results" id="results">
+    <div class="result-head">
+      <div>
+        <span class="time-pill" id="genTime"></span>
+        <h2 data-i18n="resultsTitle">3초 후킹 대본</h2>
+      </div>
+      <div class="head-actions">
+        <button type="button" class="btn-ghost" id="reshuffleBtn" data-i18n="reshuffleBtn">🎲 다시 뽑기</button>
+        <button type="button" class="btn-ghost" id="shareBtn" data-i18n="shareBtn">공유</button>
+        <button type="button" class="btn-teal" id="copyAllBtn" data-i18n="copyAllBtn">전체 복사</button>
+      </div>
+    </div>
+
+    <article class="hero-card" id="hookCard">
+      <div class="hc-top">
+        <span class="hc-label" data-i18n="hookHeroLabel">첫 3초, 이 한 문장으로 시작</span>
+        <span class="hc-badge" id="hookBadge"></span>
+      </div>
+      <div class="hc-hook" id="hookValue">—</div>
+      <p class="hc-formula" id="hookFormula"></p>
+      <p class="hc-comment" id="hookComment"></p>
+    </article>
+
+    <div class="kpi-grid">
+      <article class="card kpi">
+        <span class="kpi-label" data-i18n="kpiLenLabel">영상 길이</span>
+        <div class="kpi-value" id="kpiLen">—</div>
+        <p class="kpi-sub" id="kpiLenSub"></p>
+      </article>
+      <article class="card kpi">
+        <span class="kpi-label" data-i18n="kpiToneLabel">후킹 스타일</span>
+        <div class="kpi-value" id="kpiTone">—</div>
+        <p class="kpi-sub" id="kpiToneSub"></p>
+      </article>
+      <article class="card kpi">
+        <span class="kpi-label" data-i18n="kpiHookLabel">후킹 문장 후보</span>
+        <div class="kpi-value" id="kpiHook">—</div>
+        <p class="kpi-sub" id="kpiHookSub"></p>
+      </article>
+      <article class="card kpi">
+        <span class="kpi-label" data-i18n="kpiCheckLabel">촬영 체크리스트</span>
+        <div class="kpi-value" id="kpiCheck">—</div>
+        <p class="kpi-sub" id="kpiCheckSub"></p>
+      </article>
+    </div>
+
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <h3 data-i18n="hooksHeading">3초 후킹 문장 10선</h3>
+          <p class="card-sub" data-i18n="hooksSub">마음에 드는 문장을 골라 첫 3초에 그대로 말해 보세요</p>
+        </div>
+        <span class="count-pill" id="hooksCount"></span>
+      </div>
+      <ul class="hook-list" id="hookList"></ul>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <h3 data-i18n="scriptHeading">타임코드별 대본</h3>
+          <p class="card-sub" data-i18n="scriptSub">이 순서대로 말하고 화면을 얹으면 완성돼요</p>
+        </div>
+        <span class="count-pill" id="scriptCount"></span>
+      </div>
+      <div class="script-list" id="scriptList"></div>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <h3 data-i18n="checkHeading">촬영 전 체크리스트</h3>
+          <p class="card-sub" data-i18n="checkSub">하나라도 빠지면 3초 안에 넘어가요 — 하나씩 눌러 체크하세요</p>
+        </div>
+        <span class="count-pill" id="checkCount"></span>
+      </div>
+      <ul class="check-list" id="checkList"></ul>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <h3 data-i18n="metaHeading">제목 · 해시태그 추천</h3>
+          <p class="card-sub" data-i18n="metaSub">제목은 짧게, 키워드는 앞쪽에 — 해시태그는 3~5개가 적당해요</p>
+        </div>
+      </div>
+      <ul class="title-list" id="titleList"></ul>
+      <div class="tag-row" id="tagRow"></div>
+    </article>
+
+    <div class="credit-box">
+      <div class="credit-brand" data-i18n="resultsCreditLabel">Powered by 보들이 AI 실험실 (@bodeuri_ailab-w8h)</div>
+      <p class="credit-pro" data-i18n="resultsCreditPro">입문 패키지 4,900원 런칭 특가 (정가 9,900원) · 웹툴 무제한 · 실전 프롬프트 30종 · 노션 발행 보드</p>
+    </div>
+  </section>
+
+  <section class="cross" aria-label="다른 무료 웹툴">
+    <a class="cross-card" href="index.html">
+      <span class="cross-badge" data-i18n="cross1Badge">무료 웹툴 1호</span>
+      <span class="cross-title" data-i18n="cross1Title">10초 후킹 제목 · 홍보문구 생성기 →</span>
+      <span class="cross-sub" data-i18n="cross1Sub">키워드 하나로 후킹 제목 10선 · 스레드 홍보글 3종 · 상세 첫 줄 카피 3종</span>
+    </a>
+    <a class="cross-card" href="webtool2.html">
+      <span class="cross-badge" data-i18n="cross2Badge">무료 웹툴 2호</span>
+      <span class="cross-title" data-i18n="cross2Title">1인 부업 시급 · 손익분기 계산기 →</span>
+      <span class="cross-sub" data-i18n="cross2Sub">매출·시간·비용만 넣으면 실질 시급, 손익분기 판매량, 목표까지 필요한 개수와 시간이 바로 나와요</span>
+    </a>
+  </section>
+
+  <section class="pro" id="pro" aria-labelledby="proTitle">
+    <span class="pro-badge" data-i18n="proBadge">입문 패키지 · 런칭 특가</span>
+    <h2 id="proTitle" data-i18n="proTitle">쇼츠 대본, 매일 새로 뽑고 싶다면</h2>
+    <p class="pro-lead" data-i18n="proLead">무료 웹툴 3종의 모든 기능에 더해, 바로 쓸 수 있는 프롬프트와 노션 발행 보드를 4,900원에 한 번에 드려요.</p>
+    <div class="price-row">
+      <span class="price-reg" data-i18n="proReg">정가 9,900원</span>
+      <span class="price-now" data-i18n="proNow">4,900원</span>
+      <span class="price-note" data-i18n="proNowNote">런칭 특가</span>
+    </div>
+    <ul class="pro-list" id="proList"></ul>
+    <button type="button" class="btn-pro" id="proBtn" data-i18n="proBtn">입문 패키지 알아보기</button>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot-credit" data-i18n="footerCredit">Powered by 보들이 AI 실험실 (@bodeuri_ailab-w8h)</div>
+  <div class="foot-line" data-i18n="footerLine">0원부터 시작하는 보들이의 AI 실험실 · 무료 웹툴 3호</div>
+  <div class="foot-tag" data-i18n="footerTag">천천히, 오래 같이 가요.</div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="text-align:center;padding:20px">이 웹툴은 자바스크립트가 필요해요. 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+
+<script>
+(function(){
+  'use strict';
+
+  // 판매 링크가 확정되면 여기에 크몽/검로드 URL을 넣어 주세요. 비어 있으면 안내 토스트만 보여요.
+  var PRO_URL = '';
+  var TONES = ['info', 'empathy', 'twist', 'challenge'];
+  var LENGTHS = ['15', '30', '60'];
+  var PURPOSES = ['views', 'follow', 'save', 'sell'];
+
+  var PRESETS = {
+    ebook: { kw: '크몽 전자책', aud: '퇴근 후 부업하는 직장인', tone: 'info', len: '30', purpose: 'sell' },
+    aibiz: { kw: 'AI 부업', aud: '부업을 처음 시작하는 20~30대', tone: 'twist', len: '30', purpose: 'save' },
+    morning: { kw: '아침 루틴', aud: '아침에 일어나기 힘든 직장인', tone: 'empathy', len: '15', purpose: 'follow' },
+    vlog: { kw: '자취 생활', aud: '자취를 시작한 대학생', tone: 'challenge', len: '15', purpose: 'views' }
+  };
+
+  // ── hook pools (18 each) ──
+  var HOOKS = {
+    ko: [
+      { s: '결과형', t: '퇴근 후 30분, {kw}로 이번 달 용돈 벌었습니다.' },
+      { s: '경고형', t: '{kw} 시작 전에 이거 모르면 3개월을 날려요.' },
+      { s: '비밀형', t: '{kw}로 돈 버는 사람들은 절대 안 알려주는 한 가지.' },
+      { s: '질문형', t: '솔직히 {kw}, 0원으로 시작할 수 있을까요?' },
+      { s: '고백형', t: '{kw} 3일 해보고 그만둘 뻔했습니다.' },
+      { s: '권위형', t: '월 300만 원 버는 사람이 {kw} 할 때 꼭 쓰는 말.' },
+      { s: '타깃 저격형', t: '{aud}, {kw}는 지금 시작해야 돈이 됩니다.' },
+      { s: '숫자형', t: '{kw} 처음 시작할 때 딱 세 가지만 기억하세요.' },
+      { s: '도전형', t: '이 영상 3초만 보고 {kw} 할지 결정하세요.' },
+      { s: '손실 회피형', t: '{kw} 안 하면 1년 뒤 후회하는 진짜 이유.' },
+      { s: '공감 반전형', t: '사람들이 {kw}를 세 번 포기하는 이유.' },
+      { s: '즉시 이득형', t: '{kw} 공짜로 시작하는 방법, 30초면 끝납니다.' },
+      { s: '비교형', t: '{kw} 하는 사람과 안 하는 사람의 1년 뒤 차이.' },
+      { s: '실험형', t: '{kw}, 7일만 해보고 결과를 숫자로 보여드릴게요.' },
+      { s: '반전형', t: '{kw}는 많이 할수록 망합니다. 딱 하나만 하세요.' },
+      { s: '리스트형', t: '{kw} 할 때 아무도 안 알려주는 세 가지.' },
+      { s: '체험형', t: '제가 {kw}로 첫 수익 낸 날, 딱 이렇게 했어요.' },
+      { s: '질문 반전형', t: '{kw} 왜 아직 안 하고 있어요? 준비는 이미 끝났는데.' }
+    ],
+    en: [
+      { s: 'Result', t: '30 minutes after work — and {kw} paid for this month\'s coffee.' },
+      { s: 'Warning', t: 'Before you start {kw}, miss this and you lose 3 months.' },
+      { s: 'Secret', t: 'People who make money with {kw} never tell you this one thing.' },
+      { s: 'Question', t: 'Honestly, can you start {kw} with ₩0?' },
+      { s: 'Confession', t: 'I tried {kw} for 3 days and almost quit.' },
+      { s: 'Authority', t: 'What a ₩3M/month earner always says when doing {kw}.' },
+      { s: 'Callout', t: '{aud}: you should start {kw} now, while it still pays.' },
+      { s: 'Number', t: 'Starting {kw}? Just remember these three things.' },
+      { s: 'Challenge', t: 'Watch 3 seconds and decide if {kw} is for you.' },
+      { s: 'Loss aversion', t: 'The real reason you will regret skipping {kw} next year.' },
+      { s: 'Relatable twist', t: 'Why people quit {kw} three times.' },
+      { s: 'Quick win', t: 'How to start {kw} for free — 30 seconds, done.' },
+      { s: 'Comparison', t: 'One year later: {kw} vs. not doing it.' },
+      { s: 'Experiment', t: '{kw} for 7 days — I will show you the numbers.' },
+      { s: 'Twist', t: 'Doing more {kw} ruins you. Do only this one thing.' },
+      { s: 'List', t: 'Three things nobody tells you about {kw}.' },
+      { s: 'Story', t: 'The day I made my first income with {kw}, I did exactly this.' },
+      { s: 'Question twist', t: 'Why are you not doing {kw} yet? The prep is already done.' }
+    ]
+  };
+
+  // ── script narration templates by block id ──
+  var LINES = {
+    ko: {
+      problem: '{aud}, 이런 적 있으시죠? {kw} 해야지 하면서도 뭐부터 해야 할지 몰라 멈춰 있었던 거요.',
+      problemShort: '{aud}, {kw} 어디서부터 시작해야 할지 막막하셨죠?',
+      problemLong: '{aud}, 한 번쯤 이런 생각 해보셨죠? {kw} 해야지! 하고 검색은 해 봤는데, 뭐부터 해야 할지 몰라서 탭만 닫아 버린 거요. 정보는 넘치는데 정작 오늘 당장 뭘 해야 하는지는 아무도 안 알려줍니다. 그래서 대부분 첫날에 멈추고, 1년 뒤에도 같은 자리에 있습니다.',
+      coreShort: '{kw}는 딱 한 단계만 기억하세요. 오늘 당장 돈이 안 드는 도구로 한 번 해 보기. 그거면 충분합니다.',
+      core: '{kw}는 딱 세 단계면 돼요. 첫째, 오늘 당장 할 수 있는 한 가지부터 정하기. 둘째, 돈이 안 드는 도구로 시작하기. 셋째, 결과를 한 장에 기록하기.',
+      coreLong: '{kw}는 딱 세 단계면 돼요. 첫째, 오늘 당장 할 수 있는 한 가지를 정하세요. 계획표부터 거창하게 만들 필요 없습니다. 둘째, 돈이 안 드는 도구로 시작하세요. 아직 수익이 없는데 구독부터 결제하면 며칠 만에 흥이 깨집니다. 셋째, 결과를 한 장에 기록하세요. 오늘 한 일, 걸린 시간, 느낀 점. 이 세 줄이 다음 주의 방향을 정해 줍니다.',
+      example: '{kw}를 실제로 해 보면 이런 식이에요. 저는 오늘 30분 동안 첫 결과물 하나를 만들었고, 숫자는 아직 크지 않지만 방향은 확실해졌습니다.',
+      twist: '솔직히 저도 처음엔 반신반의했어요. 그런데 이렇게 3주 해 보니 {kw}에 대한 생각이 완전히 바뀌었습니다. 비법이 아니라, 매일 한 번씩 했던 게 컸어요.',
+      start: '시선은 정면으로, 첫 문장은 인사 없이 바로. {kw}로 바로 들어가세요.'
+    },
+    en: {
+      problem: '{aud} — been there? You keep saying you should start {kw}, but you open it, freeze on what to do first, and close the tab.',
+      problemShort: '{aud}, feeling stuck on where to start with {kw}?',
+      problemLong: '{aud}, ever had this happen? You decide to start {kw}, search it up, then freeze because nobody tells you what to do today. Info is everywhere, but the first step is missing. So most people stop on day one — and a year later they are in the exact same spot.',
+      coreShort: '{kw} needs just one step: try it once today with a free tool. That is enough.',
+      core: '{kw} takes three steps. One: pick one thing you can do today. Two: start with tools that cost ₩0. Three: log the result on one page.',
+      coreLong: '{kw} takes three steps. One: pick one thing you can do today — no big plan needed. Two: start with free tools. Paying for subscriptions before your first income kills motivation in a week. Three: log the result on one page — what you did, how long it took, what you noticed. Those three lines set your direction next week.',
+      example: 'Doing {kw} looks like this: today I spent 30 minutes and finished one small output. The numbers are small, but the direction is clear.',
+      twist: 'Honestly, I doubted it at first. But three weeks in, {kw} changed my mind completely — not because of a secret, but because I did one small thing every day.',
+      start: 'Look straight at the camera. No intro — open directly with the {kw} line.'
+    }
+  };
+
+  var PURPOSE = {
+    ko: {
+      views: { name: '조회수 목표', cta: '같은 정보가 궁금하면 팔로우하고, 다음 편에서 {kw} 2단계를 보여드릴게요.', tip: '마지막 3초에 한 문장만. 다음 편 예고를 짧게.' },
+      follow: { name: '팔로우·구독', cta: '이런 {kw} 이야기 매주 올라와요. 팔로우해 두면 놓치지 않아요.', tip: '프로필 팔로우 버튼을 화면에 띄워 주세요.' },
+      save: { name: '저장·공유', cta: '나중에 {kw} 시작할 때 다시 보게 저장해 두세요.', tip: '저장 버튼 위치를 화면에 표시해 주세요.' },
+      sell: { name: '판매·전환', cta: '댓글로 "가이드" 남겨주시면 {kw} 3일 로드맵 보내드려요.', tip: '댓글 키워드와 받을 수 있는 것을 짧게.' }
+    },
+    en: {
+      views: { name: 'Views', cta: 'Want the next step? Follow and I will show you {kw} step 2 next time.', tip: 'One line in the last 3 seconds. Tease the next episode.' },
+      follow: { name: 'Follow / Subscribe', cta: 'More {kw} stories every week — follow so you do not miss them.', tip: 'Point to the follow button on screen.' },
+      save: { name: 'Save / Share', cta: 'Save this so you can come back when you start {kw}.', tip: 'Show where the save button is.' },
+      sell: { name: 'Sell / Convert', cta: 'Comment "GUIDE" and I will send you the 3-day {kw} roadmap.', tip: 'Say the comment keyword and the payoff in one short line.' }
+    }
+  };
+
+  var CHECKLIST = {
+    ko: [
+      '첫 3초 안에 후킹 문장이 나오는가 (인사·자기소개 없음)',
+      '영상 길이는 {len}초로 맞췄는가',
+      '세로 9:16, 1080×1920으로 촬영했는가',
+      '첫 프레임에 핵심 문장이 큰 글씨로 보이는가',
+      '자막은 한 줄에 12자 안팎으로 끊었는가',
+      '말하는 속도가 조금 빠르게(1.1~1.2배속 느낌) 들리는가',
+      '시청자가 바로 따라 할 행동 1가지를 줬는가',
+      '마지막 3초 안에 CTA를 한 문장으로 끝냈는가',
+      '소리를 꺼도 자막만으로 이해되는가',
+      '배경음악은 목소리보다 확실히 작은가',
+      '제목 앞쪽에 키워드가 들어갔는가',
+      '해시태그는 3~5개로 제한했는가',
+      '올리기 전에 첫 3초를 한 번 다시 봤는가'
+    ],
+    en: [
+      'The hook lands within the first 3 seconds (no intro)',
+      'The video runs {len} seconds',
+      'Shot vertically at 9:16, 1080×1920',
+      'The key line appears large on the first frame',
+      'Subtitles are broken into lines of about 30 characters or fewer',
+      'The pace sounds brisk (around 1.1–1.2× speed)',
+      'The viewer gets one clear action to try right now',
+      'The CTA fits in one sentence in the last 3 seconds',
+      'It makes sense with the sound off, from subtitles alone',
+      'Background music sits clearly below the voice',
+      'The keyword appears early in the title',
+      'Hashtags are limited to 3–5',
+      'You rewatched the first 3 seconds once before posting'
+    ]
+  };
+
+  var TITLES = {
+    ko: [
+      '{kw} 0원으로 시작하는 3단계 ({len}초 요약)',
+      '{aud}이 꼭 봐야 할 {kw} 첫걸음',
+      '{kw} 하다 세 번 포기한 사람이 알려주는 한 가지',
+      '{kw} 시작 전에 3초만 보세요',
+      '{kw}, {len}초면 방향이 잡힙니다'
+    ],
+    en: [
+      '{kw} in 3 steps for ₩0 ({len}s summary)',
+      '{kw}: the first step for {aud}',
+      'I quit {kw} three times — here is the one thing that worked',
+      'Watch 3 seconds before you start {kw}',
+      '{kw} — find your direction in {len} seconds'
+    ]
+  };
+
+  var I18N = {
+    ko: {
+      metaDesc: '주제 키워드 하나로 유튜브 쇼츠·릴스 3초 후킹 문장 10선, 15·30·60초 타임코드 대본, 촬영 전 체크리스트, 제목·해시태그까지 0.1초 만에 만들어 주는 무료 웹툴. 보들이 AI 실험실 무료 웹툴 3호.',
+      docTitle: '유튜브 쇼츠·릴스 3초 후킹 대본·체크리스트 생성기 | 보들이 AI 실험실 무료 웹툴 3호',
+      brandName: '보들이 AI 실험실',
+      topTag: '0원부터 시작하는 보들이의 AI 실험실',
+      brandChip: '무료 웹툴 3호',
+      tool2Link: '← 웹툴 2호 · 손익분기 계산기',
+      tool1Link: '웹툴 1호 · 후킹 문구 →',
+      heroEyebrow: '● 0원 · 가입 없이 바로 쓰는 무료 웹툴',
+      heroTitle: '유튜브 쇼츠·릴스 <em>3초 후킹</em><br>대본 · 체크리스트 생성기',
+      heroLead: '주제 키워드 하나만 넣으면 — 3초 안에 손가락을 멈추게 하는 후킹 문장 10선, 15·30·60초 타임코드 대본, 촬영 전 체크리스트, 제목·해시태그까지 바로 나와요. 유튜브 쇼츠 · 인스타 릴스 · 틱톡에 그대로 쓸 수 있어요.',
+      stat1: '3초 후킹 문장 10선',
+      stat2: '타임코드 대본 자동 생성',
+      stat3: '촬영 체크리스트',
+      stat4: '복사 한 번으로 끝',
+      calcTitle: '입력',
+      presetLabel: '예시 시나리오로 빠르게 채우기',
+      presetTipDefault: '예시 값이에요 — 키워드를 바꾸면 대본도 바로 다시 만들어져요',
+      presetNames: { ebook: '크몽 전자책 홍보', aibiz: 'AI 부업 정보', morning: '아침 루틴 동기부여', vlog: '자취 일상 브이로그' },
+      presetTips: {
+        ebook: '키워드 "크몽 전자책" · 시청자 "퇴근 후 부업하는 직장인" · 정보형 · 30초 · 판매 목표',
+        aibiz: '키워드 "AI 부업" · 시청자 "부업을 처음 시작하는 20~30대" · 반전형 · 30초 · 저장 목표',
+        morning: '키워드 "아침 루틴" · 시청자 "아침에 일어나기 힘든 직장인" · 공감형 · 15초 · 팔로우 목표',
+        vlog: '키워드 "자취 생활" · 시청자 "자취를 시작한 대학생" · 도전형 · 15초 · 조회수 목표'
+      },
+      fKw: '주제 키워드',
+      hKw: '영상으로 다룰 주제를 한 단어~한 줄로 적어 주세요',
+      phKw: '예: 크몽 전자책',
+      fAud: '시청자 (선택)',
+      hAud: '누구에게 말하는지 정하면 문장이 더 날카로워져요',
+      phAud: '예: 퇴근 후 부업하는 직장인',
+      toneLabel: '말투 · 후킹 스타일',
+      lenLabel: '영상 길이',
+      purposeLabel: '이 영상의 목표',
+      toneNames: { info: '정보형', empathy: '공감형', twist: '반전형', challenge: '도전형' },
+      toneSubs: { info: '차분하게 핵심만 딱딱 정리', empathy: '마음에 와닿는 공감 문장', twist: '통념을 뒤집는 반전 한 방', challenge: '보는 사람을 바로 움직이게' },
+      lenNames: { '15': '15초', '30': '30초', '60': '60초' },
+      lenSubs: { '15': '짧고 굵게 한 방', '30': '쇼츠 표준 · 가장 무난', '60': '설명이 필요한 주제에' },
+      purposeNames: { views: '조회수 목표', follow: '팔로우·구독', save: '저장·공유', sell: '판매·전환' },
+      genBtn: '대본 뽑기 →',
+      genNote: '다시 뽑기를 누르면 후킹 문장이 새로 섞여요',
+      resultsTitle: '3초 후킹 대본',
+      reshuffleBtn: '🎲 다시 뽑기',
+      shareBtn: '공유',
+      copyAllBtn: '전체 복사',
+      timeTpl: '실제 {t}초 만에 생성',
+      hookHeroLabel: '첫 3초, 이 한 문장으로 시작',
+      hookFormulaTpl: '0~3초 · 이 문장을 그대로 말하고, 화면에는 같은 문장을 큰 글씨로 얹으세요. ({len}초 · 블록 {n}개)',
+      hookComment: '인사·자기소개는 빼고 바로 이 문장으로 시작하세요.',
+      kpiLenLabel: '영상 길이',
+      kpiLenValueTpl: '{len}초',
+      kpiLenSubTpl: '대본 {n}블록 · 첫 3초 후킹 + 본문 + CTA 포함',
+      kpiToneLabel: '후킹 스타일',
+      kpiToneSubTpl: '"{kw}"에 맞춘 {tone} 문장 스타일',
+      kpiHookLabel: '후킹 문장 후보',
+      kpiHookValue: '10개',
+      kpiHookSubTpl: '{tone} 스타일로 뽑은 문장 10선 · 다시 뽑기 가능',
+      kpiCheckLabel: '촬영 체크리스트',
+      kpiCheckSub: '촬영 전에 하나씩 눌러 확인해 보세요',
+      kpiCheckDone: '완료 · 남은 항목 {left}개',
+      kpiCheckDoneAll: '완료 · 모든 항목을 확인했어요!',
+      hooksHeading: '3초 후킹 문장 10선',
+      hooksSub: '마음에 드는 문장을 골라 첫 3초에 그대로 말해 보세요',
+      hooksCountTpl: '{tone} 10선',
+      hookCopyBtn: '복사',
+      scriptHeading: '타임코드별 대본',
+      scriptSub: '이 순서대로 말하고 화면을 얹으면 완성돼요',
+      scriptCountTpl: '총 {len}초 · {n}블록',
+      scSec: '초',
+      scPurposeHook: '0~3초 후킹',
+      scPurposeProblem: '공감 · 문제',
+      scPurposeCore: '핵심 내용',
+      scPurposeExample: '예시',
+      scPurposeTwist: '반전 · 결과',
+      scPurposeCta: 'CTA · 마무리',
+      scTipHook: '화면 가득 같은 문장을 큰 자막으로. 인사·자기소개 금지.',
+      scTipProblem: '공감되는 상황을 한 장면으로 보여 주세요.',
+      scTipCore: '숫자 1·2·3을 화면에 큼직하게. 한 가지에 3~5초씩.',
+      scTipExample: '직접 한 일을 구체적인 장면·숫자로 보여 주세요.',
+      scTipTwist: '결과 화면·숫자·후기 캡처를 1초라도 보여 주면 신뢰가 올라가요.',
+      scTipCta: '한 문장만. 화면에는 버튼·댓글 키워드를 짧게.',
+      checkHeading: '촬영 전 체크리스트',
+      checkSub: '하나라도 빠지면 3초 안에 넘어가요 — 하나씩 눌러 체크하세요',
+      checkCountTpl: '{done} / {total} 체크',
+      metaHeading: '제목 · 해시태그 추천',
+      metaSub: '제목은 짧게, 키워드는 앞쪽에 — 해시태그는 3~5개가 적당해요',
+      tagBase: ['보들이AI실험실', '쇼츠', '릴스', '부업'],
+      resultsCreditLabel: 'Powered by 보들이 AI 실험실 (@bodeuri_ailab-w8h)',
+      resultsCreditPro: '입문 패키지 4,900원 런칭 특가 (정가 9,900원) · 웹툴 무제한 · 실전 프롬프트 30종 · 노션 발행 보드',
+      cross1Badge: '무료 웹툴 1호',
+      cross1Title: '10초 후킹 제목 · 홍보문구 생성기 →',
+      cross1Sub: '키워드 하나로 후킹 제목 10선 · 스레드 홍보글 3종 · 상세 첫 줄 카피 3종',
+      cross2Badge: '무료 웹툴 2호',
+      cross2Title: '1인 부업 시급 · 손익분기 계산기 →',
+      cross2Sub: '매출·시간·비용만 넣으면 실질 시급, 손익분기 판매량, 목표까지 필요한 개수와 시간이 바로 나와요',
+      proBadge: '입문 패키지 · 런칭 특가',
+      proTitle: '쇼츠 대본, 매일 새로 뽑고 싶다면',
+      proLead: '무료 웹툴 3종의 모든 기능에 더해, 바로 쓸 수 있는 프롬프트와 노션 발행 보드를 4,900원에 한 번에 드려요.',
+      proReg: '정가 9,900원',
+      proNow: '4,900원',
+      proNowNote: '런칭 특가',
+      proItems: [
+        '무료 웹툴 3종 무제한 + 고급 템플릿 — 쇼츠·릴스 대본 스타일 확장',
+        '실전 프롬프트 30종 — 제목 · 스레드 · 상세페이지 · SEO · 쇼츠 · 후기',
+        '노션 콘텐츠 발행 보드 — 아이디어 → 예약 → 성과를 한눈에'
+      ],
+      proBtn: '입문 패키지 알아보기',
+      footerCredit: 'Powered by 보들이 AI 실험실 (@bodeuri_ailab-w8h)',
+      footerLine: '0원부터 시작하는 보들이의 AI 실험실 · 무료 웹툴 3호',
+      footerTag: '천천히, 오래 같이 가요.',
+      toastHookCopied: '후킹 문장을 복사했어요!',
+      toastAllCopied: '전체 대본을 복사했어요!',
+      toastShare: '공유 링크를 복사했어요!',
+      toastProSoon: '입문 패키지는 곧 크몽에서 만나요! (4,900원 런칭 특가)',
+      toastNeedKw: '주제 키워드를 먼저 입력해 주세요',
+      toastPreset: '{name} 예시로 채웠어요',
+      toastShuffled: '후킹 문장 10선을 새로 뽑았어요',
+      shareTextTpl: '{kw} 3초 후킹: "{hook}" — 보들이 AI 실험실 무료 웹툴 3호',
+      copyHeader: '[보들이 AI 실험실 무료 웹툴 3호 · 유튜브 쇼츠·릴스 3초 후킹 대본·체크리스트]',
+      copyInputsTpl: '키워드: {kw} | 시청자: {aud} | 스타일: {tone} | 길이: {len}초 | 목표: {purpose}',
+      copyHooksTitle: '■ 3초 후킹 문장 10선',
+      copyScriptTitle: '■ 타임코드별 대본',
+      copyCheckTitle: '■ 촬영 전 체크리스트',
+      copyTitlesTitle: '■ 제목 추천',
+      copyTagsTitle: '■ 해시태그',
+      copyFooter: '무료 웹툴 3호 · 입문 패키지 4,900원 런칭 특가 (정가 9,900원) · 보들이 AI 실험실 (@bodeuri_ailab-w8h)',
+      defaultAud: '부업을 시작하고 싶은 직장인',
+      ckDone: '✓',
+      ckTodo: '□'
+    },
+    en: {
+      metaDesc: 'One keyword gives you 10 three-second hooks, a timed script for 15, 30 or 60 seconds, a pre-shoot checklist, titles and hashtags in 0.1 seconds. Free Tool #3 by Bodeuri AI Lab.',
+      docTitle: 'YouTube Shorts & Reels 3-Second Hook Script Generator | Bodeuri AI Lab Free Tool #3',
+      brandName: 'Bodeuri AI Lab',
+      topTag: "Bodeuri's AI Lab · Starting from ₩0",
+      brandChip: 'Free Tool #3',
+      tool2Link: '← Tool #2 · Break-Even Calculator',
+      tool1Link: 'Tool #1 · Hook Copy →',
+      heroEyebrow: '● ₩0 · No sign-up, use it right now',
+      heroTitle: 'YouTube Shorts & Reels <em>3-Second Hook</em><br>Script & Checklist Generator',
+      heroLead: 'Enter one keyword — get 10 hooks that stop the scroll in 3 seconds, a timed script for 15, 30 or 60 seconds, a pre-shoot checklist, and titles and hashtags. Ready for YouTube Shorts, Instagram Reels and TikTok.',
+      stat1: '10 three-second hooks',
+      stat2: 'Timed script, auto-built',
+      stat3: 'Pre-shoot checklist',
+      stat4: 'Copy once, done',
+      calcTitle: 'Inputs',
+      presetLabel: 'Fill with an example scenario',
+      presetTipDefault: 'These are example values — change the keyword to rebuild the script instantly',
+      presetNames: { ebook: 'Kmong ebook promo', aibiz: 'AI side-hustle tips', morning: 'Morning routine motivation', vlog: 'Solo living vlog' },
+      presetTips: {
+        ebook: 'Keyword "Kmong ebook" · audience "office workers side-hustling after work" · Info · 30s · Sell',
+        aibiz: 'Keyword "AI side hustle" · audience "20–30s starting a side hustle" · Twist · 30s · Save',
+        morning: 'Keyword "morning routine" · audience "office workers who struggle to wake up" · Empathy · 15s · Follow',
+        vlog: 'Keyword "solo living" · audience "college students living alone" · Challenge · 15s · Views'
+      },
+      fKw: 'Topic keyword',
+      hKw: 'Write the topic of your video in a word or a line',
+      phKw: 'e.g. Kmong ebook',
+      fAud: 'Audience (optional)',
+      hAud: 'Saying who you are talking to sharpens every line',
+      phAud: 'e.g. office workers side-hustling after work',
+      toneLabel: 'Tone · hook style',
+      lenLabel: 'Video length',
+      purposeLabel: 'Goal of this video',
+      toneNames: { info: 'Info', empathy: 'Empathy', twist: 'Twist', challenge: 'Challenge' },
+      toneSubs: { info: 'Calm, clear, just the core', empathy: 'Lines that hit close to home', twist: 'Flip the common belief', challenge: 'Make them act right now' },
+      lenNames: { '15': '15s', '30': '30s', '60': '60s' },
+      lenSubs: { '15': 'Short and punchy', '30': 'Shorts standard · safest', '60': 'For topics that need explaining' },
+      purposeNames: { views: 'Views', follow: 'Follow / Subscribe', save: 'Save / Share', sell: 'Sell / Convert' },
+      genBtn: 'Generate script →',
+      genNote: 'Hit reshuffle to mix a fresh set of hooks',
+      resultsTitle: 'Your 3-second hook script',
+      reshuffleBtn: '🎲 Reshuffle',
+      shareBtn: 'Share',
+      copyAllBtn: 'Copy all',
+      timeTpl: 'Generated in {t}s',
+      hookHeroLabel: 'The first 3 seconds — start with this one line',
+      hookFormulaTpl: '0–3s · Say this line as written and put the same words big on screen. ({len}s · {n} blocks)',
+      hookComment: 'Skip greetings and intros — open straight with this line.',
+      kpiLenLabel: 'Video length',
+      kpiLenValueTpl: '{len}s',
+      kpiLenSubTpl: '{n}-block script · 3s hook + body + CTA',
+      kpiToneLabel: 'Hook style',
+      kpiToneSubTpl: '{tone} style lines built for "{kw}"',
+      kpiHookLabel: 'Hook candidates',
+      kpiHookValue: '10',
+      kpiHookSubTpl: '10 lines in {tone} style · reshuffle anytime',
+      kpiCheckLabel: 'Pre-shoot checklist',
+      kpiCheckSub: 'Tick each one before you shoot',
+      kpiCheckDone: 'done · {left} left',
+      kpiCheckDoneAll: 'done · every item checked!',
+      hooksHeading: '10 three-second hooks',
+      hooksSub: 'Pick your favorite and say it in the first 3 seconds',
+      hooksCountTpl: '{tone} · 10 lines',
+      hookCopyBtn: 'Copy',
+      scriptHeading: 'Timed script',
+      scriptSub: 'Say it in this order and layer the visuals — done',
+      scriptCountTpl: '{len}s total · {n} blocks',
+      scSec: 's',
+      scPurposeHook: '0–3s Hook',
+      scPurposeProblem: 'Relate · Problem',
+      scPurposeCore: 'Core content',
+      scPurposeExample: 'Example',
+      scPurposeTwist: 'Twist · Payoff',
+      scPurposeCta: 'CTA · Close',
+      scTipHook: 'Fill the screen with the same line in big subtitles. No intro.',
+      scTipProblem: 'Show one relatable scene.',
+      scTipCore: 'Put 1 · 2 · 3 big on screen. 3–5 seconds each.',
+      scTipExample: 'Show exactly what you did with a concrete scene or number.',
+      scTipTwist: 'One second of a result screen, number or review lifts trust.',
+      scTipCta: 'One sentence only. Show the button or comment keyword briefly.',
+      checkHeading: 'Pre-shoot checklist',
+      checkSub: 'Miss one and they scroll in 3 seconds — tick as you go',
+      checkCountTpl: '{done} / {total} checked',
+      metaHeading: 'Titles & hashtags',
+      metaSub: 'Titles short, keyword early — 3–5 hashtags is enough',
+      tagBase: ['BodeuriAILab', 'Shorts', 'Reels', 'SideHustle'],
+      resultsCreditLabel: 'Powered by 보들이 AI 실험실 (@bodeuri_ailab-w8h)',
+      resultsCreditPro: 'Starter package ₩4,900 launch price (reg. ₩9,900) · Unlimited web tools · 30 prompts · Notion board',
+      cross1Badge: 'Free Tool #1',
+      cross1Title: '10-Second Hook Title & Promo Copy Generator →',
+      cross1Sub: 'One keyword → 10 hook titles · 3 Threads posts · 3 product-page hooks',
+      cross2Badge: 'Free Tool #2',
+      cross2Title: 'Side-Hustle Hourly Rate & Break-Even Calculator →',
+      cross2Sub: 'Enter revenue, hours and costs → real hourly rate, break-even volume, and the sales and time left to your goal',
+      proBadge: 'STARTER PACKAGE · LAUNCH PRICE',
+      proTitle: 'Want a fresh script every day?',
+      proLead: 'Everything in the three free tools, plus ready-to-use prompts and a Notion publishing board — ₩4,900 once.',
+      proReg: 'Regular ₩9,900',
+      proNow: '₩4,900',
+      proNowNote: 'Launch price',
+      proItems: [
+        'Unlimited use of all 3 free tools + premium templates — more Shorts & Reels script styles',
+        '30 practical prompts — titles, Threads, product pages, SEO, Shorts, reviews',
+        'Notion content publishing board — idea → schedule → results at a glance'
+      ],
+      proBtn: 'See the Starter package',
+      footerCredit: 'Powered by 보들이 AI 실험실 (@bodeuri_ailab-w8h)',
+      footerLine: "Bodeuri's AI Lab, starting from ₩0 · Free Tool #3",
+      footerTag: 'Slowly, together, for a long time.',
+      toastHookCopied: 'Hook copied!',
+      toastAllCopied: 'Copied the full script!',
+      toastShare: 'Share link copied!',
+      toastProSoon: 'The Starter package is coming soon on Kmong! (₩4,900 launch price)',
+      toastNeedKw: 'Please enter a topic keyword first',
+      toastPreset: 'Filled with the {name} example',
+      toastShuffled: 'Drew a fresh set of 10 hooks',
+      shareTextTpl: '{kw} 3-second hook: "{hook}" — Bodeuri AI Lab Free Tool #3',
+      copyHeader: '[Bodeuri AI Lab Free Tool #3 · YouTube Shorts & Reels 3-Second Hook Script]',
+      copyInputsTpl: 'Keyword: {kw} | Audience: {aud} | Style: {tone} | Length: {len}s | Goal: {purpose}',
+      copyHooksTitle: '■ 10 three-second hooks',
+      copyScriptTitle: '■ Timed script',
+      copyCheckTitle: '■ Pre-shoot checklist',
+      copyTitlesTitle: '■ Title ideas',
+      copyTagsTitle: '■ Hashtags',
+      copyFooter: 'Free Tool #3 · Starter package ₩4,900 launch price (reg. ₩9,900) · Bodeuri AI Lab (@bodeuri_ailab-w8h)',
+      defaultAud: 'people starting a side hustle',
+      ckDone: '✓',
+      ckTodo: '□'
+    }
+  };
+
+  // script layouts: [start, end, kind]
+  var LAYOUTS = {
+    '15': [[0, 3, 'hook'], [3, 7, 'problem'], [7, 12, 'core'], [12, 15, 'cta']],
+    '30': [[0, 3, 'hook'], [3, 8, 'problem'], [8, 18, 'core'], [18, 25, 'twist'], [25, 30, 'cta']],
+    '60': [[0, 3, 'hook'], [3, 10, 'problem'], [10, 25, 'core'], [25, 40, 'example'], [40, 52, 'twist'], [52, 60, 'cta']]
+  };
+
+  var state = {
+    lang: 'ko', kw: '', aud: '', tone: 'info', len: '30', purpose: 'save',
+    preset: 'ebook', seed: 0, checked: {}, hooks: [], lastTime: null
+  };
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s == null ? '' : s); }
+  function fill(str, map){
+    return String(str).replace(/\{(\w+)\}/g, function(m, k){ return (map[k] != null) ? map[k] : m; });
+  }
+  function trimKw(kw){
+    return String(kw || '').replace(/\s+/g, ' ').trim();
+  }
+
+  // deterministic PRNG so share URLs reproduce the same hooks
+  function rng(seed){
+    var a = (seed >>> 0) + 0x9E3779B9;
+    return function(){
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function pickHooks(lang, kw, aud, seed){
+    var pool = HOOKS[lang].slice();
+    var rand = rng(seed + (lang === 'en' ? 7919 : 0));
+    for(var i = pool.length - 1; i > 0; i--){
+      var j = Math.floor(rand() * (i + 1));
+      var tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
+    }
+    // tone preference: reorder a slice so tone-matched styles come first
+    var pref = {
+      ko: { info: ['숫자형', '리스트형', '권위형', '실험형'], empathy: ['공감 반전형', '고백형', '체험형', '질문형'], twist: ['반전형', '비밀형', '질문 반전형', '비교형'], challenge: ['도전형', '즉시 이득형', '경고형', '손실 회피형'] },
+      en: { info: ['Number', 'List', 'Authority', 'Experiment'], empathy: ['Relatable twist', 'Confession', 'Story', 'Question'], twist: ['Twist', 'Secret', 'Question twist', 'Comparison'], challenge: ['Challenge', 'Quick win', 'Warning', 'Loss aversion'] }
+    };
+    var want = pref[lang][state.tone] || [];
+    var top = [], rest = [];
+    pool.forEach(function(h){
+      if(want.indexOf(h.s) !== -1) top.push(h); else rest.push(h);
+    });
+    var ordered = top.concat(rest).slice(0, 10);
+    return ordered.map(function(h){
+      return { s: h.s, t: fill(h.t, { kw: kw, aud: aud }) };
+    });
+  }
+
+  function buildScript(lang){
+    var d = I18N[lang], L = LINES[lang], P = PURPOSE[lang][state.purpose];
+    var layout = LAYOUTS[state.len] || LAYOUTS['30'];
+    var map = { kw: state.kw, aud: state.aud };
+    var blocks = [];
+    layout.forEach(function(item){
+      var a = item[0], b = item[1], kind = item[2];
+      var line = '', purpose = '', tip = '';
+      if(kind === 'hook'){
+        line = state.hooks[0] ? state.hooks[0].t : '';
+        purpose = d.scPurposeHook; tip = d.scTipHook;
+      } else if(kind === 'problem'){
+        line = L[state.len === '15' ? 'problemShort' : (state.len === '60' ? 'problemLong' : 'problem')];
+        purpose = d.scPurposeProblem; tip = d.scTipProblem;
+      } else if(kind === 'core'){
+        line = L[state.len === '15' ? 'coreShort' : (state.len === '60' ? 'coreLong' : 'core')];
+        purpose = d.scPurposeCore; tip = d.scTipCore;
+      } else if(kind === 'example'){
+        line = L.example; purpose = d.scPurposeExample; tip = d.scTipExample;
+      } else if(kind === 'twist'){
+        line = L.twist; purpose = d.scPurposeTwist; tip = d.scTipTwist;
+      } else if(kind === 'cta'){
+        line = P.cta; purpose = d.scPurposeCta; tip = P.tip;
+      }
+      blocks.push({ a: a, b: b, kind: kind, purpose: purpose, line: fill(line, map), tip: fill(tip, map) });
+    });
+    return blocks;
+  }
+
+  function buildChecklist(lang){
+    return CHECKLIST[lang].map(function(t){
+      return fill(t, { len: state.len });
+    });
+  }
+
+  function buildTitles(lang){
+    var map = { kw: state.kw, aud: state.aud, len: state.len };
+    return TITLES[lang].map(function(t){ return fill(t, map); });
+  }
+
+  function buildTags(lang){
+    var d = I18N[lang];
+    var first = '#' + state.kw.replace(/\s+/g, '');
+    var tags = [first];
+    d.tagBase.forEach(function(tag){
+      var full = '#' + tag;
+      if(tags.indexOf(full) === -1) tags.push(full);
+    });
+    return tags.slice(0, 5);
+  }
+
+  function applyI18n(){
+    var d = I18N[state.lang];
+    document.documentElement.lang = state.lang;
+    document.title = d.docTitle;
+    var meta = document.querySelector('meta[name="description"]');
+    if(meta) meta.setAttribute('content', d.metaDesc);
+    var nodes = document.querySelectorAll('[data-i18n]');
+    for(var i = 0; i < nodes.length; i++){
+      var k = nodes[i].getAttribute('data-i18n');
+      if(d[k] != null) nodes[i].innerHTML = d[k];
+    }
+    $('kw').setAttribute('placeholder', d.phKw);
+    $('aud').setAttribute('placeholder', d.phAud);
+  }
+
+  function renderChips(){
+    var d = I18N[state.lang];
+    var wrapP = $('presetChips');
+    wrapP.innerHTML = '';
+    Object.keys(PRESETS).forEach(function(key){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip' + (state.preset === key ? ' active' : '');
+      b.textContent = d.presetNames[key];
+      b.addEventListener('click', function(){ applyPreset(key, true); });
+      wrapP.appendChild(b);
+    });
+    $('presetTip').textContent = state.preset ? d.presetTips[state.preset] : d.presetTipDefault;
+
+    var wrapT = $('toneChips');
+    wrapT.innerHTML = '';
+    TONES.forEach(function(key){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip' + (state.tone === key ? ' active' : '');
+      b.textContent = d.toneNames[key];
+      b.title = d.toneSubs[key];
+      b.addEventListener('click', function(){ state.tone = key; state.preset = null; renderChips(); render(true); syncUrl(); });
+      wrapT.appendChild(b);
+    });
+
+    var wrapL = $('lenChips');
+    wrapL.innerHTML = '';
+    LENGTHS.forEach(function(key){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip' + (state.len === key ? ' active' : '');
+      b.textContent = d.lenNames[key];
+      b.title = d.lenSubs[key];
+      b.addEventListener('click', function(){ state.len = key; state.preset = null; renderChips(); render(true); syncUrl(); });
+      wrapL.appendChild(b);
+    });
+
+    var wrapU = $('purposeChips');
+    wrapU.innerHTML = '';
+    PURPOSES.forEach(function(key){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip' + (state.purpose === key ? ' active' : '');
+      b.textContent = d.purposeNames[key];
+      b.addEventListener('click', function(){ state.purpose = key; state.preset = null; renderChips(); render(true); syncUrl(); });
+      wrapU.appendChild(b);
+    });
+  }
+
+  function renderProList(){
+    var d = I18N[state.lang];
+    var ul = $('proList');
+    ul.innerHTML = '';
+    d.proItems.forEach(function(item){
+      var li = document.createElement('li');
+      li.textContent = item;
+      ul.appendChild(li);
+    });
+  }
+
+  function render(timing){
+    var d = I18N[state.lang];
+    var t0 = performance.now();
+    var kw = trimKw($('kw').value);
+    if(!kw){ kw = state.lang === 'ko' ? '내 주제' : 'my topic'; }
+    var aud = trimKw($('aud').value) || d.defaultAud;
+    state.kw = kw; state.aud = aud;
+    state.hooks = pickHooks(state.lang, kw, aud, state.seed);
+
+    var blocks = buildScript(state.lang);
+    var checks = buildChecklist(state.lang);
+    var titles = buildTitles(state.lang);
+    var tags = buildTags(state.lang);
+    var total = checks.length;
+    var done = 0;
+    for(var ci = 0; ci < total; ci++){ if(state.checked[ci]) done++; }
+
+    // hero hook
+    $('hookValue').textContent = state.hooks[0].t;
+    $('hookBadge').textContent = state.hooks[0].s;
+    $('hookFormula').textContent = fill(d.hookFormulaTpl, { len: state.len, n: blocks.length });
+    $('hookComment').textContent = d.hookComment;
+
+    // KPI
+    $('kpiLen').textContent = fill(d.kpiLenValueTpl, { len: state.len });
+    $('kpiLenSub').textContent = fill(d.kpiLenSubTpl, { n: blocks.length });
+    $('kpiTone').textContent = d.toneNames[state.tone];
+    $('kpiToneSub').textContent = fill(d.kpiToneSubTpl, { kw: kw, tone: d.toneNames[state.tone] });
+    $('kpiHook').textContent = d.kpiHookValue;
+    $('kpiHookSub').textContent = fill(d.kpiHookSubTpl, { tone: d.toneNames[state.tone] });
+    $('kpiCheck').textContent = done + ' / ' + total;
+    $('kpiCheckSub').textContent = done >= total ? d.kpiCheckDoneAll : fill(d.kpiCheckDone, { left: total - done });
+
+    // hooks list
+    $('hooksCount').textContent = fill(d.hooksCountTpl, { tone: d.toneNames[state.tone] });
+    var hl = $('hookList');
+    hl.innerHTML = '';
+    state.hooks.forEach(function(h, idx){
+      var li = document.createElement('li');
+      li.className = 'hook-item';
+      var num = document.createElement('span'); num.className = 'hook-num'; num.textContent = String(idx + 1);
+      var body = document.createElement('div'); body.className = 'hook-body';
+      var st = document.createElement('span'); st.className = 'hook-style'; st.textContent = h.s;
+      var tx = document.createElement('span'); tx.className = 'hook-text'; tx.textContent = h.t;
+      body.appendChild(st); body.appendChild(tx);
+      var btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'hook-copy'; btn.textContent = d.hookCopyBtn;
+      btn.addEventListener('click', function(){
+        copyText(h.t).then(function(ok){ if(ok) toast(d.toastHookCopied); });
+      });
+      li.appendChild(num); li.appendChild(body); li.appendChild(btn);
+      hl.appendChild(li);
+    });
+
+    // script
+    $('scriptCount').textContent = fill(d.scriptCountTpl, { len: state.len, n: blocks.length });
+    var sl = $('scriptList');
+    sl.innerHTML = '';
+    blocks.forEach(function(b){
+      var row = document.createElement('div'); row.className = 'sc-row';
+      var tm = document.createElement('div'); tm.className = 'sc-time';
+      var tmMain = document.createElement('span'); tmMain.textContent = (b.a === 0 ? '0' : b.a) + '–' + b.b + (state.lang === 'ko' ? '초' : 's');
+      tm.appendChild(tmMain);
+      var body = document.createElement('div');
+      var pu = document.createElement('span'); pu.className = 'sc-purpose'; pu.textContent = b.purpose;
+      var ln = document.createElement('span'); ln.className = 'sc-line'; ln.textContent = b.line;
+      var tp = document.createElement('span'); tp.className = 'sc-tip'; tp.textContent = b.tip;
+      body.appendChild(pu); body.appendChild(ln); body.appendChild(tp);
+      row.appendChild(tm); row.appendChild(body);
+      sl.appendChild(row);
+    });
+
+    // checklist
+    $('checkCount').textContent = fill(d.checkCountTpl, { done: done, total: total });
+    var cl = $('checkList');
+    cl.innerHTML = '';
+    checks.forEach(function(text, idx){
+      var li = document.createElement('li');
+      var label = document.createElement('label');
+      label.className = 'ck-item' + (state.checked[idx] ? ' done' : '');
+      var cb = document.createElement('input');
+      cb.type = 'checkbox'; cb.checked = !!state.checked[idx];
+      cb.addEventListener('change', function(){
+        state.checked[idx] = cb.checked;
+        renderChiplistOnly();
+      });
+      var sp = document.createElement('span'); sp.className = 'ck-text'; sp.textContent = text;
+      label.appendChild(cb); label.appendChild(sp);
+      li.appendChild(label);
+      cl.appendChild(li);
+    });
+
+    // titles & tags
+    var tl = $('titleList');
+    tl.innerHTML = '';
+    titles.forEach(function(t){
+      var li = document.createElement('li'); li.textContent = t; tl.appendChild(li);
+    });
+    var tr = $('tagRow');
+    tr.innerHTML = '';
+    tags.forEach(function(tg){
+      var sp = document.createElement('span'); sp.className = 'tag'; sp.textContent = tg; tr.appendChild(sp);
+    });
+
+    var t1 = performance.now();
+    if(timing){
+      var secs = (t1 - t0) / 1000;
+      state.lastTime = secs < 0.001 ? '0.001' : secs.toFixed(3);
+      $('genTime').textContent = fill(d.timeTpl, { t: state.lastTime });
+    } else if(state.lastTime != null){
+      $('genTime').textContent = fill(d.timeTpl, { t: state.lastTime });
+    }
+  }
+
+  // update only checklist-related counters and item styling (avoids re-shuffling hooks on tick)
+  function renderChiplistOnly(){
+    var d = I18N[state.lang];
+    var checks = buildChecklist(state.lang);
+    var total = checks.length, done = 0;
+    for(var ci = 0; ci < total; ci++){ if(state.checked[ci]) done++; }
+    var items = document.querySelectorAll('#checkList .ck-item');
+    for(var i = 0; i < items.length; i++){
+      if(items[i]) items[i].classList.toggle('done', !!state.checked[i]);
+    }
+    $('checkCount').textContent = fill(d.checkCountTpl, { done: done, total: total });
+    $('kpiCheck').textContent = done + ' / ' + total;
+    $('kpiCheckSub').textContent = done >= total ? d.kpiCheckDoneAll : fill(d.kpiCheckDone, { left: total - done });
+  }
+
+  // ───────────────────────── copy / share ─────────────────────────
+  function buildShareUrl(){
+    var base = location.href.split('#')[0].split('?')[0];
+    var p = new URLSearchParams();
+    p.set('kw', state.kw);
+    p.set('aud', state.aud);
+    p.set('tone', state.tone);
+    p.set('len', state.len);
+    p.set('p', state.purpose);
+    p.set('s', String(state.seed));
+    p.set('lang', state.lang);
+    return base + '?' + p.toString();
+  }
+
+  function syncUrl(){
+    try {
+      if(location.protocol === 'file:') return;
+      history.replaceState(null, '', buildShareUrl());
+    } catch(e){ /* ignore */ }
+  }
+
+  function copyText(text){
+    if(navigator.clipboard && window.isSecureContext){
+      return navigator.clipboard.writeText(text).then(function(){ return true; }, function(){ return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+
+  function legacyCopy(text){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch(e){ return false; }
+  }
+
+  var toastTimer = null;
+  function toast(msg){
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 2300);
+  }
+
+  function buildCopyAll(){
+    var d = I18N[state.lang], L = state.lang;
+    var blocks = buildScript(L);
+    var checks = buildChecklist(L);
+    var titles = buildTitles(L);
+    var tags = buildTags(L);
+    var out = [];
+    out.push(d.copyHeader);
+    out.push(fill(d.copyInputsTpl, { kw: state.kw, aud: state.aud, tone: d.toneNames[state.tone], len: state.len, purpose: d.purposeNames[state.purpose] }));
+    out.push('');
+    out.push(d.copyHooksTitle);
+    state.hooks.forEach(function(h, i){ out.push((i + 1) + '. [' + h.s + '] ' + h.t); });
+    out.push('');
+    out.push(d.copyScriptTitle);
+    blocks.forEach(function(b){
+      out.push('[' + b.a + '–' + b.b + (L === 'ko' ? '초' : 's') + ' · ' + b.purpose + '] ' + b.line);
+      out.push('   · ' + b.tip);
+    });
+    out.push('');
+    out.push(d.copyCheckTitle);
+    checks.forEach(function(t, i){ out.push((state.checked[i] ? d.ckDone : d.ckTodo) + ' ' + t); });
+    out.push('');
+    out.push(d.copyTitlesTitle);
+    titles.forEach(function(t, i){ out.push((i + 1) + '. ' + t); });
+    out.push('');
+    out.push(d.copyTagsTitle);
+    out.push(tags.join(' '));
+    out.push('');
+    out.push(d.copyFooter);
+    return out.join('\n');
+  }
+
+  // ───────────────────────── events ─────────────────────────
+  function applyPreset(key, fromClick){
+    var p = PRESETS[key];
+    if(!p) return;
+    state.preset = key;
+    state.kw = p.kw; state.aud = p.aud; state.tone = p.tone; state.len = p.len; state.purpose = p.purpose;
+    $('kw').value = p.kw;
+    $('aud').value = p.aud;
+    renderChips();
+    render(true);
+    syncUrl();
+    if(fromClick) toast(fill(I18N[state.lang].toastPreset, { name: I18N[state.lang].presetNames[key] }));
+  }
+
+  function generate(fromClick){
+    var d = I18N[state.lang];
+    var kw = trimKw($('kw').value);
+    if(!kw){ toast(d.toastNeedKw); $('kw').focus(); return; }
+    var aud = trimKw($('aud').value) || d.defaultAud;
+    state.kw = kw; state.aud = aud;
+    render(true);
+    syncUrl();
+    if(fromClick){
+      var r = $('results');
+      var rect = r.getBoundingClientRect();
+      if(rect.top < 0 || rect.top > window.innerHeight * 0.7){
+        r.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  }
+
+  function bindEvents(){
+    $('genBtn').addEventListener('click', function(){ generate(true); });
+    $('kw').addEventListener('input', function(){ if(state.preset){ state.preset = null; renderChips(); } });
+    $('aud').addEventListener('input', function(){ if(state.preset){ state.preset = null; renderChips(); } });
+    $('kw').addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); generate(true); } });
+    $('aud').addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); generate(true); } });
+    $('reshuffleBtn').addEventListener('click', function(){
+      state.seed = (state.seed + 1) % 100000;
+      render(true);
+      syncUrl();
+      toast(I18N[state.lang].toastShuffled);
+    });
+    $('shareBtn').addEventListener('click', function(){
+      var d = I18N[state.lang];
+      var url = buildShareUrl();
+      var text = fill(d.shareTextTpl, { kw: state.kw, hook: state.hooks[0] ? state.hooks[0].t : '' });
+      var isMobile = /Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent || '');
+      if(navigator.share && isMobile){
+        navigator.share({ title: d.docTitle, text: text, url: url }).catch(function(err){
+          if(err && err.name === 'AbortError') return;
+          copyText(url).then(function(ok){ if(ok) toast(d.toastShare); });
+        });
+        return;
+      }
+      copyText(url).then(function(ok){ if(ok) toast(d.toastShare); });
+    });
+    $('copyAllBtn').addEventListener('click', function(){
+      var d = I18N[state.lang];
+      copyText(buildCopyAll()).then(function(ok){ if(ok) toast(d.toastAllCopied); });
+    });
+    $('proBtn').addEventListener('click', function(){
+      if(PRO_URL){ window.open(PRO_URL, '_blank', 'noopener'); }
+      else { toast(I18N[state.lang].toastProSoon); }
+    });
+    var langBtns = document.querySelectorAll('.lang-btn');
+    for(var i = 0; i < langBtns.length; i++){
+      (function(b){
+        b.addEventListener('click', function(){ setLang(b.dataset.lang); });
+      })(langBtns[i]);
+    }
+  }
+
+  function setLang(lang){
+    if(lang === state.lang) return;
+    state.lang = lang;
+    var btns = document.querySelectorAll('.lang-btn');
+    for(var i = 0; i < btns.length; i++){
+      btns[i].classList.toggle('active', btns[i].dataset.lang === lang);
+    }
+    applyI18n();
+    renderChips();
+    renderProList();
+    render(true);
+    syncUrl();
+  }
+
+  // ───────────────────────── init ─────────────────────────
+  function init(){
+    var params = new URLSearchParams(location.search);
+    state.lang = params.get('lang') === 'en' ? 'en' : 'ko';
+    var hasParam = params.get('kw') != null;
+    if(hasParam){
+      state.preset = null;
+      state.kw = trimKw(params.get('kw')) || '';
+      state.aud = trimKw(params.get('aud')) || '';
+      state.tone = TONES.indexOf(params.get('tone')) !== -1 ? params.get('tone') : 'info';
+      state.len = LENGTHS.indexOf(params.get('len')) !== -1 ? params.get('len') : '30';
+      state.purpose = PURPOSES.indexOf(params.get('p')) !== -1 ? params.get('p') : 'save';
+      var sv = parseInt(params.get('s'), 10);
+      state.seed = (isFinite(sv) && sv >= 0) ? sv : 0;
+      $('kw').value = state.kw;
+      $('aud').value = state.aud;
+    } else {
+      state.preset = 'ebook';
+      state.kw = PRESETS.ebook.kw; state.aud = PRESETS.ebook.aud;
+      state.tone = PRESETS.ebook.tone; state.len = PRESETS.ebook.len; state.purpose = PRESETS.ebook.purpose;
+      $('kw').value = state.kw;
+      $('aud').value = state.aud;
+    }
+    var btns = document.querySelectorAll('.lang-btn');
+    for(var i = 0; i < btns.length; i++){
+      btns[i].classList.toggle('active', btns[i].dataset.lang === state.lang);
+    }
+    applyI18n();
+    renderChips();
+    renderProList();
+    bindEvents();
+    render(true);
+  }
+
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>

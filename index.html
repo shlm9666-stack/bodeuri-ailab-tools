@@ -150,6 +150,7 @@ button{font-family:inherit;cursor:pointer}
 
 /* ── cross link ── */
 .cross{margin-top:26px}
+.cross .cross-card + .cross-card{margin-top:12px}
 .cross-card{display:flex;flex-direction:column;gap:4px;background:var(--card);border:1.5px dashed #BFDAD5;border-radius:20px;padding:18px 20px;text-decoration:none;color:var(--ink);box-shadow:0 8px 22px rgba(59,42,30,.05);transition:.15s}
 .cross-card:hover{border-style:solid;border-color:var(--teal);transform:translateY(-1px)}
 .cross-badge{align-self:flex-start;font-size:11.5px;font-weight:700;color:var(--teal);background:var(--teal-soft);padding:3px 9px;border-radius:999px}
@@ -223,6 +224,7 @@ footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:cent
   </div>
   <div class="top-right">
     <a class="tool-link" href="webtool2.html" data-i18n="tool2Link">웹툴 2호 · 손익분기 계산기 →</a>
+    <a class="tool-link" href="webtool3.html" data-i18n="tool3Link">웹툴 3호 · 쇼츠 후킹 대본 →</a>
     <div class="lang-toggle" role="group" aria-label="Language / 언어">
       <button type="button" class="lang-btn active" data-lang="ko">한국어</button>
       <button type="button" class="lang-btn" data-lang="en">EN</button>
@@ -322,6 +324,11 @@ footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:cent
       <span class="cross-title" data-i18n="cross2Title">1인 부업 시급 · 손익분기 계산기 →</span>
       <span class="cross-sub" data-i18n="cross2Sub">매출·시간·비용만 넣으면 실질 시급, 손익분기 판매량, 목표까지 필요한 개수와 시간이 바로 나와요</span>
     </a>
+    <a class="cross-card" href="webtool3.html">
+      <span class="cross-badge" data-i18n="cross3Badge">무료 웹툴 3호</span>
+      <span class="cross-title" data-i18n="cross3Title">유튜브 쇼츠·릴스 3초 후킹 대본 · 체크리스트 →</span>
+      <span class="cross-sub" data-i18n="cross3Sub">키워드 하나로 3초 후킹 문장 10선, 타임코드 대본, 촬영 전 체크리스트, 제목·해시태그까지 바로 뽑아요</span>
+    </a>
   </section>
 
   <section class="pro" id="pro" aria-labelledby="proTitle">
@@ -414,6 +421,10 @@ footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:cent
       cross2Badge: '무료 웹툴 2호',
       cross2Title: '1인 부업 시급 · 손익분기 계산기 →',
       cross2Sub: '매출·시간·비용만 넣으면 실질 시급, 손익분기 판매량, 목표까지 필요한 개수와 시간이 바로 나와요',
+      tool3Link: '웹툴 3호 · 쇼츠 후킹 대본 →',
+      cross3Badge: '무료 웹툴 3호',
+      cross3Title: '유튜브 쇼츠·릴스 3초 후킹 대본 · 체크리스트 →',
+      cross3Sub: '키워드 하나로 3초 후킹 문장 10선, 타임코드 대본, 촬영 전 체크리스트, 제목·해시태그까지 바로 뽑아요',
       toastCopied: '복사됐어요!',
       toastTitlesCopied: '제목 10개를 복사했어요!',
       toastAllCopied: '전체 결과를 복사했어요!',
@@ -485,6 +496,10 @@ footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:cent
       cross2Badge: 'Free Tool #2',
       cross2Title: 'Side-Hustle Hourly Rate & Break-Even Calculator →',
       cross2Sub: 'Enter revenue, hours and costs → real hourly rate, break-even volume, and the sales and time left to your goal',
+      tool3Link: 'Tool #3 · Shorts Hook Script →',
+      cross3Badge: 'Free Tool #3',
+      cross3Title: 'YouTube Shorts & Reels 3-Second Hook Script & Checklist →',
+      cross3Sub: 'One keyword → 10 three-second hooks, a timed script, a pre-shoot checklist, titles and hashtags',
       toastCopied: 'Copied!',
       toastTitlesCopied: 'Copied all 10 titles!',
       toastAllCopied: 'Copied the full result!',
