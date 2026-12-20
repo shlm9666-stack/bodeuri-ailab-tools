@@ -494,6 +494,7 @@ footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:cent
       goalSubTpl: '지금 {sold}개 → 목표 {goal}개 · 약 {gapRev}어치 더',
       goalDoneSubTpl: '목표 {g}을 {over} 넘었어요',
       goalNone: '목표 월 순수익을 입력해 주세요',
+      goalInvalid: '판매 단가·변동비를 확인하면 계산할 수 있어요',
       kpiTimeLabel: '목표 달성 필요 시간',
       timeValueTpl: '월 {h}',
       timeSubTpl: '하루 약 {daily} (월 30일 기준) · 목표 {g} ÷ 시급 {hourly}',
@@ -631,6 +632,7 @@ footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:cent
       goalSubTpl: '{sold} sold now → {goal} needed · about {gapRev} more',
       goalDoneSubTpl: 'You passed your {g} goal by {over}',
       goalNone: 'Enter a monthly net profit goal',
+      goalInvalid: 'Check unit price and variable cost to calculate',
       kpiTimeLabel: 'Time needed for your goal',
       timeValueTpl: '{h} / month',
       timeSubTpl: 'About {daily} a day (30-day month) · goal {g} ÷ {hourly} per hour',
@@ -887,7 +889,7 @@ footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:cent
     var kg = $('kpiGoal');
     if(x.goalUnits == null){
       kg.textContent = '—';
-      $('kpiGoalSub').textContent = d.goalNone;
+      $('kpiGoalSub').textContent = x.G <= 0 ? d.goalNone : d.goalInvalid;
     } else if(x.gapUnits <= 0){
       kg.textContent = d.goalDoneValue;
       $('kpiGoalSub').textContent = tpl(d.goalDoneSubTpl, m);
