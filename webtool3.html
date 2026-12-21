@@ -182,7 +182,7 @@ button{font-family:inherit;cursor:pointer}
 .credit-pro{margin:4px 0 0;font-size:12.5px;color:var(--coral-dark);font-weight:700}
 
 /* ── cross link ── */
-.cross{margin-top:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cross{margin-top:22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .cross-card{display:flex;flex-direction:column;gap:4px;background:var(--card);border:1.5px dashed #BFDAD5;border-radius:20px;padding:18px 20px;text-decoration:none;color:var(--ink);box-shadow:0 8px 22px rgba(59,42,30,.05);transition:.15s}
 .cross-card:hover{border-style:solid;border-color:var(--teal);transform:translateY(-1px)}
 .cross-badge{align-self:flex-start;font-size:11.5px;font-weight:700;color:var(--teal);background:var(--teal-soft);padding:3px 9px;border-radius:999px}
@@ -203,6 +203,9 @@ button{font-family:inherit;cursor:pointer}
 .pro-list li::before{content:"✓";flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:rgba(255,224,184,.22);color:#FFE0B8;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
 .btn-pro{border:0;background:#FFF4E2;color:var(--teal-dark);font-weight:800;font-size:15px;border-radius:14px;padding:13px 22px;box-shadow:0 10px 22px rgba(0,0,0,.16);transition:.15s}
 .btn-pro:hover{background:#fff;transform:translateY(-1px)}
+.pro-link{display:inline-block;margin-left:14px;font-size:13px;font-weight:700;color:#FFE0B8;text-decoration:underline;text-underline-offset:3px}
+.pro-link:hover{color:#fff}
+@media(max-width:640px){.pro-link{display:block;margin:12px 0 0}}
 
 /* ── footer ── */
 footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:center;color:var(--muted);font-size:12.5px}
@@ -265,6 +268,7 @@ footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:cent
   <div class="top-right">
     <a class="tool-link" href="webtool2.html" data-i18n="tool2Link">← 웹툴 2호 · 손익분기 계산기</a>
     <a class="tool-link" href="index.html" data-i18n="tool1Link">웹툴 1호 · 후킹 문구 →</a>
+    <a class="tool-link" href="webtool4.html" data-i18n="tool4Link">웹툴 4호 · 상세 카피 →</a>
     <div class="lang-toggle" role="group" aria-label="Language / 언어">
       <button type="button" class="lang-btn active" data-lang="ko">한국어</button>
       <button type="button" class="lang-btn" data-lang="en">EN</button>
@@ -435,6 +439,11 @@ footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:cent
       <span class="cross-title" data-i18n="cross2Title">1인 부업 시급 · 손익분기 계산기 →</span>
       <span class="cross-sub" data-i18n="cross2Sub">매출·시간·비용만 넣으면 실질 시급, 손익분기 판매량, 목표까지 필요한 개수와 시간이 바로 나와요</span>
     </a>
+    <a class="cross-card" href="webtool4.html">
+      <span class="cross-badge" data-i18n="cross4Badge">무료 웹툴 4호</span>
+      <span class="cross-title" data-i18n="cross4Title">크몽·디지털 상품 상세페이지 설득 카피 · FAQ · 키워드 →</span>
+      <span class="cross-sub" data-i18n="cross4Sub">상품명 하나로 헤드라인 카피 10선, 7단계 설득 카피, FAQ 10문항, 서비스 제목 5선, 키워드 20개·해시태그 10개까지 바로 뽑아요</span>
+    </a>
   </section>
 
   <section class="pro" id="pro" aria-labelledby="proTitle">
@@ -448,6 +457,7 @@ footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:cent
     </div>
     <ul class="pro-list" id="proList"></ul>
     <button type="button" class="btn-pro" id="proBtn" data-i18n="proBtn">입문 패키지 알아보기</button>
+    <a class="pro-link" href="pro.html" data-i18n="proLink">PRO 웹툴 미리보기 →</a>
   </section>
 
 </main>
@@ -622,6 +632,7 @@ footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:cent
       brandChip: '무료 웹툴 3호',
       tool2Link: '← 웹툴 2호 · 손익분기 계산기',
       tool1Link: '웹툴 1호 · 후킹 문구 →',
+      tool4Link: '웹툴 4호 · 상세 카피 →',
       heroEyebrow: '● 0원 · 가입 없이 바로 쓰는 무료 웹툴',
       heroTitle: '유튜브 쇼츠·릴스 <em>3초 후킹</em><br>대본 · 체크리스트 생성기',
       heroLead: '주제 키워드 하나만 넣으면 — 3초 안에 손가락을 멈추게 하는 후킹 문장 10선, 15·30·60초 타임코드 대본, 촬영 전 체크리스트, 제목·해시태그까지 바로 나와요. 유튜브 쇼츠 · 인스타 릴스 · 틱톡에 그대로 쓸 수 있어요.',
@@ -709,6 +720,10 @@ footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:cent
       cross2Badge: '무료 웹툴 2호',
       cross2Title: '1인 부업 시급 · 손익분기 계산기 →',
       cross2Sub: '매출·시간·비용만 넣으면 실질 시급, 손익분기 판매량, 목표까지 필요한 개수와 시간이 바로 나와요',
+      cross4Badge: '무료 웹툴 4호',
+      cross4Title: '크몽·디지털 상품 상세페이지 설득 카피 · FAQ · 키워드 →',
+      cross4Sub: '상품명 하나로 헤드라인 카피 10선, 7단계 설득 카피, FAQ 10문항, 서비스 제목 5선, 키워드 20개·해시태그 10개까지 바로 뽑아요',
+      proLink: 'PRO 웹툴 미리보기 →',
       proBadge: '입문 패키지 · 런칭 특가',
       proTitle: '쇼츠 대본, 매일 새로 뽑고 싶다면',
       proLead: '무료 웹툴 3종의 모든 기능에 더해, 바로 쓸 수 있는 프롬프트와 노션 발행 보드를 4,900원에 한 번에 드려요.',
@@ -752,6 +767,7 @@ footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:cent
       brandChip: 'Free Tool #3',
       tool2Link: '← Tool #2 · Break-Even Calculator',
       tool1Link: 'Tool #1 · Hook Copy →',
+      tool4Link: 'Tool #4 · Sales Copy →',
       heroEyebrow: '● ₩0 · No sign-up, use it right now',
       heroTitle: 'YouTube Shorts & Reels <em>3-Second Hook</em><br>Script & Checklist Generator',
       heroLead: 'Enter one keyword — get 10 hooks that stop the scroll in 3 seconds, a timed script for 15, 30 or 60 seconds, a pre-shoot checklist, and titles and hashtags. Ready for YouTube Shorts, Instagram Reels and TikTok.',
@@ -839,6 +855,10 @@ footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:cent
       cross2Badge: 'Free Tool #2',
       cross2Title: 'Side-Hustle Hourly Rate & Break-Even Calculator →',
       cross2Sub: 'Enter revenue, hours and costs → real hourly rate, break-even volume, and the sales and time left to your goal',
+      cross4Badge: 'Free Tool #4',
+      cross4Title: 'Sales Page Persuasion Copy, FAQ & Keyword Generator →',
+      cross4Sub: 'One product name → 10 headline hooks, 7-step persuasion copy, 10 FAQs, 5 titles, 20 keywords and 10 hashtags',
+      proLink: 'Preview the PRO web tool →',
       proBadge: 'STARTER PACKAGE · LAUNCH PRICE',
       proTitle: 'Want a fresh script every day?',
       proLead: 'Everything in the three free tools, plus ready-to-use prompts and a Notion publishing board — ₩4,900 once.',

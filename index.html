@@ -171,6 +171,9 @@ button{font-family:inherit;cursor:pointer}
 .pro-list li::before{content:"✓";flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:rgba(255,224,184,.22);color:#FFE0B8;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
 .btn-pro{border:0;background:#FFF4E2;color:var(--teal-dark);font-weight:800;font-size:15px;border-radius:14px;padding:13px 22px;box-shadow:0 10px 22px rgba(0,0,0,.16);transition:.15s}
 .btn-pro:hover{background:#fff;transform:translateY(-1px)}
+.pro-link{display:inline-block;margin-left:14px;font-size:13px;font-weight:700;color:#FFE0B8;text-decoration:underline;text-underline-offset:3px}
+.pro-link:hover{color:#fff}
+@media(max-width:640px){.pro-link{display:block;margin:12px 0 0}}
 
 /* ── footer ── */
 footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:center;color:var(--muted);font-size:12.5px}
@@ -225,6 +228,7 @@ footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:cent
   <div class="top-right">
     <a class="tool-link" href="webtool2.html" data-i18n="tool2Link">웹툴 2호 · 손익분기 계산기 →</a>
     <a class="tool-link" href="webtool3.html" data-i18n="tool3Link">웹툴 3호 · 쇼츠 후킹 대본 →</a>
+    <a class="tool-link" href="webtool4.html" data-i18n="tool4Link">웹툴 4호 · 상세 카피 →</a>
     <div class="lang-toggle" role="group" aria-label="Language / 언어">
       <button type="button" class="lang-btn active" data-lang="ko">한국어</button>
       <button type="button" class="lang-btn" data-lang="en">EN</button>
@@ -329,6 +333,11 @@ footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:cent
       <span class="cross-title" data-i18n="cross3Title">유튜브 쇼츠·릴스 3초 후킹 대본 · 체크리스트 →</span>
       <span class="cross-sub" data-i18n="cross3Sub">키워드 하나로 3초 후킹 문장 10선, 타임코드 대본, 촬영 전 체크리스트, 제목·해시태그까지 바로 뽑아요</span>
     </a>
+    <a class="cross-card" href="webtool4.html">
+      <span class="cross-badge" data-i18n="cross4Badge">무료 웹툴 4호</span>
+      <span class="cross-title" data-i18n="cross4Title">크몽·디지털 상품 상세페이지 설득 카피 · FAQ · 키워드 →</span>
+      <span class="cross-sub" data-i18n="cross4Sub">상품명 하나로 헤드라인 카피 10선, 7단계 설득 카피, FAQ 10문항, 서비스 제목 5선, 키워드 20개·해시태그 10개까지 바로 뽑아요</span>
+    </a>
   </section>
 
   <section class="pro" id="pro" aria-labelledby="proTitle">
@@ -342,6 +351,7 @@ footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:cent
     </div>
     <ul class="pro-list" id="proList"></ul>
     <button type="button" class="btn-pro" id="proBtn" data-i18n="proBtn">프로 패키지 알아보기</button>
+    <a class="pro-link" href="pro.html" data-i18n="proLink">PRO 웹툴 미리보기 →</a>
   </section>
 
 </main>
@@ -425,6 +435,11 @@ footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:cent
       cross3Badge: '무료 웹툴 3호',
       cross3Title: '유튜브 쇼츠·릴스 3초 후킹 대본 · 체크리스트 →',
       cross3Sub: '키워드 하나로 3초 후킹 문장 10선, 타임코드 대본, 촬영 전 체크리스트, 제목·해시태그까지 바로 뽑아요',
+      tool4Link: '웹툴 4호 · 상세 카피 →',
+      cross4Badge: '무료 웹툴 4호',
+      cross4Title: '크몽·디지털 상품 상세페이지 설득 카피 · FAQ · 키워드 →',
+      cross4Sub: '상품명 하나로 헤드라인 카피 10선, 7단계 설득 카피, FAQ 10문항, 서비스 제목 5선, 키워드 20개·해시태그 10개까지 바로 뽑아요',
+      proLink: 'PRO 웹툴 미리보기 →',
       toastCopied: '복사됐어요!',
       toastTitlesCopied: '제목 10개를 복사했어요!',
       toastAllCopied: '전체 결과를 복사했어요!',
@@ -500,6 +515,11 @@ footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:cent
       cross3Badge: 'Free Tool #3',
       cross3Title: 'YouTube Shorts & Reels 3-Second Hook Script & Checklist →',
       cross3Sub: 'One keyword → 10 three-second hooks, a timed script, a pre-shoot checklist, titles and hashtags',
+      tool4Link: 'Tool #4 · Sales Copy →',
+      cross4Badge: 'Free Tool #4',
+      cross4Title: 'Sales Page Persuasion Copy, FAQ & Keyword Generator →',
+      cross4Sub: 'One product name → 10 headline hooks, 7-step persuasion copy, 10 FAQs, 5 titles, 20 keywords and 10 hashtags',
+      proLink: 'Preview the PRO web tool →',
       toastCopied: 'Copied!',
       toastTitlesCopied: 'Copied all 10 titles!',
       toastAllCopied: 'Copied the full result!',
