@@ -676,7 +676,7 @@ footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:cent
   // ── FAQ (10 each) ──
   var FAQ = {
     ko: [
-      { q: '이 상품, 어떤 분께 가장 잘 맞나요?', a: '{aud}께 맞춘 구성입니다. "{benefit}"이 필요한 시점에 가장 잘 맞아요. 반대로 이미 같은 걸 충분히 갖고 있다면 서두르지 않으셔도 됩니다.' },
+      { q: '이 상품, 어떤 분께 가장 잘 맞나요?', a: '{aud}께 맞춘 구성입니다. "{benefit}" — 딱 이게 필요한 시점에 가장 잘 맞아요. 반대로 이미 같은 걸 충분히 갖고 있다면 서두르지 않으셔도 됩니다.' },
       { q: '초보자도 바로 쓸 수 있나요?', a: {
           ebook: '네, 책을 펴고 한 장씩 읽기만 하면 돼요. 어려운 용어 없이, 짧은 문장과 일러스트로 되어 있습니다.',
           notion: '네, 복제 링크를 누르면 내 노션에 그대로 들어와요. 처음 5분만 따라 하면 바로 쓸 수 있게 가이드를 넣었습니다.',
@@ -1177,7 +1177,7 @@ footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:cent
   function tokenize(str){
     return String(str || '').split(/[\s,·\/()]+/).map(function(w){
       return w.replace(/[^\w가-힣~+]/g, '');
-    }).filter(function(w){ return w.length >= 2; });
+    }).filter(function(w){ return w.length >= 2 && !/(는|을|를|은|에|의|과|와)$/.test(w); });
   }
 
   function pickHooks(lang, map, seed){
@@ -1188,7 +1188,7 @@ footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:cent
       var tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
     }
     var pref = {
-      ko: { warm: ['고민 공감형', '체험형', '스토리형', '신뢰형'], bold: ['손실 회피형', '반전형', '도전형', '질문형'], expert: ['숫자형', '리스트형', '권위형', '비교형'], witty: ['비밀형', '즉시 이득형', '결과 약속형', '타깃 저격형'] },
+      ko: { warm: ['고민 공감형', '체험형', '스토리형', '결과 약속형'], bold: ['손실 회피형', '반전형', '도전형', '질문형'], expert: ['숫자형', '리스트형', '권위형', '비교형'], witty: ['비밀형', '즉시 이득형', '결과 약속형', '타깃 저격형'] },
       en: { warm: ['Empathy', 'Story', 'Trust', 'Behind the scenes'], bold: ['Loss aversion', 'Twist', 'Challenge', 'Question'], expert: ['Number', 'List', 'Authority', 'Comparison'], witty: ['Secret', 'Quick win', 'Result', 'Callout'] }
     };
     var want = pref[lang][state.tone] || [];
