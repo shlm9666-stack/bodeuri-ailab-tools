@@ -1122,9 +1122,10 @@ footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:cent
     };
   }
   function tokenize(str){
+    var STOP = ['대신','위한','통한','대한','관련','이런','그런','저런','어떤','하는','되는','있는','없는'];
     return String(str || '').split(/[\s,·\/()]+/).map(function(w){
       return w.replace(/[^\w가-힣~+]/g, '');
-    }).filter(function(w){ return w.length >= 2 && !/(는|을|를|은|에|의|과|와)$/.test(w); });
+    }).filter(function(w){ return w.length >= 2 && STOP.indexOf(w) === -1 && !/(는|을|를|은|에|의|과|와|으로|로|에서|부터|까지|에게)$/.test(w); });
   }
 
   function pickCtas(lang, map, seed){
@@ -1197,9 +1198,18 @@ footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:cent
     return out.slice(0, 20);
   }
 
-  function buildHashtags(keywords){
+  function buildHashtags(lang, map){
+    var d = I18N[lang];
+    var pool = [];
+    function add(w){ w = trimKw(w); if(w && pool.indexOf(w) === -1) pool.push(w); }
+    add(map.kw); tokenize(map.kw).forEach(add);
+    add(map.lead); tokenize(map.lead).forEach(add);
+    add(map.key);
+    add(d.goalNames[state.goal]);
+    d.goalKeywords[state.goal].forEach(add);
+    d.keywordBase.forEach(add);
     var out = [];
-    keywords.forEach(function(w){
+    pool.forEach(function(w){
       var raw = String(w).replace(/\s+/g, '');
       if(/[^\w가-힣]/.test(raw)) return;
       if(raw.length < 2 || raw === '1인') return;
@@ -1307,7 +1317,7 @@ footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:cent
     state.dms = buildDms(state.lang, map);
     state.bios = buildBios(state.lang, map);
     state.keywords = buildKeywords(state.lang, map);
-    state.hashtags = buildHashtags(state.keywords);
+    state.hashtags = buildHashtags(state.lang, map);
 
     var checks = buildChecklist(state.lang);
     var total = checks.length, done = 0;
