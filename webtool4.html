@@ -1246,9 +1246,10 @@ footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:cent
   function buildHashtags(keywords){
     var out = [];
     keywords.forEach(function(w){
-      var clean = String(w).replace(/[^\w가-힣]/g, '');
-      if(clean.length < 2 || clean === '1인') return;
-      var tag = '#' + clean;
+      var raw = String(w).replace(/\s+/g, '');
+      if(/[^\w가-힣]/.test(raw)) return;
+      if(raw.length < 2 || raw === '1인') return;
+      var tag = '#' + raw;
       if(out.indexOf(tag) === -1) out.push(tag);
     });
     return out.slice(0, 10);
