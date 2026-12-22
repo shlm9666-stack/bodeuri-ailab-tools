@@ -807,6 +807,47 @@ footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:cent
     ]
   };
 
+  var ESSAY_ANGLES = {
+    ko: [
+      ['{topic} — 오늘 하루도 수고했어요', '읽다가 멈칫하게 되는 {topic} 한 문장', '잠들기 전 1분, {topic} 한 페이지', '지친 날 꺼내 읽는 {topic} 문장 3개'],
+      ['{topic}을 읽고 가장 오래 남은 문장', '독자가 {topic}에 보내 온 한 줄 후기', '{topic} 한 편을 3분 만에 읽는 법', '{topic}을 다시 꺼내 든 날'],
+      ['{topic} 미리보기 — 첫 장을 먼저 보여드려요', '{topic} 세트, 이렇게 골라 드세요', '{topic} 10권을 다 읽은 분께 드리는 안내', '{topic} 선물하고 싶은 분께']
+    ],
+    en: [
+      ['{topic} — you did well today too', 'One line in {topic} that made me stop reading', 'One minute before bed: one page of {topic}', 'Three lines from {topic} for a tired day'],
+      ['The line from {topic} that stayed with me longest', '"This got me through today" — a reader\'s one line about {topic}', 'One piece of {topic} takes 3 minutes to read', 'I picked up {topic} again a month later'],
+      ['A first look — the opening chapter of {topic}', 'How to pick a {topic} set', 'A note for anyone who finished all 10 of {topic}', 'Thinking of someone you love? {topic}.']
+    ]
+  };
+
+  var ESSAY_HOOKS = {
+    ko: [
+      ['오늘 하루도 정말 고생 많았어요.', '{topic}을 읽다가 잠깐 멈추게 되는 문장이 있어요.', '잠들기 전 1분만, 이 문장을 읽어 보세요.', '지친 날에 꺼내 읽고 싶은 문장 3개를 골라 봤어요.'],
+      ['{topic}을 읽고 가장 오래 남은 한 문장은 이거였어요.', '"이 책 덕분에 오늘 버텼어요" — 독자가 보내 온 한 줄', '{topic} 한 편, 3분이면 다 읽어요.', '한 달 전에 읽은 {topic}, 오늘 다시 꺼내 들었어요.'],
+      ['먼저 보여드릴게요 — {topic} 첫 장.', '{topic} 세트, 이렇게 고르면 돼요.', '{topic} 10권을 다 읽은 분께 드리는 말.', '마음을 전하고 싶은 분께 {topic} 어떠세요?']
+    ],
+    en: [
+      ['You did well today too.', 'There is one line in {topic} that makes me stop reading.', 'Just one minute before bed — read this line.', 'Three lines from {topic} to open on a tired day.'],
+      ['The line from {topic} that stayed with me longest.', '"This got me through today" — a reader\'s one line', 'One piece of {topic} takes 3 minutes to read.', 'I picked up {topic} a month later.'],
+      ['A first look — the opening chapter of {topic}.', 'Here is how to pick a {topic} set.', 'A note for anyone who finished all 10 of {topic}.', 'Thinking of someone you love? How about {topic}?']
+    ]
+  };
+
+  var ESSAY_WEEKS = {
+    ko: [
+      { name: '마음 열기', focus: '공감 가는 문장과 첫인사로 시작해요', target: '저장 늘리기' },
+      { name: '반응과 후기', focus: '독자 반응과 후기를 보여 줘요', target: '댓글 늘리기' },
+      { name: '문장 정리', focus: '주제별 문장 모음과 읽는 순서를 올려요', target: '저장 1.5배' },
+      { name: '책과 연결', focus: '에세이와 세트를 자연스럽게 소개해요', target: '링크 클릭 늘리기' }
+    ],
+    en: [
+      { name: 'Open the heart', focus: 'Start with a comforting line and a first hello', target: 'More saves' },
+      { name: 'Reactions & reviews', focus: 'Show reader reactions and reviews', target: 'More comments' },
+      { name: 'Organize the lines', focus: 'Post lines by theme and a reading order', target: 'Saves ×1.5' },
+      { name: 'Connect to the book', focus: 'Introduce the essays and sets naturally', target: 'More link clicks' }
+    ]
+  };
+
   var WEEKS = {
     ko: [
       { name: '문제 제기', focus: '공감 가는 문제와 첫인사로 시작해요', target: '프로필 방문 늘리기' },
@@ -893,7 +934,7 @@ footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:cent
       fHours: '하루 쓸 수 있는 시간 (분)',
       hHours: '콘텐츠에 쓸 수 있는 하루 작업 시간',
       platformLabel: '주 플랫폼 (원본 글을 올리는 곳)',
-      mixLabel: '콘텐츠 기둥 믹스 (노하우 · 경험·증거 · 판매·연결)',
+      mixLabel: '콘텐츠 기둥 믹스 (1 · 2 · 3번째 기둥 비중)',
       mixNames: { balanced: '균형 50 · 30 · 20', expert: '전문성 60 · 25 · 15', promo: '판매 35 · 25 · 40' },
       mixSubs: {
         balanced: '노하우 절반 + 경험·증거 30% + 판매·연결 20% — 처음 시작할 때 기본',
@@ -1080,7 +1121,7 @@ footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:cent
       fHours: 'Minutes available per day',
       hHours: 'Daily time you can spend on content',
       platformLabel: 'Main platform (where the original post goes)',
-      mixLabel: 'Content pillar mix (how-to · proof · offer)',
+      mixLabel: 'Content pillar mix (1st · 2nd · 3rd pillar share)',
       mixNames: { balanced: 'Balanced 50 · 30 · 20', expert: 'Expert 60 · 25 · 15', promo: 'Promo 35 · 25 · 40' },
       mixSubs: {
         balanced: 'Half how-to + 30% proof + 20% offer — the default when you start',
@@ -1256,6 +1297,9 @@ footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:cent
 
   function platOf(){ return PLATFORMS[state.lang][state.platform]; }
   function pillarOf(i){ return PILLARS[state.lang][state.type][i]; }
+  function anglesOf(){ return (state.type === 'essay' ? ESSAY_ANGLES : ANGLES)[state.lang]; }
+  function hooksOf(){ return (state.type === 'essay' ? ESSAY_HOOKS : HOOKS)[state.lang]; }
+  function weeksOf(){ return (state.type === 'essay' ? ESSAY_WEEKS : WEEKS)[state.lang]; }
 
   function computeAll(){
     var d = I18N[state.lang];
@@ -1307,7 +1351,7 @@ footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:cent
 
   function buildDays(x){
     var plat = platOf();
-    var angles = ANGLES[state.lang], hooks = HOOKS[state.lang];
+    var angles = anglesOf(), hooks = hooksOf();
     var used = [0, 0, 0];
     var byDay = {};
     for(var i = 0; i < x.perWeek; i++){
@@ -1487,7 +1531,7 @@ footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:cent
       var psub = document.createElement('p'); psub.className = 'tier-sub'; psub.textContent = pl.desc;
       var pfeat = document.createElement('ul'); pfeat.className = 'tier-feat';
       var pli = document.createElement('li');
-      pli.textContent = fill(d.pillarExampleLabel, { idea: fill(ANGLES[state.lang][pi][0], { topic: x.topic }) });
+      pli.textContent = fill(d.pillarExampleLabel, { idea: fill(anglesOf()[pi][0], { topic: x.topic }) });
       pfeat.appendChild(pli);
       var pstats = document.createElement('div'); pstats.className = 'tier-stats';
       var ps1 = document.createElement('div'); ps1.className = 'tier-stat';
@@ -1527,7 +1571,7 @@ footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:cent
     $('weekCount').textContent = fill(d.weekCountTpl, { n: fmtN(x.monthlyPosts), m: fmtN(x.outputsMonthly) });
     var wg = $('weekGrid');
     wg.innerHTML = '';
-    var weeks = WEEKS[state.lang];
+    var weeks = weeksOf();
     for(var wi = 0; wi < 4; wi++){
       var wk = weeks[wi];
       var wc = document.createElement('div'); wc.className = 'week-card';
@@ -1741,7 +1785,7 @@ footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:cent
     out.push('');
     out.push(d.copyWeekTitle);
     for(var w = 0; w < 4; w++){
-      var wk = WEEKS[state.lang][w];
+      var wk = weeksOf()[w];
       out.push(fill(d.copyWeekRowTpl, {
         w: w + 1, name: wk.name, focus: wk.focus, posts: x.perWeek,
         outs: x.perWeek * 5, target: wk.target
