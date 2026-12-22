@@ -1,0 +1,1887 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>1인 부업 고객 후기 · 재구매 · 리텐션 메시지 생성기 | 보들이 AI 실험실 무료 웹툴 8호</title>
+<meta name="description" content="상품명과 혜택 한 줄만 넣으면 — 주문 감사부터 후기 요청, 재구매 제안, 잠자는 고객 다시 부르기까지 8단계 리텐션 메시지와 환불·지연·불만·가격 문의 응대 4종이 채널과 톤에 맞춰 바로 나와요. 복사·다운로드·저장까지 무료. 보들이 AI 실험실 무료 웹툴 8호.">
+<meta property="og:title" content="1인 부업 고객 후기 · 재구매 · 리텐션 메시지 생성기 | 보들이 AI 실험실 무료 웹툴 8호 | 보들이 AI 실험실 무료 웹툴 8호">
+<meta property="og:description" content="8단계 고객 리텐션 메시지 + 상황별 CS 응대 4종을 0원, 가입 없이 바로 만들어 드려요.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#17786B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%2317786B'/%3E%3Ccircle cx='20' cy='20' r='11' fill='%23FFE3BD'/%3E%3Ccircle cx='20' cy='20' r='5' fill='%23E8663C'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAF5EC;
+  --card:#FFFDF9;
+  --cream:#FBF6EE;
+  --ink:#3B2A1E;
+  --muted:#7B6A5A;
+  --faint:#9C8B7A;
+  --teal:#17786B;
+  --teal-dark:#0F5C52;
+  --teal-soft:#E4F1EE;
+  --coral:#E8663C;
+  --coral-dark:#C9502A;
+  --coral-soft:#FCEBE2;
+  --line:#E8DCCB;
+  --line-soft:#F0E7DA;
+  --shadow:0 14px 40px rgba(59,42,30,.09);
+  --radius:22px;
+  --serif:'Noto Serif KR','MaruBuri','Nanum Myeongjo',Georgia,serif;
+  --sans:'Noto Sans KR',system-ui,-apple-system,'Segoe UI',Roboto,'Malgun Gothic',sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:var(--sans);
+  color:var(--ink);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(900px 480px at 88% -100px, rgba(240,178,120,.22), transparent 62%),
+    radial-gradient(720px 520px at -10% 18%, rgba(23,120,107,.10), transparent 60%),
+    radial-gradient(700px 500px at 105% 68%, rgba(232,102,60,.08), transparent 60%),
+    linear-gradient(180deg,#FBF6EE 0%,#FAF5EC 45%,#F5EEE2 100%);
+  min-height:100vh;
+}
+button{font-family:inherit;cursor:pointer}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* ── top bar ── */
+.topbar{max-width:1060px;margin:0 auto;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{width:34px;height:34px;flex:0 0 auto;border-radius:50%;box-shadow:0 4px 12px rgba(23,120,107,.25)}
+.brand-text{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.brand-text strong{font-family:var(--serif);font-size:16px;font-weight:900;letter-spacing:-.01em}
+.brand-text span{font-size:11px;color:var(--faint);font-weight:500;white-space:nowrap}
+.brand-chip{font-size:11.5px;font-weight:700;color:var(--teal);background:var(--teal-soft);padding:4px 9px;border-radius:999px;white-space:nowrap}
+.top-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tool-link{font-size:12.5px;font-weight:700;color:var(--teal-dark);background:var(--teal-soft);padding:6px 12px;border-radius:999px;text-decoration:none;white-space:nowrap;transition:.15s}
+.tool-link:hover{background:#D4EAE5}
+.lang-toggle{display:flex;background:#F1E8DA;border-radius:999px;padding:3px;gap:2px}
+.lang-btn{border:0;background:transparent;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;color:var(--muted);transition:.15s}
+.lang-btn.active{background:var(--card);color:var(--teal);box-shadow:0 2px 8px rgba(59,42,30,.12)}
+
+/* ── layout ── */
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+
+/* ── hero ── */
+.hero{padding:26px 0 16px}
+.eyebrow{display:inline-flex;align-items:center;font-size:12.5px;font-weight:700;color:var(--teal);background:var(--teal-soft);padding:7px 13px;border-radius:999px;letter-spacing:.01em}
+.hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(30px,5.2vw,52px);line-height:1.16;letter-spacing:-.02em;margin:16px 0 12px;word-break:keep-all}
+.hero h1 em{font-style:normal;color:var(--coral)}
+.hero .lead{margin:0;font-size:16px;color:var(--muted);max-width:720px;line-height:1.72;word-break:keep-all}
+.hero-stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.stat{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.stat::before{content:"✓";color:var(--teal);font-weight:700}
+
+/* ── input panel ── */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin-top:10px}
+.mini-label{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:7px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:#FFF9F1;color:var(--ink);border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:600;transition:.15s}
+.chip:hover{border-color:var(--teal);color:var(--teal)}
+.chip.active{background:var(--teal);border-color:var(--teal);color:#fff;box-shadow:0 6px 14px rgba(23,120,107,.25)}
+.platform-tip{margin:8px 2px 0;font-size:12.5px;color:var(--faint);min-height:18px;word-break:keep-all}
+.opt-row{margin-top:18px}
+.form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 14px;margin-top:18px}
+.fld.span2{grid-column:span 2}
+.field-label{display:block;font-size:13px;font-weight:700;color:var(--ink);margin-bottom:7px}
+.fld input{
+  width:100%;height:52px;border:1.5px solid var(--line);border-radius:14px;background:#FFFCF7;
+  padding:0 14px;font-family:var(--sans);font-size:16px;font-weight:700;color:var(--ink);outline:none;
+  transition:border-color .15s,box-shadow .15s;font-variant-numeric:tabular-nums;
+  -moz-appearance:textfield;appearance:textfield;
+}
+.fld input[type=number]::-webkit-outer-spin-button,
+.fld input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.fld input:focus{border-color:var(--teal);box-shadow:0 0 0 4px rgba(23,120,107,.14)}
+.fld input::placeholder{color:#B4A595;font-weight:500}
+.hint{margin:6px 2px 0;font-size:11.5px;color:var(--faint);line-height:1.45;word-break:keep-all}
+.calc-row{display:flex;align-items:center;gap:14px;margin-top:22px;flex-wrap:wrap}
+.btn-primary{height:56px;padding:0 26px;border:0;border-radius:16px;background:var(--coral);color:#fff;font-size:16px;font-weight:700;white-space:nowrap;box-shadow:0 8px 20px rgba(232,102,60,.28);transition:background .15s,transform .12s}
+.btn-primary:hover{background:var(--coral-dark);transform:translateY(-1px)}
+.btn-primary:active{transform:translateY(0)}
+.calc-note{font-size:12.5px;color:var(--faint)}
+
+/* ── results ── */
+.results{margin-top:34px;scroll-margin-top:14px}
+.result-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.time-pill{display:inline-flex;font-size:12px;font-weight:700;color:var(--teal);background:var(--teal-soft);padding:5px 10px;border-radius:999px;margin-bottom:8px}
+.result-head h2{font-family:var(--serif);font-size:28px;margin:0;font-weight:900;letter-spacing:-.01em}
+.head-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn-ghost{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:9px 13px;font-size:13px;font-weight:700;transition:.15s}
+.btn-ghost:hover{border-color:var(--teal);color:var(--teal)}
+.btn-teal{border:0;background:var(--teal);color:#fff;border-radius:12px;padding:10px 16px;font-size:13px;font-weight:700;box-shadow:0 6px 16px rgba(23,120,107,.25);transition:.15s}
+.btn-teal:hover{background:var(--teal-dark)}
+
+.hero-card{
+  margin-top:14px;border-radius:26px;padding:26px 28px 24px;color:#FDF6EA;position:relative;overflow:hidden;
+  background:radial-gradient(520px 260px at 100% 0%, rgba(232,102,60,.34), transparent 65%),linear-gradient(135deg,#11544B,#17786B 55%,#1E8A7B);
+  box-shadow:0 18px 44px rgba(15,92,82,.28);
+}
+.hc-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hc-label{font-size:13.5px;font-weight:700;color:rgba(253,246,234,.85);letter-spacing:.02em}
+.hc-badge{display:inline-flex;align-items:center;font-size:12px;font-weight:800;padding:5px 11px;border-radius:999px;background:rgba(255,224,184,.2);color:#FFE0B8;white-space:nowrap}
+.hc-badge.hide{display:none}
+.hc-hook{font-family:var(--serif);font-size:clamp(24px,4.4vw,40px);font-weight:900;color:#FFE0B8;line-height:1.28;margin:12px 0 8px;letter-spacing:-.01em;word-break:keep-all;font-variant-numeric:tabular-nums}
+.hc-formula{margin:0;font-size:13.5px;color:rgba(253,246,234,.86);word-break:keep-all}
+.hc-comment{margin:8px 0 0;font-size:13.5px;font-weight:700;color:#FBF3E6;word-break:keep-all}
+
+.kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 8px 26px rgba(59,42,30,.06);margin-top:14px}
+.kpi-grid .card{margin-top:0}
+.kpi-label{display:inline-block;font-size:12px;font-weight:700;color:var(--teal);background:var(--teal-soft);padding:4px 10px;border-radius:999px}
+.kpi-value{font-family:var(--serif);font-size:26px;font-weight:900;margin:11px 0 5px;letter-spacing:-.01em;line-height:1.22;word-break:keep-all;font-variant-numeric:tabular-nums}
+.kpi-sub{margin:0;font-size:12px;color:var(--muted);line-height:1.55;word-break:keep-all}
+.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.card-head h3{font-family:var(--serif);font-size:21px;margin:0 0 3px;font-weight:900;letter-spacing:-.01em}
+.card-sub{margin:0;font-size:12.5px;color:var(--faint);word-break:keep-all}
+.count-pill{font-size:12px;font-weight:800;color:var(--teal);background:var(--teal-soft);padding:5px 11px;border-radius:999px;white-space:nowrap}
+
+/* tier cards */
+.tier-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:4px}
+.tier-card{display:flex;flex-direction:column;background:var(--cream);border:1.5px solid var(--line-soft);border-radius:20px;padding:18px;min-width:0}
+.tier-card.featured{border-color:#9ECCC4;background:linear-gradient(180deg,#FFFDF9,#F2F9F7);box-shadow:0 10px 26px rgba(23,120,107,.12)}
+.tier-badge{align-self:flex-start;font-size:11.5px;font-weight:800;color:var(--teal-dark);background:var(--teal-soft);padding:4px 10px;border-radius:999px}
+.tier-card.featured .tier-badge{background:var(--teal);color:#fff}
+.tier-title{font-family:var(--serif);font-size:18px;font-weight:900;letter-spacing:-.01em;margin:10px 0 2px;line-height:1.32;word-break:keep-all}
+.tier-sub{margin:0 0 12px;font-size:12px;color:var(--muted);word-break:keep-all}
+.tier-price-row{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.tier-price{font-family:var(--serif);font-size:28px;font-weight:900;letter-spacing:-.01em;color:var(--teal-dark);line-height:1.1;font-variant-numeric:tabular-nums}
+.tier-per{font-size:12px;font-weight:700;color:var(--muted)}
+.tier-orig{margin-top:3px;font-size:12.5px;color:var(--faint);text-decoration:line-through}
+.tier-early{display:inline-block;align-self:flex-start;margin-top:7px;font-size:11.5px;font-weight:800;color:var(--coral-dark);background:var(--coral-soft);padding:3px 9px;border-radius:999px}
+.tier-feat{list-style:none;margin:12px 0 14px;padding:0;display:grid;gap:6px}
+.tier-feat li{position:relative;padding-left:17px;font-size:12.5px;line-height:1.5;word-break:keep-all}
+.tier-feat li::before{content:"✓";position:absolute;left:0;top:0;color:var(--teal);font-weight:800}
+.tier-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:12px;border-top:1px dashed var(--line)}
+.tier-stat{background:var(--card);border:1px solid var(--line-soft);border-radius:12px;padding:8px 9px;min-width:0}
+.tier-stat b{display:block;font-family:var(--serif);font-size:16px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.25}
+.tier-stat span{display:block;font-size:10.5px;color:var(--muted);line-height:1.35}
+.tier-daily{margin:10px 0 0;font-size:11.5px;color:var(--faint);text-align:center}
+
+/* mix table */
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:4px}
+.calc-table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:620px}
+.calc-table th{font-size:11.5px;font-weight:800;color:var(--muted);text-align:right;padding:8px 9px;border-bottom:1.5px solid var(--line);white-space:nowrap}
+.calc-table th:first-child,.calc-table td:first-child{text-align:left}
+.calc-table td{padding:10px 9px;border-bottom:1px dashed var(--line-soft);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.calc-table td:first-child{font-weight:700}
+.calc-table tfoot td{font-weight:800;color:var(--teal-dark);border-top:1.5px solid var(--line);border-bottom:0}
+.solo-wrap{margin-top:14px;padding:14px;border-radius:16px;background:var(--cream);border:1px solid var(--line-soft)}
+.solo-label{display:block;font-size:12px;font-weight:800;color:var(--muted);margin-bottom:8px;word-break:keep-all}
+.solo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.solo-item{background:var(--card);border:1px solid var(--line-soft);border-radius:12px;padding:10px 11px;font-size:12.5px;font-weight:700;line-height:1.45;word-break:keep-all}
+
+/* bundle box */
+.bundle-box{margin-top:4px;border-radius:20px;padding:20px;background:linear-gradient(180deg,#FFF9F1,#F9F2E7);border:1.5px dashed #E2C9A8}
+.bundle-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bundle-badge{font-size:11.5px;font-weight:800;color:#fff;background:var(--coral);padding:4px 10px;border-radius:999px}
+.bundle-name{font-family:var(--serif);font-size:19px;font-weight:900;letter-spacing:-.01em;margin:0;word-break:keep-all}
+.bundle-parts{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.bundle-part{font-size:12px;font-weight:700;color:var(--teal-dark);background:var(--teal-soft);border-radius:999px;padding:5px 10px;word-break:keep-all}
+.bundle-price-row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:14px}
+.bundle-sum{font-size:13.5px;color:var(--faint);text-decoration:line-through}
+.bundle-price{font-family:var(--serif);font-size:34px;font-weight:900;color:var(--teal-dark);line-height:1;font-variant-numeric:tabular-nums}
+.bundle-save{font-size:12px;font-weight:800;color:var(--coral-dark);background:var(--coral-soft);padding:4px 9px;border-radius:999px}
+.bundle-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.bundle-stat{background:var(--card);border:1px solid var(--line-soft);border-radius:12px;padding:10px 11px;min-width:0}
+.bundle-stat b{display:block;font-family:var(--serif);font-size:16px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.25;word-break:keep-all}
+.bundle-stat span{display:block;font-size:10.5px;color:var(--muted);line-height:1.35}
+
+/* promo list */
+.fc-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.fc-item{display:flex;gap:10px;align-items:flex-start;padding:13px 14px;background:var(--cream);border:1px solid var(--line-soft);border-radius:14px}
+.fc-body{flex:1 1 auto;min-width:0}
+.fc-badge{display:inline-block;font-size:11.5px;font-weight:800;color:var(--teal-dark);background:var(--teal-soft);padding:3px 9px;border-radius:999px;margin-bottom:5px}
+.fc-text{display:block;font-size:14.5px;font-weight:700;line-height:1.62;word-break:keep-all}
+.st-tip{display:block;margin-top:8px;font-size:12.5px;color:var(--muted);line-height:1.55;word-break:keep-all}
+.st-tip::before{content:"💡 "}
+.hook-copy{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--teal-dark);border-radius:10px;padding:6px 10px;font-size:12px;font-weight:700;transition:.15s;white-space:nowrap}
+.hook-copy:hover{border-color:var(--teal);background:var(--teal-soft)}
+
+/* diag */
+.diag-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.diag-list li{display:flex;gap:10px;align-items:flex-start;padding:11px 13px;background:var(--cream);border:1px solid var(--line-soft);border-radius:14px;font-size:14px;line-height:1.62;word-break:keep-all}
+.diag-list li::before{content:"✓";flex:0 0 auto;width:21px;height:21px;border-radius:50%;background:var(--teal-soft);color:var(--teal);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.diag-list li.warn{background:var(--coral-soft);border-color:#F6D7C8}
+.diag-list li.warn::before{content:"!";background:#F9D3C1;color:var(--coral-dark)}
+
+/* checklist */
+.check-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ck-item{display:flex;align-items:flex-start;gap:11px;padding:11px 13px;background:var(--cream);border:1px solid var(--line-soft);border-radius:14px;font-size:14.5px;line-height:1.55;word-break:keep-all;cursor:pointer;transition:.15s}
+.ck-item:hover{border-color:#BFDAD5}
+.ck-item input{flex:0 0 auto;width:20px;height:20px;margin:2px 0 0;accent-color:var(--teal);cursor:pointer}
+.ck-item.done{background:var(--teal-soft);border-color:#BFDAD5;color:var(--teal-dark)}
+.ck-item.done .ck-text{text-decoration:line-through;opacity:.8}
+.ck-text{flex:1}
+
+.credit-box{margin-top:16px;text-align:center;padding:14px 16px;border-radius:16px;background:linear-gradient(180deg,#FFF9F1,#FBF3E7);border:1px solid var(--line-soft)}
+.credit-brand{font-family:var(--serif);font-weight:900;color:var(--teal);font-size:14px}
+.credit-pro{margin:4px 0 0;font-size:12.5px;color:var(--coral-dark);font-weight:700}
+
+/* ── cross link ── */
+.cross{margin-top:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cross-card{display:flex;flex-direction:column;gap:4px;background:var(--card);border:1.5px dashed #BFDAD5;border-radius:20px;padding:18px 20px;text-decoration:none;color:var(--ink);box-shadow:0 8px 22px rgba(59,42,30,.05);transition:.15s}
+.cross-card:hover{border-style:solid;border-color:var(--teal);transform:translateY(-1px)}
+.cross-badge{align-self:flex-start;font-size:11.5px;font-weight:700;color:var(--teal);background:var(--teal-soft);padding:3px 9px;border-radius:999px}
+.cross-title{font-family:var(--serif);font-size:17px;font-weight:900;color:var(--teal-dark);letter-spacing:-.01em;line-height:1.35;word-break:keep-all}
+.cross-sub{font-size:12.5px;color:var(--muted);word-break:keep-all}
+
+/* ── pro banner ── */
+.pro{margin-top:22px;border-radius:26px;padding:26px 26px 28px;background:radial-gradient(500px 240px at 100% 0%, rgba(232,102,60,.32), transparent 65%),linear-gradient(135deg,#125C53,#17786B 55%,#1E8A7B);color:#FDF6EA;box-shadow:0 18px 44px rgba(15,92,82,.28);position:relative;overflow:hidden}
+.pro-badge{display:inline-block;background:var(--coral);color:#fff;font-size:12px;font-weight:800;padding:5px 11px;border-radius:999px;letter-spacing:.02em}
+.pro h2{font-family:var(--serif);font-size:26px;margin:12px 0 4px;font-weight:900;letter-spacing:-.01em;word-break:keep-all}
+.pro-lead{margin:0;font-size:14px;color:rgba(253,246,234,.82);max-width:600px;word-break:keep-all}
+.price-row{display:flex;align-items:baseline;gap:10px;margin:16px 0 12px;flex-wrap:wrap}
+.price-reg{font-size:14px;color:rgba(253,246,234,.65);text-decoration:line-through}
+.price-now{font-family:var(--serif);font-size:40px;font-weight:900;color:#FFE0B8;line-height:1}
+.price-note{font-size:12.5px;font-weight:700;background:rgba(255,224,184,.16);color:#FFE0B8;padding:4px 9px;border-radius:999px}
+.pro-list{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:8px}
+.pro-list li{display:flex;gap:9px;align-items:flex-start;font-size:14px;color:#FBF3E6;line-height:1.5;word-break:keep-all}
+.pro-list li::before{content:"✓";flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:rgba(255,224,184,.22);color:#FFE0B8;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.btn-pro{border:0;background:#FFF4E2;color:var(--teal-dark);font-weight:800;font-size:15px;border-radius:14px;padding:13px 22px;box-shadow:0 10px 22px rgba(0,0,0,.16);transition:.15s}
+.btn-pro:hover{background:#fff;transform:translateY(-1px)}
+.pro-link{display:inline-block;margin-left:14px;font-size:13px;font-weight:700;color:#FFE0B8;text-decoration:underline;text-underline-offset:3px}
+.pro-link:hover{color:#fff}
+
+/* ── footer ── */
+footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:center;color:var(--muted);font-size:12.5px}
+.foot-credit{font-family:var(--serif);font-weight:900;font-size:14px;color:var(--teal)}
+.foot-line{margin-top:4px}
+.foot-tag{margin-top:6px;font-family:var(--serif);font-size:13px;color:var(--ink);font-weight:700}
+
+/* ── toast ── */
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);background:#3B2A1E;color:#FFF6E9;font-size:13.5px;font-weight:700;padding:11px 18px;border-radius:999px;box-shadow:0 12px 28px rgba(59,42,30,.3);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:99;max-width:calc(100vw - 32px);text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.pop{animation:pop .3s ease}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+@media(max-width:860px){
+  .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fld.span2{grid-column:span 2}
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cross{grid-template-columns:1fr}
+  .tier-grid{grid-template-columns:1fr}
+  .bundle-stats{grid-template-columns:1fr}
+  .solo-grid{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .wrap{padding:0 14px}
+  .topbar{padding:14px 16px}
+  .brand-text span{display:none}
+  .hero{padding:14px 0 12px}
+  .hero .lead{font-size:15px}
+  .panel{padding:16px}
+  .form-grid{grid-template-columns:1fr;gap:14px}
+  .fld.span2{grid-column:auto}
+  .btn-primary{width:100%}
+  .calc-row{gap:10px}
+  .card{padding:17px}
+  .result-head h2{font-size:24px}
+  .hero-card{padding:22px 18px 20px;border-radius:22px}
+  .kpi-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .kpi-value{font-size:22px}
+  .fc-item{flex-wrap:wrap}
+  .fc-item .hook-copy{margin-left:0}
+  .pro{padding:22px 18px 24px;border-radius:22px}
+  .pro h2{font-size:22px}
+  .price-now{font-size:34px}
+  .pro-link{display:block;margin:12px 0 0}
+  .credit-box{padding:12px 12px}
+  .bundle-price{font-size:30px}
+}
+
+/* ── webtool 7 additions: weekly content calendar ── */
+.day-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:4px}
+.day-card{display:flex;flex-direction:column;gap:6px;background:var(--cream);border:1.5px solid var(--line-soft);border-radius:16px;padding:12px 13px;min-width:0}
+.day-card.rest{background:transparent;border-style:dashed;color:var(--faint);justify-content:center;align-items:center;text-align:center;min-height:150px}
+.day-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.day-name{font-family:var(--serif);font-weight:900;font-size:15px;letter-spacing:-.01em}
+.day-time{font-size:11px;font-weight:800;color:var(--teal-dark);background:var(--teal-soft);padding:2px 8px;border-radius:999px;white-space:nowrap}
+.day-pillar{align-self:flex-start;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--teal-soft);color:var(--teal-dark);word-break:keep-all}
+.day-pillar.p1{background:var(--coral-soft);color:var(--coral-dark)}
+.day-pillar.p2{background:#F6EFD8;color:#8A6A1F}
+.day-idea{font-size:13px;font-weight:700;line-height:1.48;word-break:keep-all}
+.day-hook{font-size:11.5px;color:var(--muted);line-height:1.48;word-break:keep-all}
+.day-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:6px;padding-top:8px;border-top:1px dashed var(--line);flex-wrap:wrap}
+.day-mins{font-size:10.5px;color:var(--faint);font-weight:700}
+.day-copy{border:1px solid var(--line);background:var(--card);color:var(--teal-dark);border-radius:8px;padding:4px 9px;font-size:11px;font-weight:700;transition:.15s}
+.day-copy:hover{border-color:var(--teal);background:var(--teal-soft)}
+.day-rest-title{font-family:var(--serif);font-size:14px;font-weight:900;color:var(--muted)}
+.day-rest-sub{font-size:11.5px;color:var(--faint);line-height:1.45;word-break:keep-all}
+
+.rep-list{display:grid;gap:8px}
+.rep-row{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;background:var(--cream);border:1px solid var(--line-soft);border-radius:14px}
+.rep-num{flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.rep-main{flex:1 1 auto;min-width:0}
+.rep-name{display:block;font-size:14px;font-weight:700;line-height:1.45;word-break:keep-all}
+.rep-desc{display:block;font-size:12px;color:var(--muted);line-height:1.5;word-break:keep-all;margin-top:2px}
+.rep-time{flex:0 0 auto;font-size:12px;font-weight:800;color:var(--teal-dark);background:var(--teal-soft);padding:3px 9px;border-radius:999px;white-space:nowrap}
+.rep-note{margin:0 0 10px;font-size:12.5px;color:var(--muted);word-break:keep-all}
+
+.week-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.week-card{background:var(--cream);border:1.5px solid var(--line-soft);border-radius:18px;padding:15px 16px;min-width:0}
+.week-badge{display:inline-block;font-size:11.5px;font-weight:800;color:var(--teal-dark);background:var(--teal-soft);padding:3px 9px;border-radius:999px}
+.week-title{font-family:var(--serif);font-size:17px;font-weight:900;margin:8px 0 3px;letter-spacing:-.01em;word-break:keep-all}
+.week-focus{font-size:12.5px;color:var(--muted);margin:0;line-height:1.55;word-break:keep-all}
+.week-stats{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.week-stat{font-size:11px;font-weight:700;background:var(--card);border:1px solid var(--line-soft);border-radius:999px;padding:3px 9px;word-break:keep-all}
+@media(max-width:860px){
+  .week-grid{grid-template-columns:1fr}
+  .day-grid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+}
+@media(max-width:640px){
+  .day-grid{grid-template-columns:1fr}
+  .day-card.rest{min-height:0}
+}
+
+
+/* ── webtool 8: retention message cards ── */
+.msg-list{display:grid;gap:12px}
+.msg-card{display:flex;flex-direction:column;gap:8px;background:var(--cream);border:1px solid var(--line-soft);border-radius:18px;padding:16px 18px;min-width:0}
+.msg-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.msg-day{font-size:11.5px;font-weight:800;color:#fff;background:var(--teal);padding:3px 9px;border-radius:999px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.msg-card.is-cs .msg-day{background:var(--coral)}
+.msg-title{font-family:var(--serif);font-size:17px;font-weight:900;letter-spacing:-.01em;flex:1 1 auto;min-width:0;word-break:keep-all;line-height:1.35}
+.msg-char{font-size:11.5px;font-weight:700;color:var(--teal-dark);background:var(--teal-soft);padding:3px 9px;border-radius:999px;white-space:nowrap}
+.msg-char.over{color:var(--coral-dark);background:var(--coral-soft)}
+.msg-copy{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--teal-dark);border-radius:10px;padding:6px 11px;font-size:12px;font-weight:700;transition:.15s;white-space:nowrap}
+.msg-copy:hover{border-color:var(--teal);background:var(--teal-soft)}
+.msg-subject{font-size:12.5px;font-weight:700;color:var(--teal-dark);background:var(--teal-soft);border-radius:10px;padding:7px 10px;word-break:keep-all}
+.msg-body{white-space:pre-line;font-size:14.5px;line-height:1.72;background:var(--card);border:1px solid var(--line-soft);border-radius:14px;padding:13px 14px;word-break:keep-all}
+.msg-why{margin:0;font-size:12.5px;color:var(--muted);line-height:1.55;word-break:keep-all}
+.msg-why::before{content:"💡 "}
+@media(max-width:640px){
+  .msg-card{padding:14px}
+  .msg-body{font-size:14px;padding:12px}
+  .msg-title{font-size:16px}
+  .head-actions .btn-ghost,.head-actions .btn-teal{flex:1 1 auto;text-align:center}
+}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#17786B"/><circle cx="20" cy="20" r="11" fill="#FFE3BD"/><circle cx="20" cy="20" r="5" fill="#E8663C"/></svg>
+    <div class="brand-text">
+      <strong data-i18n="brandName">보들이 AI 실험실</strong>
+      <span data-i18n="topTag">0원부터 시작하는 보들이의 AI 실험실</span>
+    </div>
+    <span class="brand-chip" data-i18n="brandChip">무료 웹툴 8호</span>
+  </div>
+  <div class="top-right">
+    <a class="tool-link" href="index.html" data-i18n="tool1Link">웹툴 1호 · 후킹 문구</a>
+    <a class="tool-link" href="webtool2.html" data-i18n="tool2Link">웹툴 2호 · 손익분기</a>
+    <a class="tool-link" href="webtool3.html" data-i18n="tool3Link">웹툴 3호 · 쇼츠 대본</a>
+    <a class="tool-link" href="webtool4.html" data-i18n="tool4Link">웹툴 4호 · 상세 카피</a>
+    <a class="tool-link" href="webtool5.html" data-i18n="tool5Link">웹툴 5호 · CTA 유입</a>
+    <a class="tool-link" href="webtool6.html" data-i18n="tool6Link">웹툴 6호 · 가격 사다리</a>
+    <a class="tool-link" href="webtool7.html" data-i18n="tool7Link">웹툴 7호 · 주간 캘린더 →</a>
+    <div class="lang-toggle" role="group" aria-label="Language / 언어">
+      <button type="button" class="lang-btn active" data-lang="ko">한국어</button>
+      <button type="button" class="lang-btn" data-lang="en">EN</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow" data-i18n="heroEyebrow">● 0원 · 가입 없이 바로 쓰는 무료 웹툴</span>
+    <h1 data-i18n="heroTitle">1인 부업 <em>고객 후기 · 재구매 · 리텐션</em><br>메시지 생성기</h1>
+    <p class="lead" data-i18n="heroLead">상품명과 혜택 한 줄만 넣으면 — 주문 감사부터 후기 요청, 재구매 제안, 잠자는 고객 다시 부르기까지 8단계 메시지와 환불·지연·불만·가격 문의 응대 4종이 채널(카톡·DM · 이메일 · 크몽 메시지 · 문자)과 톤에 맞춰 바로 나와요. 복사해서 붙여 넣고 [ ] 안만 바꾸면 끝나요.</p>
+    <div class="hero-stats">
+      <span class="stat" data-i18n="stat1">8단계 리텐션 메시지 (D+0 → D+60)</span>
+      <span class="stat" data-i18n="stat2">상황별 CS 응대 4종</span>
+      <span class="stat" data-i18n="stat3">채널별 길이 · 인사 · 마무리 자동 맞춤</span>
+      <span class="stat" data-i18n="stat4">복사 · 마크다운 · 다운로드 · 저장</span>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="calcTitle">
+    <h2 id="calcTitle" class="sr-only" data-i18n="calcTitle">입력</h2>
+    <div>
+      <span class="mini-label" data-i18n="presetLabel">예시 상품으로 빠르게 채우기</span>
+      <div class="chips" id="presetChips" role="group" aria-label="Presets"></div>
+      <p class="platform-tip" id="presetTip"></p>
+    </div>
+
+    <div class="form-grid">
+      <div class="fld span2">
+        <label class="field-label" for="product" data-i18n="fProduct">상품 · 서비스명</label>
+        <input id="product" type="text" maxlength="60" autocomplete="off" placeholder="예: 위로 에세이 전자책 10권">
+        <p class="hint" data-i18n="hProduct">메시지 곳곳에 들어가요 — 판매 중인 이름 그대로 넣어 주세요</p>
+      </div>
+      <div class="fld">
+        <label class="field-label" for="brand" data-i18n="fBrand">보내는 사람 · 브랜드명</label>
+        <input id="brand" type="text" maxlength="30" autocomplete="off" placeholder="예: 보들이">
+        <p class="hint" data-i18n="hBrand">인사와 마무리, 서명에 들어가요</p>
+      </div>
+      <div class="fld">
+        <label class="field-label" for="customer" data-i18n="fCustomer">고객 호칭</label>
+        <input id="customer" type="text" maxlength="20" autocomplete="off" placeholder="예: 고객">
+        <p class="hint" data-i18n="hCustomer">뒤에 "님"이 붙어요 — 예: 고객 → 고객님</p>
+      </div>
+      <div class="fld span2">
+        <label class="field-label" for="benefit" data-i18n="fBenefit">핵심 혜택 · 가치 한 줄</label>
+        <input id="benefit" type="text" maxlength="80" autocomplete="off" placeholder="예: 매일 밤 5분, 마음을 안아 주는 문장 100편">
+        <p class="hint" data-i18n="hBenefit">고객이 얻는 것 한 줄 — 메시지 전체의 기준이 돼요</p>
+      </div>
+      <div class="fld span2">
+        <label class="field-label" for="reward" data-i18n="fReward">후기 · 추천 리워드 (선택)</label>
+        <input id="reward" type="text" maxlength="70" autocomplete="off" placeholder="예: 다음 구매 10% 할인 코드">
+        <p class="hint" data-i18n="hReward">비워도 괜찮아요 — 없으면 부담 없는 문구로 자동으로 바뀌어요</p>
+      </div>
+    </div>
+
+    <div class="opt-row">
+      <span class="mini-label" data-i18n="channelLabel">보내는 채널 (인사 · 마무리 · 길이 기준이 달라져요)</span>
+      <div class="chips" id="channelChips" role="group" aria-label="Channel"></div>
+    </div>
+
+    <div class="opt-row">
+      <span class="mini-label" data-i18n="toneLabel">말투</span>
+      <div class="chips" id="toneChips" role="group" aria-label="Tone"></div>
+    </div>
+
+    <div class="calc-row">
+      <button type="button" id="genBtn" class="btn-primary" data-i18n="genBtn">리텐션 메시지 만들기 →</button>
+      <span class="calc-note" data-i18n="genNote">값을 바꾸면 메시지도 바로 바뀌어요</span>
+    </div>
+  </section>
+
+  <section class="results" id="results">
+    <div class="result-head">
+      <div>
+        <span class="time-pill" id="genTime"></span>
+        <h2 data-i18n="resultsTitle">리텐션 메시지 8단계 · CS 응대 4종</h2>
+      </div>
+      <div class="head-actions">
+        <button type="button" class="btn-ghost" id="shareBtn" data-i18n="shareBtn">공유</button>
+        <button type="button" class="btn-ghost" id="saveBtn" data-i18n="saveBtn">저장</button>
+        <button type="button" class="btn-ghost" id="downloadBtn" data-i18n="downloadBtn">다운로드</button>
+        <button type="button" class="btn-teal" id="copyAllBtn" data-i18n="copyAllBtn">전체 복사</button>
+      </div>
+    </div>
+
+    <article class="hero-card" id="heroCard">
+      <div class="hc-top">
+        <span class="hc-label" data-i18n="heroLabel">고객이 산 뒤 60일, 이렇게 말을 걸어요</span>
+        <span class="hc-badge" id="heroBadge"></span>
+      </div>
+      <div class="hc-hook" id="heroValue">—</div>
+      <p class="hc-formula" id="heroFormula"></p>
+      <p class="hc-comment" id="heroComment"></p>
+    </article>
+
+    <div class="kpi-grid">
+      <article class="card kpi">
+        <span class="kpi-label" data-i18n="kpiMsgsLabel">총 메시지</span>
+        <div class="kpi-value" id="kpiMsgs">—</div>
+        <p class="kpi-sub" id="kpiMsgsSub"></p>
+      </article>
+      <article class="card kpi">
+        <span class="kpi-label" data-i18n="kpiDaysLabel">커버 기간</span>
+        <div class="kpi-value" id="kpiDays">—</div>
+        <p class="kpi-sub" id="kpiDaysSub"></p>
+      </article>
+      <article class="card kpi">
+        <span class="kpi-label" data-i18n="kpiLenLabel">가장 긴 메시지</span>
+        <div class="kpi-value" id="kpiLen">—</div>
+        <p class="kpi-sub" id="kpiLenSub"></p>
+      </article>
+      <article class="card kpi">
+        <span class="kpi-label" data-i18n="kpiChannelLabel">지금 채널 · 톤</span>
+        <div class="kpi-value" id="kpiChannel">—</div>
+        <p class="kpi-sub" id="kpiChannelSub"></p>
+      </article>
+    </div>
+
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <h3 data-i18n="seqHeading">리텐션 메시지 시퀀스 (8단계)</h3>
+          <p class="card-sub" data-i18n="seqSub">주문 감사부터 다시 부르기까지 — 단계별 복사 버튼으로 하나씩 보내세요</p>
+        </div>
+        <div class="head-actions">
+          <span class="count-pill" id="seqCount"></span>
+          <button type="button" class="btn-ghost" id="copyMdBtn" data-i18n="copyMdBtn">마크다운 복사</button>
+        </div>
+      </div>
+      <div class="msg-list" id="seqList"></div>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <h3 data-i18n="csHeading">상황별 CS · 문의 응대 템플릿 (4종)</h3>
+          <p class="card-sub" data-i18n="csSub">그대로 보내기 전에 [ ] 안을 내 정책 · 일정으로 바꿔 주세요 — 정당한 환불은 막지 않아요</p>
+        </div>
+        <span class="count-pill" id="csCount"></span>
+      </div>
+      <div class="msg-list" id="csList"></div>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <h3 data-i18n="diagHeading">메시지 발송 진단</h3>
+          <p class="card-sub" data-i18n="diagSub">지금 설정으로 보내기 전에 확인할 것들</p>
+        </div>
+      </div>
+      <ul class="diag-list" id="diagList"></ul>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <h3 data-i18n="checkHeading">발송 전 체크리스트 10</h3>
+          <p class="card-sub" data-i18n="checkSub">보내기 전에 한 번씩 눌러 확인하세요 — 다 채우면 발송 준비 끝!</p>
+        </div>
+        <span class="count-pill" id="checkCount"></span>
+      </div>
+      <ul class="check-list" id="checkList"></ul>
+    </article>
+
+    <div class="credit-box">
+      <div class="credit-brand" data-i18n="resultsCreditLabel">Powered by 보들이 AI 실험실 (@bodeuri_ailab-w8h)</div>
+      <p class="credit-pro" data-i18n="resultsCreditPro">입문 패키지 4,900원 런칭 특가 (정가 9,900원) · 무료 웹툴 8종 · 실전 프롬프트 30종 · 노션 발행 보드</p>
+    </div>
+  </section>
+
+  <section class="cross" aria-label="다른 무료 웹툴">
+    <a class="cross-card" href="index.html">
+      <span class="cross-badge" data-i18n="cross1Badge">무료 웹툴 1호</span>
+      <span class="cross-title" data-i18n="cross1Title">10초 후킹 제목 · 홍보문구 생성기 →</span>
+      <span class="cross-sub" data-i18n="cross1Sub">키워드 하나로 후킹 제목 10선 · 스레드 홍보글 3종 · 상세 첫 줄 카피 3종</span>
+    </a>
+    <a class="cross-card" href="webtool2.html">
+      <span class="cross-badge" data-i18n="cross2Badge">무료 웹툴 2호</span>
+      <span class="cross-title" data-i18n="cross2Title">1인 부업 시급 · 손익분기 계산기 →</span>
+      <span class="cross-sub" data-i18n="cross2Sub">매출·시간·비용만 넣으면 실질 시급, 손익분기 판매량, 목표까지 필요한 개수와 시간이 바로 나와요</span>
+    </a>
+    <a class="cross-card" href="webtool3.html">
+      <span class="cross-badge" data-i18n="cross3Badge">무료 웹툴 3호</span>
+      <span class="cross-title" data-i18n="cross3Title">유튜브 쇼츠·릴스 3초 후킹 대본 · 체크리스트 →</span>
+      <span class="cross-sub" data-i18n="cross3Sub">키워드 하나로 3초 후킹 문장 10선, 타임코드 대본, 촬영 전 체크리스트, 제목·해시태그까지 바로 뽑아요</span>
+    </a>
+    <a class="cross-card" href="webtool4.html">
+      <span class="cross-badge" data-i18n="cross4Badge">무료 웹툴 4호</span>
+      <span class="cross-title" data-i18n="cross4Title">크몽·디지털 상품 상세페이지 설득 카피 · FAQ · 키워드 →</span>
+      <span class="cross-sub" data-i18n="cross4Sub">상품명 하나로 헤드라인 카피 10선, 7단계 설득 카피, FAQ 10문항, 서비스 제목 5선, 키워드 20개·해시태그 10개까지 바로 뽑아요</span>
+    </a>
+    <a class="cross-card" href="webtool5.html">
+      <span class="cross-badge" data-i18n="cross5Badge">무료 웹툴 5호</span>
+      <span class="cross-title" data-i18n="cross5Title">스레드·인스타 1인 부업 CTA · 첫 댓글 유입 문구 →</span>
+      <span class="cross-sub" data-i18n="cross5Sub">계정 주제 하나로 CTA 12선, 첫 댓글 유입 문구 5종, DM 답장 스크립트 3종, 프로필 문구 5선, 해시태그 10개까지 바로 뽑아요</span>
+    </a>
+    <a class="cross-card" href="webtool6.html">
+      <span class="cross-badge" data-i18n="cross6Badge">무료 웹툴 6호</span>
+      <span class="cross-title" data-i18n="cross6Title">디지털 상품 3단 가격 사다리 · 번들 · 프로모션 설계기 →</span>
+      <span class="cross-sub" data-i18n="cross6Sub">상품명과 3단 정가, 목표 월 수익만 넣으면 가격 사다리, 3종 번들, 필요 판매량, 프로모션 5종, 가격표 HTML·마크다운까지 바로 나와요</span>
+    </a>
+    <a class="cross-card" href="webtool7.html">
+      <span class="cross-badge" data-i18n="cross7Badge">무료 웹툴 7호</span>
+      <span class="cross-title" data-i18n="cross7Title">1인 부업 주간 콘텐츠 캘린더 · 발행 루틴 · 재가공 기획기 →</span>
+      <span class="cross-sub" data-i18n="cross7Sub">주제와 주당 발행 횟수만 넣으면 요일별 발행 캘린더, 콘텐츠 기둥 3개, 원본 1개 → 재가공 5개 맵, 4주 계획, 캘린더 마크다운까지 바로 나와요</span>
+    </a>
+  </section>
+
+  <section class="pro" id="pro" aria-labelledby="proTitle">
+    <span class="pro-badge" data-i18n="proBadge">입문 패키지 · 런칭 특가</span>
+    <h2 id="proTitle" data-i18n="proTitle">고객에게 보낼 말이 준비됐다면, 이제 팔 상품만 남았어요</h2>
+    <p class="pro-lead" data-i18n="proLead">무료 웹툴 8종의 모든 기능에 더해, 바로 쓸 수 있는 프롬프트와 노션 발행 보드를 4,900원에 한 번에 드려요.</p>
+    <div class="price-row">
+      <span class="price-reg" data-i18n="proReg">정가 9,900원</span>
+      <span class="price-now" data-i18n="proNow">4,900원</span>
+      <span class="price-note" data-i18n="proNowNote">런칭 특가</span>
+    </div>
+    <ul class="pro-list" id="proList"></ul>
+    <button type="button" class="btn-pro" id="proBtn" data-i18n="proBtn">입문 패키지 알아보기</button>
+    <a class="pro-link" href="pro.html" data-i18n="proLink">PRO 웹툴 미리보기 →</a>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot-credit" data-i18n="footerCredit">Powered by 보들이 AI 실험실 (@bodeuri_ailab-w8h)</div>
+  <div class="foot-line" data-i18n="footerLine">0원부터 시작하는 보들이의 AI 실험실 · 무료 웹툴 8호</div>
+  <div class="foot-tag" data-i18n="footerTag">천천히, 오래 같이 가요.</div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="text-align:center;padding:20px">이 웹툴은 자바스크립트가 필요해요. 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+
+<script>
+(function(){
+  'use strict';
+
+  // 판매 링크가 확정되면 여기에 크몽/검로드 URL을 넣어 주세요. 비어 있으면 안내 토스트만 보여요.
+  var PRO_URL = '';
+  var TYPES = ['digital', 'course', 'physical', 'service'];
+  var CHANNEL_KEYS = ['dm', 'email', 'kmong', 'sms'];
+  var TONE_KEYS = ['friendly', 'polite', 'crisp'];
+  var FIELD_KEYS = ['product', 'brand', 'customer', 'benefit', 'reward'];
+  var STORE_KEY = 'bodeuri_webtool8_v1';
+
+  var PRESETS = {
+    digital:  { product: '위로 에세이 전자책 10권', brand: '보들이', customer: '고객', benefit: '매일 밤 5분, 마음을 안아 주는 문장 100편', reward: '다음 구매 10% 할인 코드', channel: 'dm', tone: 'friendly' },
+    course:   { product: '1인 부업 노션 자동화 강의', brand: '보들이', customer: '수강생', benefit: '주 2시간으로 반복 업무를 줄이는 노션 루틴', reward: '수강 완료 후 다음 강의 20% 할인', channel: 'email', tone: 'polite' },
+    physical: { product: '홈카페 원두 500g', brand: '보들이', customer: '고객', benefit: '주문 후 3일 안에 갓 볶아 보내는 스페셜티 원두', reward: '후기 작성 시 2,000원 적립금', channel: 'sms', tone: 'crisp' },
+    service:  { product: '랜딩페이지 카피 첨삭', brand: '보들이', customer: '의뢰인', benefit: '전환되는 첫 화면 문구 3가지와 수정 가이드', reward: '지인 소개 시 1회 무료 수정', channel: 'kmong', tone: 'polite' }
+  };
+
+  var PRESETS_EN = {
+    digital:  { product: 'Comfort essay ebook (10 books)', brand: 'Bodeuri', customer: 'Customer', benefit: '100 warm sentences for 5 minutes each night', reward: '10% off your next order', channel: 'dm', tone: 'friendly' },
+    course:   { product: 'Notion automation class for solo side hustles', brand: 'Bodeuri', customer: 'Student', benefit: 'A Notion routine that cuts repetitive work to 2 hours a week', reward: '20% off the next class after finishing', channel: 'email', tone: 'polite' },
+    physical: { product: 'Home cafe beans 500g', brand: 'Bodeuri', customer: 'Customer', benefit: 'Specialty beans roasted and shipped within 3 days', reward: '2,000 KRW store credit for a review', channel: 'sms', tone: 'crisp' },
+    service:  { product: 'Landing page copy review', brand: 'Bodeuri', customer: 'Client', benefit: '3 above-the-fold lines that convert, plus a revision guide', reward: '1 free revision for a referral', channel: 'kmong', tone: 'polite' }
+  };
+
+  var CHANNELS = {
+    ko: {
+      dm:    { name: '카톡 · DM', limit: 300, tip: '한두 문단으로 짧게 — 답장하기 편한 길이가 좋아요.' },
+      email: { name: '이메일', limit: 600, tip: '제목 한 줄 + 본문 두세 문단이면 충분해요.' },
+      kmong: { name: '크몽 메시지', limit: 400, tip: '크몽 안에서 결제·소통한다는 점을 기억하고, 외부 연락처는 쓰지 마세요.' },
+      sms:   { name: '문자', limit: 90, tip: '90자를 넘으면 LMS(장문 문자)로 발송돼요 — 바이트 기준은 통신사마다 조금 달라요.' }
+    },
+    en: {
+      dm:    { name: 'KakaoTalk · DM', limit: 300, tip: 'Keep it to a paragraph or two — easy to reply to.' },
+      email: { name: 'Email', limit: 600, tip: 'One subject line plus two or three short paragraphs is plenty.' },
+      kmong: { name: 'Kmong message', limit: 400, tip: 'Keep payments and chat inside Kmong, and never add outside contact info.' },
+      sms:   { name: 'Text (SMS)', limit: 90, tip: 'Over 90 characters it may go out as an LMS (long text) — carrier byte limits vary slightly.' }
+    }
+  };
+
+  var MESSAGES = {
+    ko: [
+      {
+        key: 'thanks', day: 'D+0', title: '주문 감사 · 다음 안내',
+        subject: '{product} 주문 감사드려요 — {brand}',
+        body: '{product} 주문해 주셔서 정말 감사해요. 결제 확인됐고, 바로 사용하실 수 있게 준비해 뒀어요.\n\n이번 상품의 핵심은 {benefit}입니다. 다음 메시지에서 시작 방법을 3단계로 짧게 정리해 드릴게요. 궁금한 점이 생기면 이 메시지로 편하게 물어봐 주세요.',
+        short: '[{brand}] {customer}님, {product} 주문 감사합니다. 바로 사용 가능해요. 궁금한 점은 이 번호로 답장 주세요.',
+        why: '결제 직후 5분 안에 보내면 가장 좋아요. 다음에 무엇을 받게 될지 한 줄로 예고해 두면 불안이 줄어요.'
+      },
+      {
+        key: 'guide', day: 'D+0', title: '바로 시작하는 3단계',
+        subject: '시작 방법 3단계 — {product}',
+        body: '바로 시작하실 수 있게 3단계로 정리해 드릴게요.\n\n1) 먼저 {product}부터 열어 전체 구성을 훑어보세요.\n2) 오늘 바로 쓸 수 있는 1가지만 골라 적용해 보세요.\n3) 막히는 부분은 이 메시지로 편하게 물어봐 주세요.\n\n처음부터 다 하지 않아도 괜찮아요. 하나만 끝내도 충분합니다.',
+        short: '[{brand}] {product} 시작은 간단해요. 1) 전체 구성 훑어보기 2) 오늘 쓸 1가지 적용 3) 막히면 답장 주세요.',
+        why: '주문 감사 메시지와 같은 날, 조금 뒤에 보내세요. 파일이나 링크 위치를 두 번 알려 주는 역할이에요.'
+      },
+      {
+        key: 'checkin', day: 'D+1', title: '첫 사용 체크인',
+        subject: '첫날 어떠셨어요? — {product}',
+        body: '어제 시작하셨을 텐데, 첫 느낌은 어떠셨어요?\n아직 다 못 써 보셨어도 괜찮아요. {product}에서 가장 먼저 해 보셨으면 하는 건 "{benefit}" 한 가지예요.\n\n막힌 부분이 있으면 어느 단계에서 멈췄는지만 알려 주세요. 다음에 뭘 하면 좋을지 바로 알려 드릴게요.',
+        short: '[{brand}] {customer}님, 어제 첫 시작은 어떠셨어요? 막힌 단계만 알려 주시면 다음에 뭘 할지 바로 알려 드릴게요.',
+        why: '첫날 한 번만 보내요. 답장이 오면 영업 대신 대화로 이어 가세요.'
+      },
+      {
+        key: 'review', day: 'D+3', title: '솔직한 후기 부탁',
+        subject: '{product} 짧은 후기 한 줄 부탁드려요',
+        body: '{product} 잘 쓰고 계신가요? 한 가지만 부탁드릴게요.\n\n짧아도 좋아요. "무엇이 제일 도움이 됐는지" 한두 줄만 남겨 주시면, 다음에 {brand}의 상품을 고르는 다른 분들에게 큰 도움이 돼요.\n{reviewNote}\n\n남겨 주실 곳은 구매하신 플랫폼의 후기 작성 버튼이에요. 거기서 안 되면 이 메시지로 남겨 주셔도 제가 옮겨 드릴게요.',
+        short: '[{brand}] {customer}님, {product} 어떠셨나요? 한두 줄 후기 부탁드려요.{reviewNoteShort} 구매 플랫폼 후기 버튼에 남겨 주세요.',
+        why: '후기 요청은 구매 1건당 딱 한 번만 보내요. 답이 없어도 재촉하지 않는 게 다음 구매를 부릅니다.'
+      },
+      {
+        key: 'tip', day: 'D+7', title: '이렇게 쓰면 더 좋아요',
+        subject: '일주일 써 본 분께 드리는 팁 — {product}',
+        body: '일주일 써 보셨으니, 조금 더 효과를 내는 팁 하나만 드릴게요.\n\n{product} 쓸 때는 한 번에 다 하기보다 "오늘 쓸 한 가지"만 골라 반복할 때 힘이 나요. "{benefit}" 이 핵심 한 줄을 기준으로 보시면 무엇을 남기고 무엇을 빼도 될지 빨리 판단할 수 있어요.\n\n지금 쓰는 방식에서 궁금한 점이 있으면 편하게 답장 주세요.',
+        short: '[{brand}] {product} 팁: 한 번에 다 쓰기보다 "오늘 쓸 한 가지"만 골라 반복해 보세요. 막히면 답장 주세요.',
+        why: '판매 없이 도움만 주는 메시지예요. 이 한 통이 재구매의 신뢰를 만들어요.'
+      },
+      {
+        key: 'next', day: 'D+14', title: '다음 단계 · 재구매 제안',
+        subject: '다음 단계가 필요하실 때 — {brand}',
+        body: '{product} 써 보신 지 2주가 됐네요. 이제 다음 단계로 넘어가기 좋은 시점이에요.\n\n지금 고민이 "이걸 매주 같은 품질로 계속할 수 있을까"라면, {brand}의 다음 상품이나 업그레이드 버전이 딱 맞아요. 지금 쓰시는 것과 겹치지 않게 다음에 할 일만 이어서 담았어요.\n\n원하시면 "다음 단계"라고 답장 주세요. 지금 상황에 맞는 것만 골라 안내해 드릴게요.',
+        short: '[{brand}] {product} 2주 써 보셨네요. 다음 단계가 필요하면 "다음 단계"라고 답장 주세요. 맞는 것만 골라 안내해 드릴게요.',
+        why: '후기나 답장처럼 만족했다는 신호가 있을 때 보내는 게 가장 좋아요. 신호가 없으면 조용히 건너뛰어도 돼요.'
+      },
+      {
+        key: 'referral', day: 'D+30', title: '단골 감사 · 지인 추천',
+        subject: '{customer}님, 한 달 감사드려요',
+        body: '{product} 써 주신 지 한 달이 됐어요. 진심으로 고마워요.\n혹시 주변에 비슷한 고민을 하는 분이 떠오르면, 부담 없이 소개해 주세요.\n\n{referralNote}\n소개해 주실 때 이 메시지를 그대로 전달해 주셔도 좋아요. {brand} 이름으로 바로 챙겨 드릴게요.',
+        short: '[{brand}] {customer}님, 한 달 감사합니다. 주변에 필요하신 분께 부담 없이 소개해 주세요.{referralNoteShort}',
+        why: '감사 인사가 먼저, 추천 부탁은 그다음이에요. 원치 않으시면 다음 메시지는 보내지 않아도 돼요.'
+      },
+      {
+        key: 'winback', day: 'D+60', title: '잠자는 고객 다시 부르기',
+        subject: '간만에 인사드려요 — {brand}',
+        body: '간만에 인사드려요, {customer}님. {brand}입니다.\n지난번에 {product} 써 보시고 그 뒤로 잠시 멀어지셨을 수 있어요. 바쁘셨던 거라면 전혀 문제없어요.\n\n그사이 새로 추가된 부분이 있어서 짧게 알려드릴게요. 다시 시작하고 싶을 때 가장 가벼운 방법부터 안내해 드릴게요.\n\n{winbackNote}\n"다시 시작"이라고만 답장 주셔도 바로 도와드릴게요.',
+        short: '[{brand}] {customer}님, 간만에 인사드려요. 다시 시작하고 싶으시면 "다시 시작"이라고만 답장 주세요. 가볍게 안내해 드릴게요.',
+        why: '부담을 낮추는 메시지예요. 수신 거부 문구를 함께 적고, 거절하시면 목록에서 깔끔하게 정리해 주세요.'
+      }
+    ],
+    en: [
+      {
+        key: 'thanks', day: 'D+0', title: 'Order thank-you · what happens next',
+        subject: 'Thank you for your order — {brand}',
+        body: 'Thank you so much for ordering {product}. Your payment is confirmed and everything is ready for you to use right away.\n\nThe heart of this product is {benefit}. I will send the 3-step start guide in my next message. If anything comes up, just reply here.',
+        short: '[{brand}] Thanks for ordering {product}! It is ready to use now. Reply here with any questions.',
+        why: 'Send within 5 minutes of payment. Previewing what comes next reduces buyer anxiety.'
+      },
+      {
+        key: 'guide', day: 'D+0', title: '3 steps to start',
+        subject: 'How to start in 3 steps — {product}',
+        body: 'Here is a simple 3-step start guide.\n\n1) Open {product} first and skim the whole structure.\n2) Pick just one thing you can use today and try it.\n3) Stuck somewhere? Just reply to this message.\n\nYou do not have to do everything at once. Finishing one step is enough.',
+        short: '[{brand}] Starting {product} is easy: 1) skim the structure 2) try one thing today 3) reply if stuck.',
+        why: 'Send the same day, a little after the thank-you. It tells them where the file or link is a second time.'
+      },
+      {
+        key: 'checkin', day: 'D+1', title: 'Day-1 check-in',
+        subject: 'How was your first day? — {product}',
+        body: 'You started yesterday — how did it feel?\nIt is fine if you have not tried much yet. The one thing I would love you to try first in {product} is "{benefit}".\n\nIf you are stuck, just tell me which step you stopped at. I will tell you exactly what to do next.',
+        short: '[{brand}] {customer}, how was your first day? Tell me which step you stopped at and I will point you to the next one.',
+        why: 'Send only once, on day one. When they reply, keep it a conversation, not a sales pitch.'
+      },
+      {
+        key: 'review', day: 'D+3', title: 'Honest review request',
+        subject: 'A one-line review would mean a lot — {product}',
+        body: 'How is {product} working out? One small favor:\n\nShort is great. A line or two about what helped you most will help the next person choosing a {brand} product.\n{reviewNote}\n\nYou can leave it with the review button on the platform where you bought it. If that does not work, reply here and I will move it over for you.',
+        short: '[{brand}] How was {product}? A one- or two-line review would mean a lot.{reviewNoteShort} Use the review button on your purchase platform.',
+        why: 'Ask once per purchase. Not nudging again when there is no reply is what brings the next order.'
+      },
+      {
+        key: 'tip', day: 'D+7', title: 'A tip after one week',
+        subject: 'A tip for your first week — {product}',
+        body: 'After a week, here is one tip to get more out of it:\n\n{product} works best when you pick "one thing for today" and repeat it, rather than using everything at once. Keep "{benefit}" as your one filter — it helps you decide quickly what to keep and what to skip.\n\nIf you have a question about how you are using it, just reply.',
+        short: '[{brand}] Tip for {product}: pick "one thing for today" and repeat it. Reply if you get stuck.',
+        why: 'A message with no selling — just help. This is the one that builds trust for a repeat order.'
+      },
+      {
+        key: 'next', day: 'D+14', title: 'Next step · repeat offer',
+        subject: 'When you are ready for the next step — {brand}',
+        body: 'You have had {product} for two weeks now — a good point to look at the next step.\n\nIf your worry is "can I keep this up at the same quality every week?", the next {brand} product or upgrade is built for exactly that. It only carries forward what comes after what you have now.\n\nIf you would like, reply "next step". I will pick only what fits your situation and walk you through it.',
+        short: '[{brand}] Two weeks with {product}! Want the next step? Reply "next step" and I will pick what fits you.',
+        why: 'Best sent when they have shown a happy signal (a reply or review). With no signal, it can quietly wait.'
+      },
+      {
+        key: 'referral', day: 'D+30', title: 'Thank you · share with a friend',
+        subject: 'One month of thanks, {customer}',
+        body: 'Thank you for using {product} for a whole month.\nIf someone around you has a similar worry, feel free to pass this along.\n\n{referralNote}\nYou can forward this message as it is — I will take care of them under the {brand} name.',
+        short: '[{brand}] Thank you for a month with {product}! Feel free to share it with someone who needs it.{referralNoteShort}',
+        why: 'Thank first, ask second. If they do not want to, it is fine to skip the next message.'
+      },
+      {
+        key: 'winback', day: 'D+60', title: 'Win-back · a gentle hello',
+        subject: 'A quick hello — {brand}',
+        body: 'It has been a while, {customer}. This is {brand}.\nYou tried {product} a while back and may have drifted away since — if you were just busy, that is completely fine.\n\nA few things are new since then, so here is a short note. And when you feel like starting again, I will point you to the lightest way back in.\n\n{winbackNote}\nJust reply "restart" and I will help right away.',
+        short: '[{brand}] Hi {customer}, it has been a while. Reply "restart" anytime and I will walk you back in gently.',
+        why: 'Keep it low-pressure. Include an opt-out line and clean up your list if they decline.'
+      }
+    ]
+  };
+
+  var CS = {
+    ko: [
+      {
+        key: 'refund', day: 'CS', title: '환불 · 취소 문의 응대',
+        short: '[{brand}] {customer}님, 환불 문의 감사합니다. 지금 시점엔 [환불 가능/일부 차감] 조건이에요. 원하시는 방식 말씀해 주시면 바로 처리해 드릴게요.',
+        body: '문의 주셔서 감사합니다. 불편을 드려 죄송해요.\n\n환불 규정을 기준으로 안내드릴게요. 지금 시점에는 [환불 가능 / 일부 차감] 조건이 적용되고, 원하시는 방식(환불 또는 다른 상품으로 교체)을 말씀해 주시면 그대로 처리해 드릴게요.\n\n정당한 환불 요청은 붙잡지 않고 바로 처리합니다. 환불은 결제 수단에 따라 2~5영업일 정도 걸려요.',
+        why: '규정에 맞는 환불은 바로 처리해 주세요. 대안을 함께 제시하면 고객이 선택하기 쉬워요.'
+      },
+      {
+        key: 'delay', day: 'CS', title: '배송 · 다운로드 지연 사과',
+        short: '[{brand}] {customer}님, 일정보다 늦어져 죄송합니다. [지연 사유]로 [날짜·시간]에 받아 보실 수 있어요. 확정되면 다시 안내드릴게요.',
+        body: '약속한 일정보다 늦어져 죄송합니다.\n\n지금 {product} 진행 상태를 확인했어요. 늦어진 이유는 [지연 사유]이고, 받아 보실 수 있는 시간은 [날짜 · 시간]으로 확인됐어요. 기다려 주시는 만큼 불편이 없도록 [사과 혜택]도 준비했어요.\n\n확정된 내용은 다시 한 번 안내드릴게요. 다른 문의는 편하게 답장 주세요.',
+        why: '변명보다 "지금 상태 · 이유 · 받을 시간" 세 가지를 먼저 말하세요.'
+      },
+      {
+        key: 'complaint', day: 'CS', title: '불만 · 아쉬운 점 접수',
+        short: '[{brand}] {customer}님, 불편을 드려 정말 죄송합니다. 말씀하신 [핵심 요약]이 맞는지 알려 주시면 [해결 방법]으로 바로 조치할게요.',
+        body: '그런 경험을 드려 정말 죄송합니다. 말씀해 주셔서 감사해요.\n\n불편하셨던 점은 [핵심 요약]으로 이해했어요. 맞는지 한 번만 확인해 주세요.\n원인을 확인해서 [해결 방법]으로 바로 조치하겠습니다. 원하시면 [대안: 재발송 · 교환 · 환불]도 가능해요.\n\n{product} 고르실 때 기대하셨던 부분을 기억하고 있으니, 끝까지 책임지고 해결하겠습니다.',
+        why: '반박하지 말고 고객의 말을 먼저 요약해 확인해 주세요. 해결 전에 "맞는지"를 묻는 게 핵심이에요.'
+      },
+      {
+        key: 'price', day: 'CS', title: '가격 · 할인 문의',
+        short: '[{brand}] {customer}님, {product} 관심 감사합니다. 가격은 [가격]이고 가벼운 [입문 옵션]도 있어요. 원하시는 방향을 알려 주세요.',
+        body: '관심 가져 주셔서 감사합니다.\n\n{product} — {benefit}에 집중한 상품이에요. 현재 가격은 [가격]이고, 진행 중인 할인 · 쿠폰이 있으면 함께 적용해 드릴게요.\n\n예산이 부담되시면 가장 가벼운 단계부터 시작하시는 방법도 있어요: [입문 옵션]. 원하시는 방향을 알려 주시면 딱 맞는 것만 골라 안내해 드릴게요.',
+        why: '가격을 깎기 전에 "무엇이 포함되는지"를 한 줄로 보여 주고, 작은 옵션을 함께 제안하세요.'
+      }
+    ],
+    en: [
+      {
+        key: 'refund', day: 'CS', title: 'Refund · cancellation reply',
+        short: '[{brand}] Thanks for the refund question. Right now [full refund / partial deduction] applies — tell me which you prefer and I will process it right away.',
+        body: 'Thanks for reaching out. I am sorry for the inconvenience.\n\nHere is how it works under our refund policy: at this point [full refund / partial deduction] applies. Just tell me which you prefer — a refund or a swap for another product — and I will process it as you ask.\n\nWe never hold on to a refund that is due. Refunds usually take 2–5 business days depending on your payment method.',
+        why: 'Process valid refunds right away. Offering an alternative makes it easier for the customer to choose.'
+      },
+      {
+        key: 'delay', day: 'CS', title: 'Shipping · delivery delay apology',
+        short: '[{brand}] Sorry this is running late. Due to [reason], the new arrival time is [date/time]. I will update you once confirmed.',
+        body: 'I am sorry — this is later than promised.\n\nI just checked on {product}. The delay was caused by [reason], and the confirmed arrival time is [date / time]. To make up for the wait, I have also prepared [apology perk].\n\nI will update you again once it is confirmed. Reply here anytime with other questions.',
+        why: 'Lead with three facts: current status, reason, and when it arrives — not excuses.'
+      },
+      {
+        key: 'complaint', day: 'CS', title: 'Complaint · unhappy feedback reply',
+        short: '[{brand}] I am truly sorry. I understood your point as [key summary] — confirm it and I will fix it with [resolution] right away.',
+        body: 'I am truly sorry you had that experience. Thank you for telling me.\n\nWhat I understood is: [key summary]. Could you confirm that is right?\nI will check the cause and fix it with [resolution]. If you prefer, [alternative: resend · exchange · refund] is also available.\n\nI remember what you were hoping for when you chose {product}, and I will see this through to the end.',
+        why: 'Do not argue — summarize what they said and confirm it first. Asking "is that right?" is the key step before solving.'
+      },
+      {
+        key: 'price', day: 'CS', title: 'Price · discount question reply',
+        short: '[{brand}] Thanks for your interest in {product}. The price is [price], and a lighter [starter option] is available too. Tell me what fits you.',
+        body: 'Thanks for your interest.\n\n{product} — focused on {benefit}. The current price is [price], and any running discount or coupon can be applied on top.\n\nIf the budget is tight, you can start with the lightest option: [starter option]. Tell me what you are aiming for and I will pick only what fits.',
+        why: 'Before discounting, show in one line what is included — and offer a smaller option alongside.'
+      }
+    ]
+  };
+
+  var CHECKLIST = {
+    ko: [
+      '보내기 전에 고객 이름 · 상품명이 맞는지 한 번 더 확인했어요.',
+      '광고성 메시지라면 수신 동의를 받았고, 수신 거부 방법을 함께 적었어요.',
+      '후기 요청은 구매 1건당 1회만 — 답이 없어도 재촉하지 않아요.',
+      '후기 · 추천 리워드는 실제로 지급할 수 있는 것만 적었어요.',
+      '환불 · 취소는 법과 판매처 규정대로 처리하고, 정당한 요청은 막지 않아요.',
+      '할인 · 혜택에는 마감일과 조건을 정확히 적었어요.',
+      '이모지와 강조 표시는 채널과 고객에 맞게 1~2개만 썼어요.',
+      '링크는 한 개만 넣었고, 눌러서 맞는 곳으로 가는지 확인했어요.',
+      '전화번호 · 주소 · 결제 정보 같은 개인정보는 메시지에 쓰지 않아요.',
+      '발송 시간은 고객이 편하게 읽을 낮 시간(오전 10시~오후 8시)을 지켜요.'
+    ],
+    en: [
+      'I double-checked the customer name and product name before sending.',
+      'For marketing messages, I have consent and included how to opt out.',
+      'I ask for a review once per purchase — and do not nudge again if there is no reply.',
+      'Review and referral rewards are only what I can actually deliver.',
+      'Refunds and cancellations follow the law and platform policy — valid requests are never blocked.',
+      'Discounts and perks include the exact deadline and conditions.',
+      'I used only one or two emojis or emphasis marks, fitting the channel and customer.',
+      'There is one link, and I clicked it to confirm it goes to the right place.',
+      'No personal data (phone, address, payment info) goes into the message.',
+      'I send during daytime hours when people are comfortable reading (10am–8pm).'
+    ]
+  };
+
+  var I18N = {
+    ko: {
+      metaDesc: '상품명과 혜택 한 줄만 넣으면 — 주문 감사부터 후기 요청, 재구매 제안, 잠자는 고객 다시 부르기까지 8단계 리텐션 메시지와 환불·지연·불만·가격 문의 응대 4종이 채널과 톤에 맞춰 바로 나와요. 복사·다운로드·저장까지 무료. 보들이 AI 실험실 무료 웹툴 8호.',
+      docTitle: '1인 부업 고객 후기 · 재구매 · 리텐션 메시지 생성기 | 보들이 AI 실험실 무료 웹툴 8호',
+      brandName: '보들이 AI 실험실',
+      topTag: '0원부터 시작하는 보들이의 AI 실험실',
+      brandChip: '무료 웹툴 8호',
+      tool1Link: '웹툴 1호 · 후킹 문구',
+      tool2Link: '웹툴 2호 · 손익분기',
+      tool3Link: '웹툴 3호 · 쇼츠 대본',
+      tool4Link: '웹툴 4호 · 상세 카피',
+      tool5Link: '웹툴 5호 · CTA 유입',
+      tool6Link: '웹툴 6호 · 가격 사다리',
+      tool7Link: '웹툴 7호 · 주간 캘린더 →',
+      heroEyebrow: '● 0원 · 가입 없이 바로 쓰는 무료 웹툴',
+      heroTitle: '1인 부업 <em>고객 후기 · 재구매 · 리텐션</em><br>메시지 생성기',
+      heroLead: '상품명과 혜택 한 줄만 넣으면 — 주문 감사부터 후기 요청, 재구매 제안, 잠자는 고객 다시 부르기까지 8단계 메시지와 환불·지연·불만·가격 문의 응대 4종이 채널(카톡·DM · 이메일 · 크몽 메시지 · 문자)과 톤에 맞춰 바로 나와요. 복사해서 붙여 넣고 [ ] 안만 바꾸면 끝나요.',
+      stat1: '8단계 리텐션 메시지 (D+0 → D+60)',
+      stat2: '상황별 CS 응대 4종',
+      stat3: '채널별 길이 · 인사 · 마무리 자동 맞춤',
+      stat4: '복사 · 마크다운 · 다운로드 · 저장',
+      calcTitle: '입력',
+      presetLabel: '예시 상품으로 빠르게 채우기',
+      presetTipDefault: '예시 값이에요 — 상품 유형을 바꾸면 상품명 · 혜택 · 채널 · 톤이 한 번에 바뀌어요',
+      presetNames: { digital: '디지털 상품', course: '온라인 클래스', physical: '실물 상품', service: '1:1 서비스' },
+      presetTips: {
+        digital: '디지털 상품 · 위로 에세이 전자책 10권 · 카톡·DM · 다정·친근 톤',
+        course: '온라인 클래스 · 1인 부업 노션 자동화 강의 · 이메일 · 정중·프로 톤',
+        physical: '실물 상품 · 홈카페 원두 500g · 문자 · 짧고 담백 톤',
+        service: '1:1 서비스 · 랜딩페이지 카피 첨삭 · 크몽 메시지 · 정중·프로 톤'
+      },
+      fProduct: '상품 · 서비스명',
+      hProduct: '메시지 곳곳에 들어가요 — 판매 중인 이름 그대로 넣어 주세요',
+      phProduct: '예: 위로 에세이 전자책 10권',
+      fBrand: '보내는 사람 · 브랜드명',
+      hBrand: '인사와 마무리, 서명에 들어가요',
+      phBrand: '예: 보들이',
+      fCustomer: '고객 호칭',
+      hCustomer: '뒤에 "님"이 붙어요 — 예: 고객 → 고객님',
+      phCustomer: '예: 고객',
+      fBenefit: '핵심 혜택 · 가치 한 줄',
+      hBenefit: '고객이 얻는 것 한 줄 — 메시지 전체의 기준이 돼요',
+      phBenefit: '예: 매일 밤 5분, 마음을 안아 주는 문장 100편',
+      fReward: '후기 · 추천 리워드 (선택)',
+      hReward: '비워도 괜찮아요 — 없으면 부담 없는 문구로 자동으로 바뀌어요',
+      phReward: '예: 다음 구매 10% 할인 코드',
+      channelLabel: '보내는 채널 (인사 · 마무리 · 길이 기준이 달라져요)',
+      toneLabel: '말투',
+      channelNames: { dm: '카톡 · DM', email: '이메일', kmong: '크몽 메시지', sms: '문자' },
+      toneNames: { friendly: '다정 · 친근', polite: '정중 · 프로', crisp: '짧고 담백' },
+      genBtn: '리텐션 메시지 만들기 →',
+      genNote: '값을 바꾸면 메시지도 바로 바뀌어요',
+      resultsTitle: '리텐션 메시지 8단계 · CS 응대 4종',
+      shareBtn: '공유',
+      saveBtn: '저장',
+      downloadBtn: '다운로드',
+      copyAllBtn: '전체 복사',
+      timeTpl: '실제 {t}초 만에 생성',
+      heroLabel: '고객이 산 뒤 60일, 이렇게 말을 걸어요',
+      heroBadgeTpl: '{channel} · {tone}',
+      heroValueTpl: '8단계 · {total}개 메시지 · {days}일 커버',
+      heroFormulaTpl: '발송 시점 D+0 → D+{days} · 응대 템플릿 4개 · 가장 긴 메시지 {max}자 ({channel} 권장 {limit}자)',
+      heroCommentTpl: '{product} 구매 고객에게 바로 보낼 수 있어요. 복사해 붙여 넣고 [ ] 안만 내 상황에 맞게 바꿔 주세요.',
+      kpiMsgsLabel: '총 메시지',
+      kpiMsgsValTpl: '{n}개',
+      kpiMsgsSubTpl: '리텐션 8단계 + CS 응대 4종',
+      kpiDaysLabel: '커버 기간',
+      kpiDaysValTpl: '{n}일',
+      kpiDaysSubTpl: 'D+0 첫 감사 → D+{n} 다시 부르기',
+      kpiLenLabel: '가장 긴 메시지',
+      kpiLenValTpl: '{n}자',
+      kpiLenSubOk: '{channel} 권장 {limit}자 이내',
+      kpiLenSubOver: '{channel} 권장보다 {over}자 길어요',
+      kpiChannelLabel: '지금 채널 · 톤',
+      kpiChannelValTpl: '{channel}',
+      kpiChannelSubTpl: '{tone} · 인사 · 마무리 자동 변경',
+      seqHeading: '리텐션 메시지 시퀀스 (8단계)',
+      seqSub: '주문 감사부터 다시 부르기까지 — 단계별 복사 버튼으로 하나씩 보내세요',
+      seqCountTpl: '8단계 · 가장 긴 {n}자',
+      copyMdBtn: '마크다운 복사',
+      csHeading: '상황별 CS · 문의 응대 템플릿 (4종)',
+      csSub: '그대로 보내기 전에 [ ] 안을 내 정책 · 일정으로 바꿔 주세요 — 정당한 환불은 막지 않아요',
+      csCountTpl: '4종',
+      diagHeading: '메시지 발송 진단',
+      diagSub: '지금 설정으로 보내기 전에 확인할 것들',
+      checkHeading: '발송 전 체크리스트 10',
+      checkSub: '보내기 전에 한 번씩 눌러 확인하세요 — 다 채우면 발송 준비 끝!',
+      checkCountTpl: '{done} / {total} 체크',
+      copyMsg: '복사',
+      charTpl: '{n}자',
+      emailSubjectLabel: '제목:',
+      defaultProduct: '이번 상품',
+      defaultBrand: '보들이',
+      defaultCustomer: '고객',
+      defaultBenefit: '고객이 바로 느낄 수 있는 한 가지 변화',
+      greeting: {
+        friendly: '안녕하세요, {customer}님! {brand}예요 😊',
+        polite: '안녕하세요, {customer}님. {brand} 담당자입니다.',
+        crisp: '{customer}님, {brand}입니다.'
+      },
+      signoff: {
+        friendly: '{brand} 드림 🍊\n편하게 답장 주세요!',
+        polite: '감사합니다.\n{brand} 드림\n문의 사항은 이 메시지로 답장해 주세요.',
+        crisp: '— {brand}'
+      },
+      reviewNoteWith: '후기 남겨 주신 분께는 {reward} 혜택을 드려요.',
+      reviewNoteNo: '부담 없이 솔직하게만 남겨 주셔도 충분해요.',
+      referralNoteWith: '소개해 주신 분께는 {reward} 혜택을 드려요.',
+      referralNoteNo: '부담 없이 편하게 전해 주셔도 충분해요.',
+      winbackNoteWith: '다시 시작해 주시면 {reward} 혜택도 함께 챙겨 드릴게요.',
+      winbackNoteNo: '부담 없이 편하게 답장 주셔도 충분해요.',
+      reviewNoteShortWith: ' ({reward})',
+      referralNoteShortWith: ' ({reward})',
+      diagLenOk: '가장 긴 메시지가 {max}자로 {channel} 권장 길이 {limit}자 안에 들어와요.',
+      diagLenWarn: '가장 긴 메시지가 {max}자로 {channel} 권장 {limit}자보다 {over}자 길어요. {tip}',
+      diagProductOk: '상품명 "{product}"이 메시지 전체에 일관되게 들어갔어요.',
+      diagProductWarn: '상품명이 비어 있어 기본값 "{product}"을(를) 쓰고 있어요. 판매 중인 이름을 넣어 주세요.',
+      diagBenefitOk: '핵심 혜택 "{benefit}"이 시작 안내 · 체크인 · 팁 메시지에 들어갔어요.',
+      diagBenefitWarn: '핵심 혜택이 비어 있어요. 고객이 얻는 것 한 줄을 넣으면 메시지가 훨씬 구체적으로 바뀌어요.',
+      diagRewardOk: '리워드 "{reward}"가 후기 · 추천 · 다시 부르기 메시지에 들어갔어요.',
+      diagRewardNone: '리워드가 없어도 괜찮아요 — 부담 없는 후기 · 추천 문구로 자동 대체했어요.',
+      diagSeq: '주문 직후부터 {days}일까지 8단계가 이어지고, 후기 요청은 D+3에 한 번만 들어 있어요.',
+      diagTone: '현재 {channel} 채널 · {tone} 톤에 맞춰 인사와 마무리를 맞췄어요.',
+      toastPreset: '{name} 예시를 불러왔어요',
+      toastMsgCopied: '메시지를 복사했어요!',
+      toastAllCopied: '전체 메시지를 복사했어요!',
+      toastMdCopied: '마크다운을 복사했어요!',
+      toastShare: '공유 링크를 복사했어요!',
+      toastSaved: '이 브라우저에 저장했어요 — 다음에 열면 그대로 불러와요!',
+      toastDownloaded: '파일로 내려받았어요!',
+      toastProSoon: '입문 패키지는 곧 열려요!',
+      shareTextTpl: '{product} 고객 리텐션 메시지 8단계 + CS 응대 4종 (무료 웹툴 8호)',
+      mdTitleTpl: '## {product} 고객 리텐션 메시지 (8단계 + CS 4종)',
+      mdSubTpl: '{channel} · {tone} · {brand} · 발송 시점 D+0 → D+{days}',
+      mdSeqTitle: '■ 리텐션 메시지 8단계',
+      mdCsTitle: '■ 상황별 CS · 문의 응대 4종',
+      mdCheckTitle: '■ 발송 전 체크리스트',
+      mdFooter: '무료 웹툴 8호 · 보들이 AI 실험실 (@bodeuri_ailab-w8h) · 입문 패키지 4,900원 런칭 특가',
+      mdDayTpl: '{day} · {title}',
+      mdSubjectTpl: '제목: {subject}',
+      mdWhyTpl: '팁: {why}',
+      mdCheckDone: '✓',
+      mdCheckTodo: '□',
+      copyHeader: '━━━ 고객 리텐션 메시지 8단계 + CS 응대 4종 (무료 웹툴 8호) ━━━',
+      copyInputsTpl: '상품: {product} · 브랜드: {brand} · 고객 호칭: {customer} · 채널: {channel} · 톤: {tone} · 혜택: {benefit} · 리워드: {reward}',
+      copyNoReward: '(없음 — 부담 없는 문구로 대체)',
+      copySeqTitle: '【 리텐션 메시지 8단계 】',
+      copyCsTitle: '【 상황별 CS · 문의 응대 4종 】',
+      copyCheckTitle: '【 발송 전 체크리스트 】',
+      copyBracketNote: '※ [ ] 안은 내 정책 · 일정에 맞게 바꿔 주세요.',
+      copyFooter: '보들이 AI 실험실 무료 웹툴 8호 · 입문 패키지 4,900원 런칭 특가 (정가 9,900원)',
+      resultsCreditLabel: 'Powered by 보들이 AI 실험실 (@bodeuri_ailab-w8h)',
+      resultsCreditPro: '입문 패키지 4,900원 런칭 특가 (정가 9,900원) · 무료 웹툴 8종 · 실전 프롬프트 30종 · 노션 발행 보드',
+      cross1Badge: '무료 웹툴 1호',
+      cross1Title: '10초 후킹 제목 · 홍보문구 생성기 →',
+      cross1Sub: '키워드 하나로 후킹 제목 10선 · 스레드 홍보글 3종 · 상세 첫 줄 카피 3종',
+      cross2Badge: '무료 웹툴 2호',
+      cross2Title: '1인 부업 시급 · 손익분기 계산기 →',
+      cross2Sub: '매출·시간·비용만 넣으면 실질 시급, 손익분기 판매량, 목표까지 필요한 개수와 시간이 바로 나와요',
+      cross3Badge: '무료 웹툴 3호',
+      cross3Title: '유튜브 쇼츠·릴스 3초 후킹 대본 · 체크리스트 →',
+      cross3Sub: '키워드 하나로 3초 후킹 문장 10선, 타임코드 대본, 촬영 전 체크리스트, 제목·해시태그까지 바로 뽑아요',
+      cross4Badge: '무료 웹툴 4호',
+      cross4Title: '크몽·디지털 상품 상세페이지 설득 카피 · FAQ · 키워드 →',
+      cross4Sub: '상품명 하나로 헤드라인 카피 10선, 7단계 설득 카피, FAQ 10문항, 서비스 제목 5선, 키워드 20개·해시태그 10개까지 바로 뽑아요',
+      cross5Badge: '무료 웹툴 5호',
+      cross5Title: '스레드·인스타 1인 부업 CTA · 첫 댓글 유입 문구 →',
+      cross5Sub: '계정 주제 하나로 CTA 12선, 첫 댓글 유입 문구 5종, DM 답장 스크립트 3종, 프로필 문구 5선, 해시태그 10개까지 바로 뽑아요',
+      cross6Badge: '무료 웹툴 6호',
+      cross6Title: '디지털 상품 3단 가격 사다리 · 번들 · 프로모션 설계기 →',
+      cross6Sub: '상품명과 3단 정가, 목표 월 수익만 넣으면 가격 사다리, 3종 번들, 필요 판매량, 프로모션 5종, 가격표 HTML·마크다운까지 바로 나와요',
+      cross7Badge: '무료 웹툴 7호',
+      cross7Title: '1인 부업 주간 콘텐츠 캘린더 · 발행 루틴 · 재가공 기획기 →',
+      cross7Sub: '주제와 주당 발행 횟수만 넣으면 요일별 발행 캘린더, 콘텐츠 기둥 3개, 원본 1개 → 재가공 5개 맵, 4주 계획, 캘린더 마크다운까지 바로 나와요',
+      proBadge: '입문 패키지 · 런칭 특가',
+      proTitle: '고객에게 보낼 말이 준비됐다면, 이제 팔 상품만 남았어요',
+      proLead: '무료 웹툴 8종의 모든 기능에 더해, 바로 쓸 수 있는 프롬프트와 노션 발행 보드를 4,900원에 한 번에 드려요.',
+      proReg: '정가 9,900원',
+      proNow: '4,900원',
+      proNowNote: '런칭 특가',
+      proItems: [
+        '무료 웹툴 8종 무제한 이용 + PRO 웹툴 · 템플릿 전체 — 후기 · 재구매 문구를 더 빠르게',
+        '실전 프롬프트 30종 (제목 · 스레드 · 상세 · SEO · 쇼츠 · 후기)',
+        '노션 콘텐츠 발행 보드 템플릿',
+        'PDF 사용 가이드 — 처음 1분부터 따라 하기'
+      ],
+      proBtn: '입문 패키지 알아보기',
+      proLink: 'PRO 웹툴 미리보기 →',
+      footerCredit: 'Powered by 보들이 AI 실험실 (@bodeuri_ailab-w8h)',
+      footerLine: '0원부터 시작하는 보들이의 AI 실험실 · 무료 웹툴 8호',
+      footerTag: '천천히, 오래 같이 가요.'
+    },
+    en: {
+      metaDesc: 'Enter a product name and one line of value — get an 8-step customer retention sequence (thank-you to win-back) plus 4 CS reply templates for refunds, delays, complaints and pricing, tailored to your channel and tone. Copy, download and save for free. Bodeuri AI Lab Free Tool #8.',
+      docTitle: 'Customer Review · Repeat Purchase · Retention Message Generator | Bodeuri AI Lab Free Tool #8',
+      brandName: '보들이 AI 실험실',
+      topTag: "Bodeuri's AI Lab, starting from ₩0",
+      brandChip: 'Free Tool #8',
+      tool1Link: 'Tool #1 · Hook Copy',
+      tool2Link: 'Tool #2 · Break-even',
+      tool3Link: 'Tool #3 · Shorts Script',
+      tool4Link: 'Tool #4 · Sales Copy',
+      tool5Link: 'Tool #5 · CTA & Leads',
+      tool6Link: 'Tool #6 · Price Ladder',
+      tool7Link: 'Tool #7 · Content Calendar →',
+      heroEyebrow: '● ₩0 · free web tool, no sign-up',
+      heroTitle: 'Side-Hustle <em>Review · Repeat · Retention</em><br>Message Generator',
+      heroLead: 'Enter your product name and one line of value — an 8-step sequence from order thank-you to review request, repeat offer and win-back, plus 4 CS reply templates for refunds, delays, complaints and pricing, adapted to your channel (KakaoTalk·DM, Email, Kmong message, SMS) and tone. Copy, paste, and just fill in the [brackets].',
+      stat1: '8-step retention sequence (D+0 → D+60)',
+      stat2: '4 situational CS replies',
+      stat3: 'Length, greeting and sign-off adapted per channel',
+      stat4: 'Copy · Markdown · download · save',
+      calcTitle: 'Inputs',
+      presetLabel: 'Start fast with a sample product',
+      presetTipDefault: 'These are sample values — changing the product type swaps product, value, channel and tone at once',
+      presetNames: { digital: 'Digital product', course: 'Online class', physical: 'Physical product', service: '1:1 service' },
+      presetTips: {
+        digital: 'Digital product · Comfort essay ebook (10 books) · KakaoTalk·DM · friendly tone',
+        course: 'Online class · Notion automation for solo side hustles · Email · polite tone',
+        physical: 'Physical product · Home cafe beans 500g · SMS · crisp tone',
+        service: '1:1 service · Landing page copy review · Kmong message · polite tone'
+      },
+      fProduct: 'Product · service name',
+      hProduct: 'Appears throughout the messages — use the name as you sell it',
+      phProduct: 'e.g. Comfort essay ebook (10 books)',
+      fBrand: 'Sender · brand name',
+      hBrand: 'Goes into the greeting, sign-off and signature',
+      phBrand: 'e.g. Bodeuri',
+      fCustomer: 'Customer title',
+      hCustomer: 'Used as the customer name in greetings — e.g. "Customer"',
+      phCustomer: 'e.g. Customer',
+      fBenefit: 'Core value in one line',
+      hBenefit: 'What the customer gets — the anchor for the whole message',
+      phBenefit: 'e.g. 100 warm sentences for 5 minutes each night',
+      fReward: 'Review · referral reward (optional)',
+      hReward: 'Optional — leave it blank and the copy switches to no-pressure wording',
+      phReward: 'e.g. 10% off your next order',
+      channelLabel: 'Sending channel (greeting, sign-off and length vary)',
+      toneLabel: 'Tone',
+      channelNames: { dm: 'KakaoTalk · DM', email: 'Email', kmong: 'Kmong message', sms: 'Text (SMS)' },
+      toneNames: { friendly: 'Warm · friendly', polite: 'Polite · professional', crisp: 'Short · plain' },
+      genBtn: 'Generate retention messages →',
+      genNote: 'Change a value and the messages update instantly',
+      resultsTitle: '8-step retention sequence · 4 CS replies',
+      shareBtn: 'Share',
+      saveBtn: 'Save',
+      downloadBtn: 'Download',
+      copyAllBtn: 'Copy all',
+      timeTpl: 'Generated in {t}s',
+      heroLabel: '60 days after purchase, here is how you reach out',
+      heroBadgeTpl: '{channel} · {tone}',
+      heroValueTpl: '8 steps · {total} messages · {days}-day journey',
+      heroFormulaTpl: 'Timing D+0 → D+{days} · 4 reply templates · longest message {max} chars ({channel} guide {limit})',
+      heroCommentTpl: 'Ready to send to {product} buyers. Copy, paste, and change only the [brackets] to fit your situation.',
+      kpiMsgsLabel: 'Total messages',
+      kpiMsgsValTpl: '{n}',
+      kpiMsgsSubTpl: '8 retention steps + 4 CS replies',
+      kpiDaysLabel: 'Journey length',
+      kpiDaysValTpl: '{n} days',
+      kpiDaysSubTpl: 'D+0 first thank-you → D+{n} win-back',
+      kpiLenLabel: 'Longest message',
+      kpiLenValTpl: '{n} chars',
+      kpiLenSubOk: 'Within the {channel} guide of {limit}',
+      kpiLenSubOver: '{over} chars over the {channel} guide',
+      kpiChannelLabel: 'Channel · tone now',
+      kpiChannelValTpl: '{channel}',
+      kpiChannelSubTpl: '{tone} · greeting and sign-off updated',
+      seqHeading: 'Retention message sequence (8 steps)',
+      seqSub: 'From order thank-you to win-back — use the copy button on each step',
+      seqCountTpl: '8 steps · longest {n} chars',
+      copyMdBtn: 'Copy Markdown',
+      csHeading: 'Situational CS · inquiry reply templates (4)',
+      csSub: 'Before sending, change the [brackets] to your policy and schedule — valid refunds are never blocked',
+      csCountTpl: '4 templates',
+      diagHeading: 'Send-readiness check',
+      diagSub: 'What to check before you send with these settings',
+      checkHeading: 'Pre-send checklist (10)',
+      checkSub: 'Tap each one before you send — all done means ready!',
+      checkCountTpl: '{done} / {total} checked',
+      copyMsg: 'Copy',
+      charTpl: '{n} chars',
+      emailSubjectLabel: 'Subject:',
+      defaultProduct: 'this product',
+      defaultBrand: 'Bodeuri',
+      defaultCustomer: 'Customer',
+      defaultBenefit: 'one change the customer will feel right away',
+      greeting: {
+        friendly: 'Hi {customer}! This is {brand} 😊',
+        polite: 'Hello {customer}, this is {brand}.',
+        crisp: '{customer}, this is {brand}.'
+      },
+      signoff: {
+        friendly: '— {brand}\nJust reply here anytime!',
+        polite: 'Thank you,\n{brand}\nReply to this message with any questions.',
+        crisp: '— {brand}'
+      },
+      reviewNoteWith: 'Everyone who leaves a review gets: {reward}.',
+      reviewNoteNo: 'No pressure — an honest note is more than enough.',
+      referralNoteWith: 'Anyone you refer gets: {reward}.',
+      referralNoteNo: 'No pressure — sharing only if it feels natural is plenty.',
+      winbackNoteWith: 'If you start again, you also get: {reward}.',
+      winbackNoteNo: 'No pressure — a quick reply is plenty.',
+      reviewNoteShortWith: ' ({reward})',
+      referralNoteShortWith: ' ({reward})',
+      diagLenOk: 'Your longest message is {max} chars — within the {channel} guide of {limit}.',
+      diagLenWarn: 'Your longest message is {max} chars — {over} over the {channel} guide of {limit}. {tip}',
+      diagProductOk: 'The product name "{product}" appears consistently across every message.',
+      diagProductWarn: 'The product name is empty, so the default "{product}" is used. Put in the name you sell.',
+      diagBenefitOk: 'Your core value "{benefit}" is in the start guide, check-in and tip messages.',
+      diagBenefitWarn: 'The core value is empty. One line about what the customer gets makes every message far more specific.',
+      diagRewardOk: 'Your reward "{reward}" is in the review, referral and win-back messages.',
+      diagRewardNone: 'No reward is fine — the review and referral copy automatically switched to no-pressure wording.',
+      diagSeq: '8 steps run from right after purchase to day {days}, with the review ask only once at D+3.',
+      diagTone: 'Greeting and sign-off are set for {channel} in a {tone} tone.',
+      toastPreset: 'Loaded the {name} sample',
+      toastMsgCopied: 'Message copied!',
+      toastAllCopied: 'All messages copied!',
+      toastMdCopied: 'Markdown copied!',
+      toastShare: 'Share link copied!',
+      toastSaved: 'Saved in this browser — it will be here next time!',
+      toastDownloaded: 'File downloaded!',
+      toastProSoon: 'The starter package opens soon!',
+      shareTextTpl: '{product} — 8-step retention messages + 4 CS replies (Free Tool #8)',
+      mdTitleTpl: '## {product} — Customer Retention Messages (8 steps + 4 CS replies)',
+      mdSubTpl: '{channel} · {tone} · {brand} · timing D+0 → D+{days}',
+      mdSeqTitle: '■ Retention sequence (8 steps)',
+      mdCsTitle: '■ Situational CS · reply templates (4)',
+      mdCheckTitle: '■ Pre-send checklist',
+      mdFooter: 'Free Tool #8 · Bodeuri AI Lab (@bodeuri_ailab-w8h) · Starter package ₩4,900 launch price',
+      mdDayTpl: '{day} · {title}',
+      mdSubjectTpl: 'Subject: {subject}',
+      mdWhyTpl: 'Tip: {why}',
+      mdCheckDone: '✓',
+      mdCheckTodo: '□',
+      copyHeader: '━━━ Customer retention messages · 8 steps + 4 CS replies (Free Tool #8) ━━━',
+      copyInputsTpl: 'Product: {product} · Brand: {brand} · Customer: {customer} · Channel: {channel} · Tone: {tone} · Value: {benefit} · Reward: {reward}',
+      copyNoReward: '(none — no-pressure wording used)',
+      copySeqTitle: '【 Retention sequence · 8 steps 】',
+      copyCsTitle: '【 Situational CS · 4 reply templates 】',
+      copyCheckTitle: '【 Pre-send checklist 】',
+      copyBracketNote: '※ Change the [brackets] to match your policy and schedule.',
+      copyFooter: 'Bodeuri AI Lab Free Tool #8 · Starter package ₩4,900 launch price (reg. ₩9,900)',
+      resultsCreditLabel: 'Powered by 보들이 AI 실험실 (@bodeuri_ailab-w8h)',
+      resultsCreditPro: 'Starter package ₩4,900 launch price (reg. ₩9,900) · 8 free web tools · 30 prompts · Notion board',
+      cross1Badge: 'Free Tool #1',
+      cross1Title: '10-second hook title · promo copy generator →',
+      cross1Sub: 'One keyword → 10 hook titles, 3 Threads promo posts and 3 first-line sales copy options',
+      cross2Badge: 'Free Tool #2',
+      cross2Title: 'Solo side-hustle hourly rate · break-even calculator →',
+      cross2Sub: 'Revenue, hours and cost → real hourly rate, break-even units, and how many you need to hit your goal',
+      cross3Badge: 'Free Tool #3',
+      cross3Title: 'YouTube Shorts · Reels 3-second hook script · checklist →',
+      cross3Sub: 'One keyword → 10 three-second hooks, a time-coded script, a pre-shoot checklist, titles and hashtags',
+      cross4Badge: 'Free Tool #4',
+      cross4Title: 'Kmong · digital product sales page copy · FAQ · keywords →',
+      cross4Sub: 'One product name → 10 headline options, 7-step sales copy, 10 FAQs, 5 service titles, 20 keywords and 10 hashtags',
+      cross5Badge: 'Free Tool #5',
+      cross5Title: 'Threads · Instagram side-hustle CTA · first-comment lead copy →',
+      cross5Sub: 'One account topic → 12 CTAs, 5 first-comment lead lines, 3 DM reply scripts, 5 profile lines and 10 hashtags',
+      cross6Badge: 'Free Tool #6',
+      cross6Title: 'Digital product 3-tier price ladder · bundle · promotion planner →',
+      cross6Sub: 'Product, 3 prices and a monthly goal → price ladder, 3-way bundle, units needed, 5 promotions, HTML and Markdown price table',
+      cross7Badge: 'Free Tool #7',
+      cross7Title: 'Side-hustle weekly content calendar · publishing routine & repurposing planner →',
+      cross7Sub: 'Topic and posts per week → weekday calendar, 3 pillars, a 1-original-to-5-outputs map, a 4-week plan and a Markdown calendar',
+      proBadge: 'Starter package · launch price',
+      proTitle: 'Now that your customer messages are ready, only the product is left',
+      proLead: 'Everything in all 8 free tools, plus ready-to-use prompts and a Notion publishing board — all for ₩4,900.',
+      proReg: 'Reg. ₩9,900',
+      proNow: '₩4,900',
+      proNowNote: 'Launch price',
+      proItems: [
+        'Unlimited use of all 8 free tools + full PRO web tool and templates — faster review and repeat copy',
+        '30 practical prompts (titles, Threads, sales page, SEO, Shorts, reviews)',
+        'A Notion content publishing board template',
+        'PDF user guide — follow along from the first minute'
+      ],
+      proBtn: 'See starter package',
+      proLink: 'Preview the PRO tool →',
+      footerCredit: 'Powered by 보들이 AI 실험실 (@bodeuri_ailab-w8h)',
+      footerLine: "Bodeuri's AI Lab, starting from ₩0 · Free Tool #8",
+      footerTag: 'Slowly, together, for a long time.'
+    }
+  };
+
+  var state = {
+    lang: 'ko', type: 'digital', channel: 'dm', tone: 'friendly', preset: 'digital',
+    checked: {}, lastTime: null, messages: [], cs: [], maxLen: 0
+  };
+
+  function $(id){ return document.getElementById(id); }
+  function trim(v){ return String(v == null ? '' : v).replace(/\s+/g, ' ').trim(); }
+  function fmtN(n){
+    var v = Math.round(Number(n) || 0);
+    return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function fill(str, map){
+    return String(str == null ? '' : str).replace(/\{(\w+)\}/g, function(m, k){
+      return (map && map[k] != null) ? map[k] : m;
+    });
+  }
+  function channelOf(){ return CHANNELS[state.lang][state.channel]; }
+  function presetsOf(){ return state.lang === 'en' ? PRESETS_EN : PRESETS; }
+  function messagesOf(){ return MESSAGES[state.lang]; }
+  function csOf(){ return CS[state.lang]; }
+
+  function buildMap(x){
+    return {
+      product: x.product, brand: x.brand, customer: x.customer, benefit: x.benefit, reward: x.reward,
+      reviewNote: x.reviewNote, referralNote: x.referralNote, winbackNote: x.winbackNote,
+      reviewNoteShort: x.reviewNoteShort, referralNoteShort: x.referralNoteShort
+    };
+  }
+
+  function composeText(m, map){
+    var d = I18N[state.lang];
+    if(state.channel === 'sms' && m.short != null) return fill(m.short, map);
+    var greet = fill(d.greeting[state.tone], map);
+    var sign = fill(d.signoff[state.tone], map);
+    var body = fill(m.body, map);
+    return greet + '\n\n' + body + '\n\n' + sign;
+  }
+
+  function computeAll(){
+    var d = I18N[state.lang];
+    var product = trim($('product').value) || d.defaultProduct;
+    var brand = trim($('brand').value) || d.defaultBrand;
+    var customer = trim($('customer').value) || d.defaultCustomer;
+    var benefit = trim($('benefit').value) || d.defaultBenefit;
+    var reward = trim($('reward').value);
+    var ch = channelOf();
+    var reviewNote = reward ? fill(d.reviewNoteWith, { reward: reward }) : d.reviewNoteNo;
+    var referralNote = reward ? fill(d.referralNoteWith, { reward: reward }) : d.referralNoteNo;
+    var winbackNote = reward ? fill(d.winbackNoteWith, { reward: reward }) : d.winbackNoteNo;
+    var reviewNoteShort = reward ? fill(d.reviewNoteShortWith, { reward: reward }) : '';
+    var referralNoteShort = reward ? fill(d.referralNoteShortWith, { reward: reward }) : '';
+    var x = {
+      product: product, brand: brand, customer: customer, benefit: benefit, reward: reward,
+      reviewNote: reviewNote, referralNote: referralNote, winbackNote: winbackNote,
+      reviewNoteShort: reviewNoteShort, referralNoteShort: referralNoteShort,
+      channelName: ch.name, channelLimit: ch.limit, channelTip: ch.tip,
+      toneName: d.toneNames[state.tone], days: 0, maxLen: 0, total: 0
+    };
+    var map = buildMap(x);
+    var seq = [], cs = [], maxLen = 0, i;
+    var msgs = messagesOf();
+    for(i = 0; i < msgs.length; i++){
+      var m = msgs[i];
+      var text = composeText(m, map);
+      var subject = (state.channel === 'email' && m.subject) ? fill(m.subject, map) : '';
+      var item = { key: m.key, day: m.day, title: m.title, subject: subject, text: text, why: m.why, len: text.length };
+      seq.push(item);
+      if(text.length > maxLen) maxLen = text.length;
+      var dm = /D\+(\d+)/.exec(m.day || '');
+      if(dm && parseInt(dm[1], 10) > x.days) x.days = parseInt(dm[1], 10);
+    }
+    var css = csOf();
+    for(i = 0; i < css.length; i++){
+      var c = css[i];
+      var ctext = composeText(c, map);
+      var citem = { key: c.key, day: c.day, title: c.title, subject: '', text: ctext, why: c.why, len: ctext.length };
+      cs.push(citem);
+      if(ctext.length > maxLen) maxLen = ctext.length;
+    }
+    x.maxLen = maxLen;
+    x.seq = seq;
+    x.cs = cs;
+    x.total = seq.length + cs.length;
+    x.days = x.days || 60;
+    return x;
+  }
+
+  function applyI18n(){
+    var d = I18N[state.lang];
+    document.documentElement.lang = state.lang;
+    document.title = d.docTitle;
+    var meta = document.querySelector('meta[name="description"]');
+    if(meta) meta.setAttribute('content', d.metaDesc);
+    var nodes = document.querySelectorAll('[data-i18n]');
+    for(var i = 0; i < nodes.length; i++){
+      var k = nodes[i].getAttribute('data-i18n');
+      if(d[k] != null) nodes[i].innerHTML = d[k];
+    }
+    if($('product')) $('product').setAttribute('placeholder', d.phProduct);
+    if($('brand')) $('brand').setAttribute('placeholder', d.phBrand);
+    if($('customer')) $('customer').setAttribute('placeholder', d.phCustomer);
+    if($('benefit')) $('benefit').setAttribute('placeholder', d.phBenefit);
+    if($('reward')) $('reward').setAttribute('placeholder', d.phReward);
+  }
+
+  function renderChips(){
+    var d = I18N[state.lang];
+    var wrapP = $('presetChips');
+    wrapP.innerHTML = '';
+    TYPES.forEach(function(key){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip' + (state.preset === key ? ' active' : '');
+      b.textContent = d.presetNames[key];
+      b.addEventListener('click', function(){ applyPreset(key, true); });
+      wrapP.appendChild(b);
+    });
+    $('presetTip').textContent = state.preset ? d.presetTips[state.preset] : d.presetTipDefault;
+
+    var wrapCh = $('channelChips');
+    wrapCh.innerHTML = '';
+    CHANNEL_KEYS.forEach(function(key){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip' + (state.channel === key ? ' active' : '');
+      b.textContent = CHANNELS[state.lang][key].name;
+      b.title = CHANNELS[state.lang][key].tip;
+      b.addEventListener('click', function(){ state.channel = key; renderChips(); render(true); syncUrl(); });
+      wrapCh.appendChild(b);
+    });
+
+    var wrapT = $('toneChips');
+    wrapT.innerHTML = '';
+    TONE_KEYS.forEach(function(key){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip' + (state.tone === key ? ' active' : '');
+      b.textContent = d.toneNames[key];
+      b.addEventListener('click', function(){ state.tone = key; renderChips(); render(true); syncUrl(); });
+      wrapT.appendChild(b);
+    });
+  }
+
+  function renderProList(){
+    var d = I18N[state.lang];
+    var ul = $('proList');
+    ul.innerHTML = '';
+    d.proItems.forEach(function(item){
+      var li = document.createElement('li');
+      li.textContent = item;
+      ul.appendChild(li);
+    });
+  }
+
+  function itemCopyText(item){
+    var d = I18N[state.lang];
+    var prefix = '';
+    if(item.subject) prefix = d.emailSubjectLabel + ' ' + item.subject + '\n\n';
+    return prefix + item.text;
+  }
+
+  function buildMsgCard(item, isCs, d, limit){
+    var card = document.createElement('article');
+    card.className = 'msg-card' + (isCs ? ' is-cs' : '');
+
+    var top = document.createElement('div'); top.className = 'msg-top';
+    var day = document.createElement('span'); day.className = 'msg-day'; day.textContent = item.day;
+    var title = document.createElement('h4'); title.className = 'msg-title'; title.textContent = item.title;
+    var ch = document.createElement('span');
+    ch.className = 'msg-char' + (item.len > limit ? ' over' : '');
+    ch.textContent = fill(d.charTpl, { n: fmtN(item.len) });
+    var cb = document.createElement('button');
+    cb.type = 'button'; cb.className = 'msg-copy'; cb.textContent = d.copyMsg;
+    cb.addEventListener('click', function(){
+      copyText(itemCopyText(item)).then(function(ok){ if(ok) toast(I18N[state.lang].toastMsgCopied); });
+    });
+    top.appendChild(day); top.appendChild(title); top.appendChild(ch); top.appendChild(cb);
+    card.appendChild(top);
+
+    if(item.subject){
+      var sub = document.createElement('div'); sub.className = 'msg-subject';
+      sub.textContent = d.emailSubjectLabel + ' ' + item.subject;
+      card.appendChild(sub);
+    }
+    var body = document.createElement('div'); body.className = 'msg-body'; body.textContent = item.text;
+    card.appendChild(body);
+    var why = document.createElement('p'); why.className = 'msg-why'; why.textContent = item.why;
+    card.appendChild(why);
+    return card;
+  }
+
+  function render(timing){
+    var d = I18N[state.lang];
+    var t0 = performance.now();
+    var x = computeAll();
+    state.calc = x;
+    var over = x.maxLen - x.channelLimit;
+
+    $('heroValue').textContent = fill(d.heroValueTpl, { total: fmtN(x.total), days: x.days });
+    $('heroBadge').textContent = fill(d.heroBadgeTpl, { channel: x.channelName, tone: x.toneName });
+    $('heroFormula').textContent = fill(d.heroFormulaTpl, {
+      days: x.days, max: fmtN(x.maxLen), channel: x.channelName, limit: fmtN(x.channelLimit)
+    });
+    $('heroComment').textContent = fill(d.heroCommentTpl, { product: x.product });
+
+    $('kpiMsgs').textContent = fill(d.kpiMsgsValTpl, { n: fmtN(x.total) });
+    $('kpiMsgsSub').textContent = d.kpiMsgsSubTpl;
+    $('kpiDays').textContent = fill(d.kpiDaysValTpl, { n: fmtN(x.days) });
+    $('kpiDaysSub').textContent = fill(d.kpiDaysSubTpl, { n: fmtN(x.days) });
+    $('kpiLen').textContent = fill(d.kpiLenValTpl, { n: fmtN(x.maxLen) });
+    $('kpiLenSub').textContent = over <= 0
+      ? fill(d.kpiLenSubOk, { channel: x.channelName, limit: fmtN(x.channelLimit) })
+      : fill(d.kpiLenSubOver, { channel: x.channelName, over: fmtN(over) });
+    $('kpiChannel').textContent = fill(d.kpiChannelValTpl, { channel: x.channelName });
+    $('kpiChannelSub').textContent = fill(d.kpiChannelSubTpl, { tone: x.toneName });
+
+    $('seqCount').textContent = fill(d.seqCountTpl, { n: fmtN(x.maxLen) });
+    var sl = $('seqList');
+    sl.innerHTML = '';
+    for(var i = 0; i < x.seq.length; i++){ sl.appendChild(buildMsgCard(x.seq[i], false, d, x.channelLimit)); }
+
+    $('csCount').textContent = d.csCountTpl;
+    var cl = $('csList');
+    cl.innerHTML = '';
+    for(var j = 0; j < x.cs.length; j++){ cl.appendChild(buildMsgCard(x.cs[j], true, d, x.channelLimit)); }
+
+    // diagnosis
+    var diag = [];
+    if(over <= 0){
+      diag.push({ warn: false, text: fill(d.diagLenOk, { max: fmtN(x.maxLen), channel: x.channelName, limit: fmtN(x.channelLimit) }) });
+    } else {
+      diag.push({ warn: true, text: fill(d.diagLenWarn, { max: fmtN(x.maxLen), channel: x.channelName, limit: fmtN(x.channelLimit), over: fmtN(over), tip: x.channelTip }) });
+    }
+    if(trim($('product').value)){
+      diag.push({ warn: false, text: fill(d.diagProductOk, { product: x.product }) });
+    } else {
+      diag.push({ warn: true, text: fill(d.diagProductWarn, { product: x.product }) });
+    }
+    if(trim($('benefit').value)){
+      diag.push({ warn: false, text: fill(d.diagBenefitOk, { benefit: x.benefit }) });
+    } else {
+      diag.push({ warn: true, text: d.diagBenefitWarn });
+    }
+    if(x.reward){
+      diag.push({ warn: false, text: fill(d.diagRewardOk, { reward: x.reward }) });
+    } else {
+      diag.push({ warn: false, text: d.diagRewardNone });
+    }
+    diag.push({ warn: false, text: fill(d.diagSeq, { days: x.days }) });
+    diag.push({ warn: false, text: fill(d.diagTone, { channel: x.channelName, tone: x.toneName }) });
+    var dl = $('diagList');
+    dl.innerHTML = '';
+    diag.forEach(function(it){
+      var li = document.createElement('li');
+      if(it.warn) li.className = 'warn';
+      li.textContent = it.text;
+      dl.appendChild(li);
+    });
+
+    // checklist
+    var checks = CHECKLIST[state.lang];
+    var total = checks.length, done = 0;
+    for(var ci = 0; ci < total; ci++){ if(state.checked[ci]) done++; }
+    $('checkCount').textContent = fill(d.checkCountTpl, { done: done, total: total });
+    var ckl = $('checkList');
+    ckl.innerHTML = '';
+    checks.forEach(function(text, idx){
+      var li = document.createElement('li');
+      var label = document.createElement('label');
+      label.className = 'ck-item' + (state.checked[idx] ? ' done' : '');
+      var cb = document.createElement('input');
+      cb.type = 'checkbox'; cb.checked = !!state.checked[idx];
+      cb.addEventListener('change', function(){
+        state.checked[idx] = cb.checked;
+        renderChecklistOnly();
+        saveState(true);
+      });
+      var sp = document.createElement('span'); sp.className = 'ck-text'; sp.textContent = text;
+      label.appendChild(cb); label.appendChild(sp);
+      li.appendChild(label);
+      ckl.appendChild(li);
+    });
+
+    var t1 = performance.now();
+    if(timing){
+      var secs = (t1 - t0) / 1000;
+      state.lastTime = secs < 0.001 ? '0.001' : secs.toFixed(3);
+      $('genTime').textContent = fill(d.timeTpl, { t: state.lastTime });
+    } else if(state.lastTime != null){
+      $('genTime').textContent = fill(d.timeTpl, { t: state.lastTime });
+    }
+  }
+
+  function renderChecklistOnly(){
+    var d = I18N[state.lang];
+    var checks = CHECKLIST[state.lang];
+    var total = checks.length, done = 0;
+    for(var ci = 0; ci < total; ci++){ if(state.checked[ci]) done++; }
+    var items = document.querySelectorAll('#checkList .ck-item');
+    for(var i = 0; i < items.length; i++){
+      if(items[i]) items[i].classList.toggle('done', !!state.checked[i]);
+    }
+    $('checkCount').textContent = fill(d.checkCountTpl, { done: done, total: total });
+  }
+
+  // ───────────────────────── markdown / copy / share / save / download ─────────────────────────
+  function buildMd(){
+    var d = I18N[state.lang], x = state.calc;
+    var lines = [];
+    lines.push(fill(d.mdTitleTpl, { product: x.product }));
+    lines.push('');
+    lines.push(fill(d.mdSubTpl, { channel: x.channelName, tone: x.toneName, brand: x.brand, days: x.days }));
+    lines.push('');
+    lines.push(d.mdSeqTitle);
+    x.seq.forEach(function(m){
+      lines.push('');
+      lines.push('### ' + fill(d.mdDayTpl, { day: m.day, title: m.title }));
+      if(m.subject) lines.push('**' + fill(d.mdSubjectTpl, { subject: m.subject }) + '**');
+      lines.push('');
+      lines.push(m.text);
+      lines.push('');
+      lines.push('> ' + fill(d.mdWhyTpl, { why: m.why }));
+    });
+    lines.push('');
+    lines.push(d.mdCsTitle);
+    x.cs.forEach(function(c){
+      lines.push('');
+      lines.push('### ' + fill(d.mdDayTpl, { day: c.day, title: c.title }));
+      lines.push('');
+      lines.push(c.text);
+      lines.push('');
+      lines.push('> ' + fill(d.mdWhyTpl, { why: c.why }));
+    });
+    lines.push('');
+    lines.push(d.mdCheckTitle);
+    CHECKLIST[state.lang].forEach(function(c, ci){
+      lines.push('- ' + (state.checked[ci] ? d.mdCheckDone : d.mdCheckTodo) + ' ' + c);
+    });
+    lines.push('');
+    lines.push('---');
+    lines.push(d.mdFooter);
+    return lines.join('\n');
+  }
+
+  function buildCopyAll(){
+    var d = I18N[state.lang], x = state.calc;
+    var out = [];
+    out.push(d.copyHeader);
+    out.push(fill(d.copyInputsTpl, {
+      product: x.product, brand: x.brand, customer: x.customer, channel: x.channelName,
+      tone: x.toneName, benefit: x.benefit, reward: x.reward || d.copyNoReward
+    }));
+    out.push('');
+    out.push(d.copySeqTitle);
+    x.seq.forEach(function(m){
+      out.push('');
+      out.push('▶ ' + fill(d.mdDayTpl, { day: m.day, title: m.title }));
+      if(m.subject) out.push(fill(d.mdSubjectTpl, { subject: m.subject }));
+      out.push(m.text);
+      out.push(fill(d.mdWhyTpl, { why: m.why }));
+    });
+    out.push('');
+    out.push(d.copyBracketNote);
+    out.push('');
+    out.push(d.copyCsTitle);
+    x.cs.forEach(function(c){
+      out.push('');
+      out.push('▶ ' + fill(d.mdDayTpl, { day: c.day, title: c.title }));
+      out.push(c.text);
+      out.push(fill(d.mdWhyTpl, { why: c.why }));
+    });
+    out.push('');
+    out.push(d.copyCheckTitle);
+    CHECKLIST[state.lang].forEach(function(c, ci){
+      out.push('  ' + (state.checked[ci] ? d.mdCheckDone : d.mdCheckTodo) + ' ' + c);
+    });
+    out.push('');
+    out.push(d.copyFooter);
+    return out.join('\n');
+  }
+
+  function buildShareUrl(){
+    var base = location.href.split('#')[0].split('?')[0];
+    var p = new URLSearchParams();
+    p.set('product', trim($('product').value));
+    p.set('brand', trim($('brand').value));
+    p.set('customer', trim($('customer').value));
+    p.set('benefit', trim($('benefit').value));
+    p.set('reward', trim($('reward').value));
+    p.set('type', state.type || '');
+    p.set('channel', state.channel);
+    p.set('tone', state.tone);
+    p.set('lang', state.lang);
+    return base + '?' + p.toString();
+  }
+
+  function syncUrl(){
+    try {
+      if(location.protocol === 'file:') return;
+      history.replaceState(null, '', buildShareUrl());
+    } catch(e){ /* ignore */ }
+  }
+
+  function copyText(text){
+    if(navigator.clipboard && window.isSecureContext){
+      return navigator.clipboard.writeText(text).then(function(){ return true; }, function(){ return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  function legacyCopy(text){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch(e){ return false; }
+  }
+  var toastTimer = null;
+  function toast(msg){
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 2300);
+  }
+
+  function saveState(silent){
+    try {
+      if(typeof localStorage === 'undefined') return false;
+      var payload = {
+        v: 1, lang: state.lang, type: state.type, channel: state.channel, tone: state.tone,
+        product: $('product').value, brand: $('brand').value, customer: $('customer').value,
+        benefit: $('benefit').value, reward: $('reward').value, checked: state.checked
+      };
+      localStorage.setItem(STORE_KEY, JSON.stringify(payload));
+      return true;
+    } catch(e){ return false; }
+  }
+
+  function loadState(){
+    try {
+      if(typeof localStorage === 'undefined') return null;
+      var raw = localStorage.getItem(STORE_KEY);
+      if(!raw) return null;
+      var p = JSON.parse(raw);
+      if(!p || p.v !== 1) return null;
+      return p;
+    } catch(e){ return null; }
+  }
+
+  function applySaved(p){
+    if(TYPES.indexOf(p.type) !== -1) state.type = p.type;
+    state.preset = (p.type && PRESETS[p.type]) ? p.type : state.preset;
+    state.channel = CHANNEL_KEYS.indexOf(p.channel) !== -1 ? p.channel : state.channel;
+    state.tone = TONE_KEYS.indexOf(p.tone) !== -1 ? p.tone : state.tone;
+    if(p.lang === 'en' || p.lang === 'ko') state.lang = p.lang;
+    $('product').value = p.product != null ? String(p.product) : '';
+    $('brand').value = p.brand != null ? String(p.brand) : '';
+    $('customer').value = p.customer != null ? String(p.customer) : '';
+    $('benefit').value = p.benefit != null ? String(p.benefit) : '';
+    $('reward').value = p.reward != null ? String(p.reward) : '';
+    if(p.checked && typeof p.checked === 'object') state.checked = p.checked; else state.checked = {};
+  }
+
+  function downloadMd(){
+    var d = I18N[state.lang];
+    try {
+      var text = buildMd();
+      var blob = new Blob([text], { type: 'text/markdown;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var dt = new Date();
+      var y = dt.getFullYear(), mo = ('0' + (dt.getMonth() + 1)).slice(-2), da = ('0' + dt.getDate()).slice(-2);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'bodeuri_retention_messages_' + y + '-' + mo + '-' + da + '.md';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function(){ try { URL.revokeObjectURL(url); } catch(e){} }, 1500);
+      toast(d.toastDownloaded);
+    } catch(e){
+      toast(d.toastMdCopied);
+    }
+  }
+
+  // ───────────────────────── events ─────────────────────────
+  function applyPreset(key, fromClick){
+    var p = presetsOf()[key];
+    if(!p) return;
+    state.preset = key;
+    state.type = key;
+    state.channel = p.channel;
+    state.tone = p.tone;
+    FIELD_KEYS.forEach(function(k){ $(k).value = p[k] || ''; });
+    renderChips();
+    render(true);
+    syncUrl();
+    if(fromClick) toast(fill(I18N[state.lang].toastPreset, { name: I18N[state.lang].presetNames[key] }));
+  }
+
+  function generate(fromClick){
+    render(true);
+    syncUrl();
+    if(fromClick){
+      var r = $('results');
+      if(r && r.getBoundingClientRect){
+        var rect = r.getBoundingClientRect();
+        if(rect.top < 0 || rect.top > window.innerHeight * 0.7){
+          r.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    }
+  }
+
+  function bindEvents(){
+    $('genBtn').addEventListener('click', function(){ generate(true); });
+    FIELD_KEYS.forEach(function(id){
+      $(id).addEventListener('input', function(){
+        if(state.preset && id !== 'product'){ /* keep preset chip until channel/tone changes */ }
+        render(false);
+        syncUrl();
+      });
+      $(id).addEventListener('keydown', function(e){
+        if(e.key === 'Enter'){ e.preventDefault(); generate(true); }
+      });
+    });
+    $('shareBtn').addEventListener('click', function(){
+      var d = I18N[state.lang], x = state.calc;
+      var url = buildShareUrl();
+      var text = fill(d.shareTextTpl, { product: x.product });
+      var isMobile = /Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent || '');
+      if(navigator.share && isMobile){
+        navigator.share({ title: d.docTitle, text: text, url: url }).catch(function(err){
+          if(err && err.name === 'AbortError') return;
+          copyText(url).then(function(ok){ if(ok) toast(d.toastShare); });
+        });
+        return;
+      }
+      copyText(url).then(function(ok){ if(ok) toast(d.toastShare); });
+    });
+    $('saveBtn').addEventListener('click', function(){
+      var ok = saveState(false);
+      if(ok) toast(I18N[state.lang].toastSaved);
+    });
+    $('downloadBtn').addEventListener('click', function(){ downloadMd(); });
+    $('copyAllBtn').addEventListener('click', function(){
+      copyText(buildCopyAll()).then(function(ok){ if(ok) toast(I18N[state.lang].toastAllCopied); });
+    });
+    $('copyMdBtn').addEventListener('click', function(){
+      copyText(buildMd()).then(function(ok){ if(ok) toast(I18N[state.lang].toastMdCopied); });
+    });
+    $('proBtn').addEventListener('click', function(){
+      if(PRO_URL){ window.open(PRO_URL, '_blank', 'noopener'); }
+      else { toast(I18N[state.lang].toastProSoon); }
+    });
+    var langBtns = document.querySelectorAll('.lang-btn');
+    for(var i = 0; i < langBtns.length; i++){
+      (function(b){
+        b.addEventListener('click', function(){ setLang(b.dataset.lang); });
+      })(langBtns[i]);
+    }
+  }
+
+  function setLang(lang){
+    if(lang === state.lang) return;
+    state.lang = lang;
+    var btns = document.querySelectorAll('.lang-btn');
+    for(var i = 0; i < btns.length; i++){
+      btns[i].classList.toggle('active', btns[i].dataset.lang === lang);
+    }
+    applyI18n();
+    renderChips();
+    renderProList();
+    render(true);
+    syncUrl();
+  }
+
+  // ───────────────────────── init ─────────────────────────
+  function init(){
+    var params = new URLSearchParams(location.search);
+    state.lang = params.get('lang') === 'en' ? 'en' : 'ko';
+    var hasParam = params.get('product') != null || params.get('type') != null || params.get('channel') != null || params.get('tone') != null;
+    if(hasParam){
+      state.preset = null;
+      state.type = TYPES.indexOf(params.get('type')) !== -1 ? params.get('type') : 'digital';
+      var prefs = presetsOf();
+      var pref = prefs[state.type] || prefs.digital;
+      state.channel = CHANNEL_KEYS.indexOf(params.get('channel')) !== -1 ? params.get('channel') : pref.channel;
+      state.tone = TONE_KEYS.indexOf(params.get('tone')) !== -1 ? params.get('tone') : pref.tone;
+      $('product').value = trim(params.get('product')) || pref.product;
+      $('brand').value = trim(params.get('brand')) || pref.brand;
+      $('customer').value = trim(params.get('customer')) || pref.customer;
+      $('benefit').value = trim(params.get('benefit')) || pref.benefit;
+      $('reward').value = params.get('reward') != null ? trim(params.get('reward')) : pref.reward;
+    } else {
+      var saved = loadState();
+      if(saved && (saved.product || saved.type)){
+        applySaved(saved);
+      } else {
+        state.preset = 'digital';
+        state.type = 'digital';
+        var p = presetsOf().digital;
+        state.channel = p.channel;
+        state.tone = p.tone;
+        FIELD_KEYS.forEach(function(k){ $(k).value = p[k] || ''; });
+      }
+    }
+    var btns = document.querySelectorAll('.lang-btn');
+    for(var i = 0; i < btns.length; i++){
+      btns[i].classList.toggle('active', btns[i].dataset.lang === state.lang);
+    }
+    applyI18n();
+    renderChips();
+    renderProList();
+    bindEvents();
+    render(true);
+  }
+
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+
+</script>
+</body>
+</html>
