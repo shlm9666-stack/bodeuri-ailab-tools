@@ -1,0 +1,1890 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>1인 부업 주간 콘텐츠 캘린더 · 발행 루틴 · 재가공 기획기 | 보들이 AI 실험실 무료 웹툴 7호</title>
+<meta name="description" content="주제와 주당 발행 횟수, 글당 작업 시간만 넣으면 — 요일별 발행 캘린더, 콘텐츠 기둥 3개, 원본 1개를 5개 산출물로 바꾸는 재가공 맵, 4주 발행 계획, 발행 루틴 체크리스트, 캘린더 마크다운까지 바로 만들어 주는 무료 웹툴. 보들이 AI 실험실 무료 웹툴 7호.">
+<meta property="og:title" content="1인 부업 주간 콘텐츠 캘린더 · 발행 루틴 · 재가공 기획기 | 보들이 AI 실험실 무료 웹툴 7호">
+<meta property="og:description" content="요일별 발행 캘린더, 콘텐츠 기둥 3개, 원본 1개 → 재가공 5개 맵, 4주 계획, 발행 루틴 체크리스트를 0원, 가입 없이 바로 만들어 드려요.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#17786B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%2317786B'/%3E%3Ccircle cx='20' cy='20' r='11' fill='%23FFE3BD'/%3E%3Ccircle cx='20' cy='20' r='5' fill='%23E8663C'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAF5EC;
+  --card:#FFFDF9;
+  --cream:#FBF6EE;
+  --ink:#3B2A1E;
+  --muted:#7B6A5A;
+  --faint:#9C8B7A;
+  --teal:#17786B;
+  --teal-dark:#0F5C52;
+  --teal-soft:#E4F1EE;
+  --coral:#E8663C;
+  --coral-dark:#C9502A;
+  --coral-soft:#FCEBE2;
+  --line:#E8DCCB;
+  --line-soft:#F0E7DA;
+  --shadow:0 14px 40px rgba(59,42,30,.09);
+  --radius:22px;
+  --serif:'Noto Serif KR','MaruBuri','Nanum Myeongjo',Georgia,serif;
+  --sans:'Noto Sans KR',system-ui,-apple-system,'Segoe UI',Roboto,'Malgun Gothic',sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:var(--sans);
+  color:var(--ink);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(900px 480px at 88% -100px, rgba(240,178,120,.22), transparent 62%),
+    radial-gradient(720px 520px at -10% 18%, rgba(23,120,107,.10), transparent 60%),
+    radial-gradient(700px 500px at 105% 68%, rgba(232,102,60,.08), transparent 60%),
+    linear-gradient(180deg,#FBF6EE 0%,#FAF5EC 45%,#F5EEE2 100%);
+  min-height:100vh;
+}
+button{font-family:inherit;cursor:pointer}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* ── top bar ── */
+.topbar{max-width:1060px;margin:0 auto;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{width:34px;height:34px;flex:0 0 auto;border-radius:50%;box-shadow:0 4px 12px rgba(23,120,107,.25)}
+.brand-text{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.brand-text strong{font-family:var(--serif);font-size:16px;font-weight:900;letter-spacing:-.01em}
+.brand-text span{font-size:11px;color:var(--faint);font-weight:500;white-space:nowrap}
+.brand-chip{font-size:11.5px;font-weight:700;color:var(--teal);background:var(--teal-soft);padding:4px 9px;border-radius:999px;white-space:nowrap}
+.top-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tool-link{font-size:12.5px;font-weight:700;color:var(--teal-dark);background:var(--teal-soft);padding:6px 12px;border-radius:999px;text-decoration:none;white-space:nowrap;transition:.15s}
+.tool-link:hover{background:#D4EAE5}
+.lang-toggle{display:flex;background:#F1E8DA;border-radius:999px;padding:3px;gap:2px}
+.lang-btn{border:0;background:transparent;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;color:var(--muted);transition:.15s}
+.lang-btn.active{background:var(--card);color:var(--teal);box-shadow:0 2px 8px rgba(59,42,30,.12)}
+
+/* ── layout ── */
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+
+/* ── hero ── */
+.hero{padding:26px 0 16px}
+.eyebrow{display:inline-flex;align-items:center;font-size:12.5px;font-weight:700;color:var(--teal);background:var(--teal-soft);padding:7px 13px;border-radius:999px;letter-spacing:.01em}
+.hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(30px,5.2vw,52px);line-height:1.16;letter-spacing:-.02em;margin:16px 0 12px;word-break:keep-all}
+.hero h1 em{font-style:normal;color:var(--coral)}
+.hero .lead{margin:0;font-size:16px;color:var(--muted);max-width:720px;line-height:1.72;word-break:keep-all}
+.hero-stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.stat{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.stat::before{content:"✓";color:var(--teal);font-weight:700}
+
+/* ── input panel ── */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin-top:10px}
+.mini-label{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:7px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:#FFF9F1;color:var(--ink);border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:600;transition:.15s}
+.chip:hover{border-color:var(--teal);color:var(--teal)}
+.chip.active{background:var(--teal);border-color:var(--teal);color:#fff;box-shadow:0 6px 14px rgba(23,120,107,.25)}
+.platform-tip{margin:8px 2px 0;font-size:12.5px;color:var(--faint);min-height:18px;word-break:keep-all}
+.opt-row{margin-top:18px}
+.form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 14px;margin-top:18px}
+.fld.span2{grid-column:span 2}
+.field-label{display:block;font-size:13px;font-weight:700;color:var(--ink);margin-bottom:7px}
+.fld input{
+  width:100%;height:52px;border:1.5px solid var(--line);border-radius:14px;background:#FFFCF7;
+  padding:0 14px;font-family:var(--sans);font-size:16px;font-weight:700;color:var(--ink);outline:none;
+  transition:border-color .15s,box-shadow .15s;font-variant-numeric:tabular-nums;
+  -moz-appearance:textfield;appearance:textfield;
+}
+.fld input[type=number]::-webkit-outer-spin-button,
+.fld input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.fld input:focus{border-color:var(--teal);box-shadow:0 0 0 4px rgba(23,120,107,.14)}
+.fld input::placeholder{color:#B4A595;font-weight:500}
+.hint{margin:6px 2px 0;font-size:11.5px;color:var(--faint);line-height:1.45;word-break:keep-all}
+.calc-row{display:flex;align-items:center;gap:14px;margin-top:22px;flex-wrap:wrap}
+.btn-primary{height:56px;padding:0 26px;border:0;border-radius:16px;background:var(--coral);color:#fff;font-size:16px;font-weight:700;white-space:nowrap;box-shadow:0 8px 20px rgba(232,102,60,.28);transition:background .15s,transform .12s}
+.btn-primary:hover{background:var(--coral-dark);transform:translateY(-1px)}
+.btn-primary:active{transform:translateY(0)}
+.calc-note{font-size:12.5px;color:var(--faint)}
+
+/* ── results ── */
+.results{margin-top:34px;scroll-margin-top:14px}
+.result-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.time-pill{display:inline-flex;font-size:12px;font-weight:700;color:var(--teal);background:var(--teal-soft);padding:5px 10px;border-radius:999px;margin-bottom:8px}
+.result-head h2{font-family:var(--serif);font-size:28px;margin:0;font-weight:900;letter-spacing:-.01em}
+.head-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn-ghost{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:9px 13px;font-size:13px;font-weight:700;transition:.15s}
+.btn-ghost:hover{border-color:var(--teal);color:var(--teal)}
+.btn-teal{border:0;background:var(--teal);color:#fff;border-radius:12px;padding:10px 16px;font-size:13px;font-weight:700;box-shadow:0 6px 16px rgba(23,120,107,.25);transition:.15s}
+.btn-teal:hover{background:var(--teal-dark)}
+
+.hero-card{
+  margin-top:14px;border-radius:26px;padding:26px 28px 24px;color:#FDF6EA;position:relative;overflow:hidden;
+  background:radial-gradient(520px 260px at 100% 0%, rgba(232,102,60,.34), transparent 65%),linear-gradient(135deg,#11544B,#17786B 55%,#1E8A7B);
+  box-shadow:0 18px 44px rgba(15,92,82,.28);
+}
+.hc-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hc-label{font-size:13.5px;font-weight:700;color:rgba(253,246,234,.85);letter-spacing:.02em}
+.hc-badge{display:inline-flex;align-items:center;font-size:12px;font-weight:800;padding:5px 11px;border-radius:999px;background:rgba(255,224,184,.2);color:#FFE0B8;white-space:nowrap}
+.hc-badge.hide{display:none}
+.hc-hook{font-family:var(--serif);font-size:clamp(24px,4.4vw,40px);font-weight:900;color:#FFE0B8;line-height:1.28;margin:12px 0 8px;letter-spacing:-.01em;word-break:keep-all;font-variant-numeric:tabular-nums}
+.hc-formula{margin:0;font-size:13.5px;color:rgba(253,246,234,.86);word-break:keep-all}
+.hc-comment{margin:8px 0 0;font-size:13.5px;font-weight:700;color:#FBF3E6;word-break:keep-all}
+
+.kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 8px 26px rgba(59,42,30,.06);margin-top:14px}
+.kpi-grid .card{margin-top:0}
+.kpi-label{display:inline-block;font-size:12px;font-weight:700;color:var(--teal);background:var(--teal-soft);padding:4px 10px;border-radius:999px}
+.kpi-value{font-family:var(--serif);font-size:26px;font-weight:900;margin:11px 0 5px;letter-spacing:-.01em;line-height:1.22;word-break:keep-all;font-variant-numeric:tabular-nums}
+.kpi-sub{margin:0;font-size:12px;color:var(--muted);line-height:1.55;word-break:keep-all}
+.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.card-head h3{font-family:var(--serif);font-size:21px;margin:0 0 3px;font-weight:900;letter-spacing:-.01em}
+.card-sub{margin:0;font-size:12.5px;color:var(--faint);word-break:keep-all}
+.count-pill{font-size:12px;font-weight:800;color:var(--teal);background:var(--teal-soft);padding:5px 11px;border-radius:999px;white-space:nowrap}
+
+/* tier cards */
+.tier-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:4px}
+.tier-card{display:flex;flex-direction:column;background:var(--cream);border:1.5px solid var(--line-soft);border-radius:20px;padding:18px;min-width:0}
+.tier-card.featured{border-color:#9ECCC4;background:linear-gradient(180deg,#FFFDF9,#F2F9F7);box-shadow:0 10px 26px rgba(23,120,107,.12)}
+.tier-badge{align-self:flex-start;font-size:11.5px;font-weight:800;color:var(--teal-dark);background:var(--teal-soft);padding:4px 10px;border-radius:999px}
+.tier-card.featured .tier-badge{background:var(--teal);color:#fff}
+.tier-title{font-family:var(--serif);font-size:18px;font-weight:900;letter-spacing:-.01em;margin:10px 0 2px;line-height:1.32;word-break:keep-all}
+.tier-sub{margin:0 0 12px;font-size:12px;color:var(--muted);word-break:keep-all}
+.tier-price-row{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.tier-price{font-family:var(--serif);font-size:28px;font-weight:900;letter-spacing:-.01em;color:var(--teal-dark);line-height:1.1;font-variant-numeric:tabular-nums}
+.tier-per{font-size:12px;font-weight:700;color:var(--muted)}
+.tier-orig{margin-top:3px;font-size:12.5px;color:var(--faint);text-decoration:line-through}
+.tier-early{display:inline-block;align-self:flex-start;margin-top:7px;font-size:11.5px;font-weight:800;color:var(--coral-dark);background:var(--coral-soft);padding:3px 9px;border-radius:999px}
+.tier-feat{list-style:none;margin:12px 0 14px;padding:0;display:grid;gap:6px}
+.tier-feat li{position:relative;padding-left:17px;font-size:12.5px;line-height:1.5;word-break:keep-all}
+.tier-feat li::before{content:"✓";position:absolute;left:0;top:0;color:var(--teal);font-weight:800}
+.tier-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:12px;border-top:1px dashed var(--line)}
+.tier-stat{background:var(--card);border:1px solid var(--line-soft);border-radius:12px;padding:8px 9px;min-width:0}
+.tier-stat b{display:block;font-family:var(--serif);font-size:16px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.25}
+.tier-stat span{display:block;font-size:10.5px;color:var(--muted);line-height:1.35}
+.tier-daily{margin:10px 0 0;font-size:11.5px;color:var(--faint);text-align:center}
+
+/* mix table */
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:4px}
+.calc-table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:620px}
+.calc-table th{font-size:11.5px;font-weight:800;color:var(--muted);text-align:right;padding:8px 9px;border-bottom:1.5px solid var(--line);white-space:nowrap}
+.calc-table th:first-child,.calc-table td:first-child{text-align:left}
+.calc-table td{padding:10px 9px;border-bottom:1px dashed var(--line-soft);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.calc-table td:first-child{font-weight:700}
+.calc-table tfoot td{font-weight:800;color:var(--teal-dark);border-top:1.5px solid var(--line);border-bottom:0}
+.solo-wrap{margin-top:14px;padding:14px;border-radius:16px;background:var(--cream);border:1px solid var(--line-soft)}
+.solo-label{display:block;font-size:12px;font-weight:800;color:var(--muted);margin-bottom:8px;word-break:keep-all}
+.solo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.solo-item{background:var(--card);border:1px solid var(--line-soft);border-radius:12px;padding:10px 11px;font-size:12.5px;font-weight:700;line-height:1.45;word-break:keep-all}
+
+/* bundle box */
+.bundle-box{margin-top:4px;border-radius:20px;padding:20px;background:linear-gradient(180deg,#FFF9F1,#F9F2E7);border:1.5px dashed #E2C9A8}
+.bundle-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bundle-badge{font-size:11.5px;font-weight:800;color:#fff;background:var(--coral);padding:4px 10px;border-radius:999px}
+.bundle-name{font-family:var(--serif);font-size:19px;font-weight:900;letter-spacing:-.01em;margin:0;word-break:keep-all}
+.bundle-parts{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.bundle-part{font-size:12px;font-weight:700;color:var(--teal-dark);background:var(--teal-soft);border-radius:999px;padding:5px 10px;word-break:keep-all}
+.bundle-price-row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:14px}
+.bundle-sum{font-size:13.5px;color:var(--faint);text-decoration:line-through}
+.bundle-price{font-family:var(--serif);font-size:34px;font-weight:900;color:var(--teal-dark);line-height:1;font-variant-numeric:tabular-nums}
+.bundle-save{font-size:12px;font-weight:800;color:var(--coral-dark);background:var(--coral-soft);padding:4px 9px;border-radius:999px}
+.bundle-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.bundle-stat{background:var(--card);border:1px solid var(--line-soft);border-radius:12px;padding:10px 11px;min-width:0}
+.bundle-stat b{display:block;font-family:var(--serif);font-size:16px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.25;word-break:keep-all}
+.bundle-stat span{display:block;font-size:10.5px;color:var(--muted);line-height:1.35}
+
+/* promo list */
+.fc-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.fc-item{display:flex;gap:10px;align-items:flex-start;padding:13px 14px;background:var(--cream);border:1px solid var(--line-soft);border-radius:14px}
+.fc-body{flex:1 1 auto;min-width:0}
+.fc-badge{display:inline-block;font-size:11.5px;font-weight:800;color:var(--teal-dark);background:var(--teal-soft);padding:3px 9px;border-radius:999px;margin-bottom:5px}
+.fc-text{display:block;font-size:14.5px;font-weight:700;line-height:1.62;word-break:keep-all}
+.st-tip{display:block;margin-top:8px;font-size:12.5px;color:var(--muted);line-height:1.55;word-break:keep-all}
+.st-tip::before{content:"💡 "}
+.hook-copy{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--teal-dark);border-radius:10px;padding:6px 10px;font-size:12px;font-weight:700;transition:.15s;white-space:nowrap}
+.hook-copy:hover{border-color:var(--teal);background:var(--teal-soft)}
+
+/* diag */
+.diag-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.diag-list li{display:flex;gap:10px;align-items:flex-start;padding:11px 13px;background:var(--cream);border:1px solid var(--line-soft);border-radius:14px;font-size:14px;line-height:1.62;word-break:keep-all}
+.diag-list li::before{content:"✓";flex:0 0 auto;width:21px;height:21px;border-radius:50%;background:var(--teal-soft);color:var(--teal);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.diag-list li.warn{background:var(--coral-soft);border-color:#F6D7C8}
+.diag-list li.warn::before{content:"!";background:#F9D3C1;color:var(--coral-dark)}
+
+/* checklist */
+.check-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ck-item{display:flex;align-items:flex-start;gap:11px;padding:11px 13px;background:var(--cream);border:1px solid var(--line-soft);border-radius:14px;font-size:14.5px;line-height:1.55;word-break:keep-all;cursor:pointer;transition:.15s}
+.ck-item:hover{border-color:#BFDAD5}
+.ck-item input{flex:0 0 auto;width:20px;height:20px;margin:2px 0 0;accent-color:var(--teal);cursor:pointer}
+.ck-item.done{background:var(--teal-soft);border-color:#BFDAD5;color:var(--teal-dark)}
+.ck-item.done .ck-text{text-decoration:line-through;opacity:.8}
+.ck-text{flex:1}
+
+.credit-box{margin-top:16px;text-align:center;padding:14px 16px;border-radius:16px;background:linear-gradient(180deg,#FFF9F1,#FBF3E7);border:1px solid var(--line-soft)}
+.credit-brand{font-family:var(--serif);font-weight:900;color:var(--teal);font-size:14px}
+.credit-pro{margin:4px 0 0;font-size:12.5px;color:var(--coral-dark);font-weight:700}
+
+/* ── cross link ── */
+.cross{margin-top:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cross-card{display:flex;flex-direction:column;gap:4px;background:var(--card);border:1.5px dashed #BFDAD5;border-radius:20px;padding:18px 20px;text-decoration:none;color:var(--ink);box-shadow:0 8px 22px rgba(59,42,30,.05);transition:.15s}
+.cross-card:hover{border-style:solid;border-color:var(--teal);transform:translateY(-1px)}
+.cross-badge{align-self:flex-start;font-size:11.5px;font-weight:700;color:var(--teal);background:var(--teal-soft);padding:3px 9px;border-radius:999px}
+.cross-title{font-family:var(--serif);font-size:17px;font-weight:900;color:var(--teal-dark);letter-spacing:-.01em;line-height:1.35;word-break:keep-all}
+.cross-sub{font-size:12.5px;color:var(--muted);word-break:keep-all}
+
+/* ── pro banner ── */
+.pro{margin-top:22px;border-radius:26px;padding:26px 26px 28px;background:radial-gradient(500px 240px at 100% 0%, rgba(232,102,60,.32), transparent 65%),linear-gradient(135deg,#125C53,#17786B 55%,#1E8A7B);color:#FDF6EA;box-shadow:0 18px 44px rgba(15,92,82,.28);position:relative;overflow:hidden}
+.pro-badge{display:inline-block;background:var(--coral);color:#fff;font-size:12px;font-weight:800;padding:5px 11px;border-radius:999px;letter-spacing:.02em}
+.pro h2{font-family:var(--serif);font-size:26px;margin:12px 0 4px;font-weight:900;letter-spacing:-.01em;word-break:keep-all}
+.pro-lead{margin:0;font-size:14px;color:rgba(253,246,234,.82);max-width:600px;word-break:keep-all}
+.price-row{display:flex;align-items:baseline;gap:10px;margin:16px 0 12px;flex-wrap:wrap}
+.price-reg{font-size:14px;color:rgba(253,246,234,.65);text-decoration:line-through}
+.price-now{font-family:var(--serif);font-size:40px;font-weight:900;color:#FFE0B8;line-height:1}
+.price-note{font-size:12.5px;font-weight:700;background:rgba(255,224,184,.16);color:#FFE0B8;padding:4px 9px;border-radius:999px}
+.pro-list{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:8px}
+.pro-list li{display:flex;gap:9px;align-items:flex-start;font-size:14px;color:#FBF3E6;line-height:1.5;word-break:keep-all}
+.pro-list li::before{content:"✓";flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:rgba(255,224,184,.22);color:#FFE0B8;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.btn-pro{border:0;background:#FFF4E2;color:var(--teal-dark);font-weight:800;font-size:15px;border-radius:14px;padding:13px 22px;box-shadow:0 10px 22px rgba(0,0,0,.16);transition:.15s}
+.btn-pro:hover{background:#fff;transform:translateY(-1px)}
+.pro-link{display:inline-block;margin-left:14px;font-size:13px;font-weight:700;color:#FFE0B8;text-decoration:underline;text-underline-offset:3px}
+.pro-link:hover{color:#fff}
+
+/* ── footer ── */
+footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:center;color:var(--muted);font-size:12.5px}
+.foot-credit{font-family:var(--serif);font-weight:900;font-size:14px;color:var(--teal)}
+.foot-line{margin-top:4px}
+.foot-tag{margin-top:6px;font-family:var(--serif);font-size:13px;color:var(--ink);font-weight:700}
+
+/* ── toast ── */
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);background:#3B2A1E;color:#FFF6E9;font-size:13.5px;font-weight:700;padding:11px 18px;border-radius:999px;box-shadow:0 12px 28px rgba(59,42,30,.3);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:99;max-width:calc(100vw - 32px);text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.pop{animation:pop .3s ease}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+@media(max-width:860px){
+  .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fld.span2{grid-column:span 2}
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cross{grid-template-columns:1fr}
+  .tier-grid{grid-template-columns:1fr}
+  .bundle-stats{grid-template-columns:1fr}
+  .solo-grid{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .wrap{padding:0 14px}
+  .topbar{padding:14px 16px}
+  .brand-text span{display:none}
+  .hero{padding:14px 0 12px}
+  .hero .lead{font-size:15px}
+  .panel{padding:16px}
+  .form-grid{grid-template-columns:1fr;gap:14px}
+  .fld.span2{grid-column:auto}
+  .btn-primary{width:100%}
+  .calc-row{gap:10px}
+  .card{padding:17px}
+  .result-head h2{font-size:24px}
+  .hero-card{padding:22px 18px 20px;border-radius:22px}
+  .kpi-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .kpi-value{font-size:22px}
+  .fc-item{flex-wrap:wrap}
+  .fc-item .hook-copy{margin-left:0}
+  .pro{padding:22px 18px 24px;border-radius:22px}
+  .pro h2{font-size:22px}
+  .price-now{font-size:34px}
+  .pro-link{display:block;margin:12px 0 0}
+  .credit-box{padding:12px 12px}
+  .bundle-price{font-size:30px}
+}
+
+/* ── webtool 7 additions: weekly content calendar ── */
+.day-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:4px}
+.day-card{display:flex;flex-direction:column;gap:6px;background:var(--cream);border:1.5px solid var(--line-soft);border-radius:16px;padding:12px 13px;min-width:0}
+.day-card.rest{background:transparent;border-style:dashed;color:var(--faint);justify-content:center;align-items:center;text-align:center;min-height:150px}
+.day-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.day-name{font-family:var(--serif);font-weight:900;font-size:15px;letter-spacing:-.01em}
+.day-time{font-size:11px;font-weight:800;color:var(--teal-dark);background:var(--teal-soft);padding:2px 8px;border-radius:999px;white-space:nowrap}
+.day-pillar{align-self:flex-start;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--teal-soft);color:var(--teal-dark);word-break:keep-all}
+.day-pillar.p1{background:var(--coral-soft);color:var(--coral-dark)}
+.day-pillar.p2{background:#F6EFD8;color:#8A6A1F}
+.day-idea{font-size:13px;font-weight:700;line-height:1.48;word-break:keep-all}
+.day-hook{font-size:11.5px;color:var(--muted);line-height:1.48;word-break:keep-all}
+.day-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:6px;padding-top:8px;border-top:1px dashed var(--line);flex-wrap:wrap}
+.day-mins{font-size:10.5px;color:var(--faint);font-weight:700}
+.day-copy{border:1px solid var(--line);background:var(--card);color:var(--teal-dark);border-radius:8px;padding:4px 9px;font-size:11px;font-weight:700;transition:.15s}
+.day-copy:hover{border-color:var(--teal);background:var(--teal-soft)}
+.day-rest-title{font-family:var(--serif);font-size:14px;font-weight:900;color:var(--muted)}
+.day-rest-sub{font-size:11.5px;color:var(--faint);line-height:1.45;word-break:keep-all}
+
+.rep-list{display:grid;gap:8px}
+.rep-row{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;background:var(--cream);border:1px solid var(--line-soft);border-radius:14px}
+.rep-num{flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.rep-main{flex:1 1 auto;min-width:0}
+.rep-name{display:block;font-size:14px;font-weight:700;line-height:1.45;word-break:keep-all}
+.rep-desc{display:block;font-size:12px;color:var(--muted);line-height:1.5;word-break:keep-all;margin-top:2px}
+.rep-time{flex:0 0 auto;font-size:12px;font-weight:800;color:var(--teal-dark);background:var(--teal-soft);padding:3px 9px;border-radius:999px;white-space:nowrap}
+.rep-note{margin:0 0 10px;font-size:12.5px;color:var(--muted);word-break:keep-all}
+
+.week-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.week-card{background:var(--cream);border:1.5px solid var(--line-soft);border-radius:18px;padding:15px 16px;min-width:0}
+.week-badge{display:inline-block;font-size:11.5px;font-weight:800;color:var(--teal-dark);background:var(--teal-soft);padding:3px 9px;border-radius:999px}
+.week-title{font-family:var(--serif);font-size:17px;font-weight:900;margin:8px 0 3px;letter-spacing:-.01em;word-break:keep-all}
+.week-focus{font-size:12.5px;color:var(--muted);margin:0;line-height:1.55;word-break:keep-all}
+.week-stats{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.week-stat{font-size:11px;font-weight:700;background:var(--card);border:1px solid var(--line-soft);border-radius:999px;padding:3px 9px;word-break:keep-all}
+@media(max-width:860px){
+  .week-grid{grid-template-columns:1fr}
+  .day-grid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+}
+@media(max-width:640px){
+  .day-grid{grid-template-columns:1fr}
+  .day-card.rest{min-height:0}
+}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#17786B"/><circle cx="20" cy="20" r="11" fill="#FFE3BD"/><circle cx="20" cy="20" r="5" fill="#E8663C"/></svg>
+    <div class="brand-text">
+      <strong data-i18n="brandName">보들이 AI 실험실</strong>
+      <span data-i18n="topTag">0원부터 시작하는 보들이의 AI 실험실</span>
+    </div>
+    <span class="brand-chip" data-i18n="brandChip">무료 웹툴 7호</span>
+  </div>
+  <div class="top-right">
+    <a class="tool-link" href="index.html" data-i18n="tool1Link">웹툴 1호 · 후킹 문구</a>
+    <a class="tool-link" href="webtool2.html" data-i18n="tool2Link">웹툴 2호 · 손익분기</a>
+    <a class="tool-link" href="webtool3.html" data-i18n="tool3Link">웹툴 3호 · 쇼츠 대본</a>
+    <a class="tool-link" href="webtool4.html" data-i18n="tool4Link">웹툴 4호 · 상세 카피</a>
+    <a class="tool-link" href="webtool5.html" data-i18n="tool5Link">웹툴 5호 · CTA 유입</a>
+    <a class="tool-link" href="webtool6.html" data-i18n="tool6Link">웹툴 6호 · 가격 사다리 →</a>
+    <div class="lang-toggle" role="group" aria-label="Language / 언어">
+      <button type="button" class="lang-btn active" data-lang="ko">한국어</button>
+      <button type="button" class="lang-btn" data-lang="en">EN</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow" data-i18n="heroEyebrow">● 0원 · 가입 없이 바로 쓰는 무료 웹툴</span>
+    <h1 data-i18n="heroTitle">1인 부업 <em>주간 콘텐츠 캘린더</em><br>발행 루틴 · 재가공 기획기</h1>
+    <p class="lead" data-i18n="heroLead">주제와 주당 발행 횟수, 글당 작업 시간만 넣으면 — 요일별 발행 캘린더, 콘텐츠 기둥 3개, 원본 1개를 5개 산출물로 바꾸는 재가공 맵, 4주 발행 계획, 발행 루틴 체크리스트, 캘린더 마크다운까지 한 번에 나와요. 스레드 · 인스타그램 · 티스토리 블로그 · 유튜브 쇼츠 어디든 그대로 쓸 수 있어요.</p>
+    <div class="hero-stats">
+      <span class="stat" data-i18n="stat1">요일별 발행 캘린더 자동 배치</span>
+      <span class="stat" data-i18n="stat2">콘텐츠 기둥 3개 비중 설계</span>
+      <span class="stat" data-i18n="stat3">원본 1개 → 재가공 5개 맵</span>
+      <span class="stat" data-i18n="stat4">4주 계획 · 캘린더 마크다운 복사</span>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="calcTitle">
+    <h2 id="calcTitle" class="sr-only" data-i18n="calcTitle">입력</h2>
+    <div>
+      <span class="mini-label" data-i18n="presetLabel">예시 주제로 빠르게 채우기</span>
+      <div class="chips" id="presetChips" role="group" aria-label="Presets"></div>
+      <p class="platform-tip" id="presetTip"></p>
+    </div>
+
+    <div class="form-grid">
+      <div class="fld span2">
+        <label class="field-label" for="topic" data-i18n="fTopic">계정 · 브랜드 주제 (선택)</label>
+        <input id="topic" type="text" maxlength="60" autocomplete="off" placeholder="예: 보들이 AI 실험실 · 1인 부업">
+        <p class="hint" data-i18n="hTopic">캘린더의 주제 아이디어와 첫 줄 후킹에 그대로 들어가요</p>
+      </div>
+      <div class="fld">
+        <label class="field-label" for="perWeek" data-i18n="fPerWeek">주당 발행 횟수 (회)</label>
+        <input id="perWeek" type="number" min="1" max="7" step="1" inputmode="numeric" autocomplete="off">
+        <p class="hint" data-i18n="hPerWeek">1~7회 — 월~일 중 활동일이 자동으로 정해져요</p>
+      </div>
+      <div class="fld">
+        <label class="field-label" for="mins" data-i18n="fMins">글 1개 작업 시간 (분)</label>
+        <input id="mins" type="number" min="5" max="240" step="5" inputmode="numeric" autocomplete="off">
+        <p class="hint" data-i18n="hMins">원본 글 하나를 쓰는 데 걸리는 평균 시간</p>
+      </div>
+      <div class="fld">
+        <label class="field-label" for="hours" data-i18n="fHours">하루 쓸 수 있는 시간 (분)</label>
+        <input id="hours" type="number" min="10" max="720" step="10" inputmode="numeric" autocomplete="off">
+        <p class="hint" data-i18n="hHours">콘텐츠에 쓸 수 있는 하루 작업 시간</p>
+      </div>
+    </div>
+
+    <div class="opt-row">
+      <span class="mini-label" data-i18n="platformLabel">주 플랫폼 (원본 글을 올리는 곳)</span>
+      <div class="chips" id="platformChips" role="group" aria-label="Platform"></div>
+    </div>
+
+    <div class="opt-row">
+      <span class="mini-label" data-i18n="mixLabel">콘텐츠 기둥 믹스 (노하우 · 경험·증거 · 판매·연결)</span>
+      <div class="chips" id="mixChips" role="group" aria-label="Pillar mix"></div>
+    </div>
+
+    <div class="calc-row">
+      <button type="button" id="genBtn" class="btn-primary" data-i18n="genBtn">주간 캘린더 만들기 →</button>
+      <span class="calc-note" data-i18n="genNote">숫자를 바꾸면 캘린더도 바로 바뀌어요</span>
+    </div>
+  </section>
+
+  <section class="results" id="results">
+    <div class="result-head">
+      <div>
+        <span class="time-pill" id="genTime"></span>
+        <h2 data-i18n="resultsTitle">주간 콘텐츠 캘린더 · 재가공 · 4주 계획</h2>
+      </div>
+      <div class="head-actions">
+        <button type="button" class="btn-ghost" id="shareBtn" data-i18n="shareBtn">공유</button>
+        <button type="button" class="btn-teal" id="copyAllBtn" data-i18n="copyAllBtn">전체 복사</button>
+      </div>
+    </div>
+
+    <article class="hero-card" id="heroCard">
+      <div class="hc-top">
+        <span class="hc-label" data-i18n="heroLabel">이번 주 발행 캘린더 한눈에 보기</span>
+        <span class="hc-badge" id="heroBadge"></span>
+      </div>
+      <div class="hc-hook" id="heroValue">—</div>
+      <p class="hc-formula" id="heroFormula"></p>
+      <p class="hc-comment" id="heroComment"></p>
+    </article>
+
+    <div class="kpi-grid">
+      <article class="card kpi">
+        <span class="kpi-label" data-i18n="kpiPostsLabel">주간 발행</span>
+        <div class="kpi-value" id="kpiPosts">—</div>
+        <p class="kpi-sub" id="kpiPostsSub"></p>
+      </article>
+      <article class="card kpi">
+        <span class="kpi-label" data-i18n="kpiMinsLabel">글 1개 작업 시간</span>
+        <div class="kpi-value" id="kpiMins">—</div>
+        <p class="kpi-sub" id="kpiMinsSub"></p>
+      </article>
+      <article class="card kpi">
+        <span class="kpi-label" data-i18n="kpiOutputsLabel">주간 총 산출물</span>
+        <div class="kpi-value" id="kpiOutputs">—</div>
+        <p class="kpi-sub" id="kpiOutputsSub"></p>
+      </article>
+      <article class="card kpi">
+        <span class="kpi-label" data-i18n="kpiLoadLabel">하루 집중 부하</span>
+        <div class="kpi-value" id="kpiLoad">—</div>
+        <p class="kpi-sub" id="kpiLoadSub"></p>
+      </article>
+    </div>
+
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <h3 data-i18n="calHeading">주간 발행 캘린더 (월 → 일)</h3>
+          <p class="card-sub" data-i18n="calSub">활동일은 발행 횟수에 맞춰 자동 배치돼요 — 요일 카드마다 주제 · 첫 줄 후킹 · 시간대가 들어 있어요</p>
+        </div>
+        <div class="head-actions">
+          <span class="count-pill" id="calCount"></span>
+          <button type="button" class="btn-ghost" id="copyMdBtn" data-i18n="copyMdBtn">캘린더 마크다운 복사</button>
+        </div>
+      </div>
+      <div class="day-grid" id="dayGrid"></div>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <h3 data-i18n="pillarHeading">콘텐츠 기둥 3개</h3>
+          <p class="card-sub" data-i18n="pillarSub">같은 주제라도 세 기둥을 번갈아 쓰면 지루하지 않고 신뢰가 쌓여요</p>
+        </div>
+        <span class="count-pill" id="pillarCount"></span>
+      </div>
+      <div class="tier-grid" id="pillarGrid"></div>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <h3 data-i18n="repHeading">재가공 맵 · 원본 1개 → 산출물 5개</h3>
+          <p class="card-sub" data-i18n="repSub">원본 글 하나를 쓰면 아래 순서대로 4개를 더 뽑아 주간 산출물로 써요</p>
+        </div>
+        <span class="count-pill" id="repCount"></span>
+      </div>
+      <p class="rep-note" id="repNote"></p>
+      <div class="rep-list" id="repList"></div>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <h3 data-i18n="weeksHeading">4주 발행 계획</h3>
+          <p class="card-sub" data-i18n="weeksSub">한 달 동안 같은 주제를 네 가지 각도로 나눠 발행해요</p>
+        </div>
+        <span class="count-pill" id="weekCount"></span>
+      </div>
+      <div class="week-grid" id="weekGrid"></div>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <h3 data-i18n="diagHeading">발행 루틴 진단</h3>
+          <p class="card-sub" data-i18n="diagSub">숫자가 말해 주는 지금 발행 계획의 강점과 고칠 점</p>
+        </div>
+      </div>
+      <ul class="diag-list" id="diagList"></ul>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <h3 data-i18n="checkHeading">이번 주 발행 루틴 체크리스트</h3>
+          <p class="card-sub" data-i18n="checkSub">일주일 동안 하나씩 눌러 확인하세요 — 다 채우면 이번 주는 끝!</p>
+        </div>
+        <span class="count-pill" id="checkCount"></span>
+      </div>
+      <ul class="check-list" id="checkList"></ul>
+    </article>
+
+    <div class="credit-box">
+      <div class="credit-brand" data-i18n="resultsCreditLabel">Powered by 보들이 AI 실험실 (@bodeuri_ailab-w8h)</div>
+      <p class="credit-pro" data-i18n="resultsCreditPro">입문 패키지 4,900원 런칭 특가 (정가 9,900원) · 무료 웹툴 7종 · 실전 프롬프트 30종 · 노션 발행 보드</p>
+    </div>
+  </section>
+
+  <section class="cross" aria-label="다른 무료 웹툴">
+    <a class="cross-card" href="index.html">
+      <span class="cross-badge" data-i18n="cross1Badge">무료 웹툴 1호</span>
+      <span class="cross-title" data-i18n="cross1Title">10초 후킹 제목 · 홍보문구 생성기 →</span>
+      <span class="cross-sub" data-i18n="cross1Sub">키워드 하나로 후킹 제목 10선 · 스레드 홍보글 3종 · 상세 첫 줄 카피 3종</span>
+    </a>
+    <a class="cross-card" href="webtool2.html">
+      <span class="cross-badge" data-i18n="cross2Badge">무료 웹툴 2호</span>
+      <span class="cross-title" data-i18n="cross2Title">1인 부업 시급 · 손익분기 계산기 →</span>
+      <span class="cross-sub" data-i18n="cross2Sub">매출·시간·비용만 넣으면 실질 시급, 손익분기 판매량, 목표까지 필요한 개수와 시간이 바로 나와요</span>
+    </a>
+    <a class="cross-card" href="webtool3.html">
+      <span class="cross-badge" data-i18n="cross3Badge">무료 웹툴 3호</span>
+      <span class="cross-title" data-i18n="cross3Title">유튜브 쇼츠·릴스 3초 후킹 대본 · 체크리스트 →</span>
+      <span class="cross-sub" data-i18n="cross3Sub">키워드 하나로 3초 후킹 문장 10선, 타임코드 대본, 촬영 전 체크리스트, 제목·해시태그까지 바로 뽑아요</span>
+    </a>
+    <a class="cross-card" href="webtool4.html">
+      <span class="cross-badge" data-i18n="cross4Badge">무료 웹툴 4호</span>
+      <span class="cross-title" data-i18n="cross4Title">크몽·디지털 상품 상세페이지 설득 카피 · FAQ · 키워드 →</span>
+      <span class="cross-sub" data-i18n="cross4Sub">상품명 하나로 헤드라인 카피 10선, 7단계 설득 카피, FAQ 10문항, 서비스 제목 5선, 키워드 20개·해시태그 10개까지 바로 뽑아요</span>
+    </a>
+    <a class="cross-card" href="webtool5.html">
+      <span class="cross-badge" data-i18n="cross5Badge">무료 웹툴 5호</span>
+      <span class="cross-title" data-i18n="cross5Title">스레드·인스타 1인 부업 CTA · 첫 댓글 유입 문구 →</span>
+      <span class="cross-sub" data-i18n="cross5Sub">계정 주제 하나로 CTA 12선, 첫 댓글 유입 문구 5종, DM 답장 스크립트 3종, 프로필 문구 5선, 해시태그 10개까지 바로 뽑아요</span>
+    </a>
+    <a class="cross-card" href="webtool6.html">
+      <span class="cross-badge" data-i18n="cross6Badge">무료 웹툴 6호</span>
+      <span class="cross-title" data-i18n="cross6Title">디지털 상품 3단 가격 사다리 · 번들 · 프로모션 설계기 →</span>
+      <span class="cross-sub" data-i18n="cross6Sub">상품명과 3단 정가, 목표 월 수익만 넣으면 가격 사다리, 3종 번들, 필요 판매량, 프로모션 5종, 가격표 HTML·마크다운까지 바로 나와요</span>
+    </a>
+  </section>
+
+  <section class="pro" id="pro" aria-labelledby="proTitle">
+    <span class="pro-badge" data-i18n="proBadge">입문 패키지 · 런칭 특가</span>
+    <h2 id="proTitle" data-i18n="proTitle">캘린더까지 짰다면, 이제 매주 반복할 루틴만 남았어요</h2>
+    <p class="pro-lead" data-i18n="proLead">무료 웹툴 7종의 모든 기능에 더해, 바로 쓸 수 있는 프롬프트와 노션 발행 보드를 4,900원에 한 번에 드려요.</p>
+    <div class="price-row">
+      <span class="price-reg" data-i18n="proReg">정가 9,900원</span>
+      <span class="price-now" data-i18n="proNow">4,900원</span>
+      <span class="price-note" data-i18n="proNowNote">런칭 특가</span>
+    </div>
+    <ul class="pro-list" id="proList"></ul>
+    <button type="button" class="btn-pro" id="proBtn" data-i18n="proBtn">입문 패키지 알아보기</button>
+    <a class="pro-link" href="pro.html" data-i18n="proLink">PRO 웹툴 미리보기 →</a>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot-credit" data-i18n="footerCredit">Powered by 보들이 AI 실험실 (@bodeuri_ailab-w8h)</div>
+  <div class="foot-line" data-i18n="footerLine">0원부터 시작하는 보들이의 AI 실험실 · 무료 웹툴 7호</div>
+  <div class="foot-tag" data-i18n="footerTag">천천히, 오래 같이 가요.</div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="text-align:center;padding:20px">이 웹툴은 자바스크립트가 필요해요. 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+
+<script>
+(function(){
+  'use strict';
+
+  // 판매 링크가 확정되면 여기에 크몽/검로드 URL을 넣어 주세요. 비어 있으면 안내 토스트만 보여요.
+  var PRO_URL = '';
+  var TYPES = ['hustle', 'essay', 'notion', 'affiliate'];
+  var PLATFORM_KEYS = ['threads', 'insta', 'blog', 'shorts'];
+  var MIX_KEYS = ['balanced', 'expert', 'promo'];
+  var MIXES = { balanced: [50, 30, 20], expert: [60, 25, 15], promo: [35, 25, 40] };
+  var NUM_KEYS = ['perWeek', 'mins', 'hours'];
+  var DAYSETS = { 1: [2], 2: [1, 3], 3: [0, 2, 4], 4: [0, 1, 3, 4], 5: [0, 1, 2, 3, 4], 6: [0, 1, 2, 3, 4, 5], 7: [0, 1, 2, 3, 4, 5, 6] };
+  var REP_FACTORS = [1, 0.3, 0.3, 0.4, 0.2];
+
+  var PRESETS = {
+    hustle:    { topic: '보들이 AI 실험실 · 1인 부업', perWeek: 5, mins: 25, hours: 60, mix: 'balanced', platform: 'threads' },
+    essay:     { topic: '위로 에세이 · 마음의 문장', perWeek: 4, mins: 20, hours: 50, mix: 'balanced', platform: 'insta' },
+    notion:    { topic: '1인 부업 노션 자동화 템플릿', perWeek: 5, mins: 30, hours: 75, mix: 'expert', platform: 'blog' },
+    affiliate: { topic: '쿠팡 파트너스 생활 절약 리뷰', perWeek: 6, mins: 25, hours: 75, mix: 'promo', platform: 'threads' }
+  };
+
+  var DAY_NAMES = {
+    ko: ['월요일', '화요일', '수요일', '목요일', '금요일', '토요일', '일요일'],
+    en: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
+  };
+  var DAY_SHORT = {
+    ko: ['월', '화', '수', '목', '금', '토', '일'],
+    en: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+  };
+
+  var PLATFORMS = {
+    ko: {
+      threads: {
+        name: '스레드', format: '스레드 글 500자 + 첫 답글', slots: ['07:30', '12:30', '21:30'],
+        cta: '마지막 줄에 질문 하나 — "너라면 어떻게 할래?"',
+        repurpose: [
+          { n: '스레드 원본 글', d: '500자 + 첫 답글에 이어 쓰기' },
+          { n: '인스타 카드 1장', d: '핵심 3줄을 이미지 한 장으로' },
+          { n: '티스토리 확장 글', d: '예시·사진을 더해 1,500자로' },
+          { n: '쇼츠 30초 대본', d: '첫 3초 훅 + 3줄 요약' },
+          { n: '다음 글 예고 + 질문', d: '다음 글 티저와 댓글 질문 한 줄' }
+        ]
+      },
+      insta: {
+        name: '인스타그램', format: '카드뉴스 5장 + 캡션 300자', slots: ['11:30', '19:00', '21:00'],
+        cta: '저장 · 팔로우 한 줄 + 첫 댓글에 질문',
+        repurpose: [
+          { n: '인스타 카드뉴스 5장', d: '표지 + 내용 3장 + 마무리 카드, 캡션 300자' },
+          { n: '스레드 3줄 요약', d: '카드뉴스 내용을 글 3줄로' },
+          { n: '티스토리 확장 글', d: '카드뉴스를 글로 풀어 1,500자' },
+          { n: '릴스 30초 대본', d: '카드 순서 그대로 영상 대본' },
+          { n: '스토리 예고 + 질문 스티커', d: '다음 발행 예고와 질문 하나' }
+        ]
+      },
+      blog: {
+        name: '티스토리 블로그', format: '블로그 글 1,500자 + 사진 1장', slots: ['08:00', '13:00', '20:00'],
+        cta: '글 끝에 무료 도구 링크 + 댓글 질문',
+        repurpose: [
+          { n: '블로그 원본 글', d: '1,500자 + 사진 1장, 소제목 3개' },
+          { n: '스레드 요약 3줄', d: '핵심만 3줄 + 원문 링크' },
+          { n: '인스타 카드 1장', d: '핵심 문장 하나를 카드로' },
+          { n: '쇼츠 40초 대본', d: '도입 3초 + 본문 3줄 + CTA' },
+          { n: '다음 글 예고 + 질문', d: '댓글 질문으로 다음 주제 정하기' }
+        ]
+      },
+      shorts: {
+        name: '유튜브 쇼츠', format: '45초 쇼츠 대본 + 자막', slots: ['12:00', '18:00', '21:00'],
+        cta: '고정 댓글에 질문 + 다음 편 예고',
+        repurpose: [
+          { n: '쇼츠 45초 대본', d: '3초 훅 + 본문 3줄 + 자막' },
+          { n: '블로그 대본 확장', d: '대본을 글로 풀어 1,500자' },
+          { n: '스레드 3줄 요약', d: '영상 핵심을 글 3줄로' },
+          { n: '인스타 릴스 재업로드', d: '같은 영상, 다른 캡션·해시태그' },
+          { n: '고정 댓글 질문 + 다음 편 예고', d: '댓글 질문과 다음 편 티저' }
+        ]
+      }
+    },
+    en: {
+      threads: {
+        name: 'Threads', format: 'Threads post (500 chars) + first reply', slots: ['07:30', '12:30', '21:30'],
+        cta: 'End with one question — "What would you do?"',
+        repurpose: [
+          { n: 'Threads original post', d: '500 chars + a follow-up in the first reply' },
+          { n: '1 Instagram card', d: 'Turn the 3 key lines into one image' },
+          { n: 'Tistory long post', d: 'Add examples and a photo, expand to 1,500 chars' },
+          { n: '30-second Shorts script', d: '3-second hook + 3-line summary' },
+          { n: 'Next-post teaser + question', d: 'A teaser and one question for the replies' }
+        ]
+      },
+      insta: {
+        name: 'Instagram', format: '5-card carousel + 300-char caption', slots: ['11:30', '19:00', '21:00'],
+        cta: 'One save-and-follow line + a question in the first comment',
+        repurpose: [
+          { n: 'Instagram 5-card carousel', d: 'Cover + 3 content cards + closing card, 300-char caption' },
+          { n: 'Threads 3-line summary', d: 'Condense the carousel into 3 lines' },
+          { n: 'Tistory long post', d: 'Expand the carousel into 1,500 chars' },
+          { n: '30-second Reels script', d: 'Use the card order as the video script' },
+          { n: 'Story teaser + question sticker', d: 'A teaser for the next post and one question' }
+        ]
+      },
+      blog: {
+        name: 'Tistory blog', format: '1,500-char blog post + 1 photo', slots: ['08:00', '13:00', '20:00'],
+        cta: 'Free tool link at the end + a question for comments',
+        repurpose: [
+          { n: 'Original blog post', d: '1,500 chars + 1 photo, 3 subheadings' },
+          { n: 'Threads 3-line summary', d: 'Key points in 3 lines + link to the post' },
+          { n: '1 Instagram card', d: 'One key sentence as a card' },
+          { n: '40-second Shorts script', d: '3-second intro + 3 body lines + CTA' },
+          { n: 'Next-post teaser + question', d: 'Pick next week\'s topic from comments' }
+        ]
+      },
+      shorts: {
+        name: 'YouTube Shorts', format: '45-second Shorts script + subtitles', slots: ['12:00', '18:00', '21:00'],
+        cta: 'Pinned comment question + next-episode teaser',
+        repurpose: [
+          { n: '45-second Shorts script', d: '3-second hook + 3 body lines + subtitles' },
+          { n: 'Blog script expansion', d: 'Expand the script into a 1,500-char post' },
+          { n: 'Threads 3-line summary', d: 'Video key points in 3 lines' },
+          { n: 'Instagram Reels repost', d: 'Same video, new caption and hashtags' },
+          { n: 'Pinned question + next teaser', d: 'A question in the pinned comment and next teaser' }
+        ]
+      }
+    }
+  };
+
+  var PILLARS = {
+    ko: {
+      hustle: [
+        { name: '노하우 · 따라 하기', desc: '초보가 오늘 바로 따라 할 수 있는 순서와 방법' },
+        { name: '실험 일지 · 증거', desc: '직접 해 본 기록과 숫자로 보여 주는 변화' },
+        { name: '도구 · 상품 연결', desc: '무료 웹툴과 노션 템플릿으로 자연스럽게 이어 주기' }
+      ],
+      essay: [
+        { name: '위로 문장', desc: '마음을 건드리는 짧은 문장과 이야기' },
+        { name: '읽는 법 · 후기', desc: '한 편을 어떻게 읽었는지, 독자 반응과 후기' },
+        { name: '책 · 판매 연결', desc: '에세이와 세트를 자연스럽게 소개' }
+      ],
+      notion: [
+        { name: '템플릿 활용법', desc: '노션 템플릿을 바로 써먹는 방법과 화면 설명' },
+        { name: '자동화 팁', desc: '반복 업무를 줄여 주는 노션 수식·연동 팁' },
+        { name: '업그레이드 · 연결', desc: '풀 템플릿·멤버십으로 이어지는 혜택 안내' }
+      ],
+      affiliate: [
+        { name: '제품 비교 · 리뷰', desc: '직접 써 본 제품의 장단점과 비교표' },
+        { name: '절약 · 루틴', desc: '생활비를 줄이는 구매 타이밍과 루틴' },
+        { name: '링크 · 쿠폰 연결', desc: '파트너스 링크와 쿠폰을 짧게 안내' }
+      ]
+    },
+    en: {
+      hustle: [
+        { name: 'Know-how · Step by step', desc: 'A sequence a beginner can follow today' },
+        { name: 'Experiment log · Proof', desc: 'Records from actually doing it, with numbers' },
+        { name: 'Tools · Offer link', desc: 'Lead naturally to free tools and Notion templates' }
+      ],
+      essay: [
+        { name: 'Comfort lines', desc: 'Short lines and stories that touch the heart' },
+        { name: 'How to read · Reviews', desc: 'How one piece was read, reader reactions and reviews' },
+        { name: 'Book · Offer link', desc: 'Introduce the essay and sets naturally' }
+      ],
+      notion: [
+        { name: 'Template how-to', desc: 'Ways to use the Notion template right away, with screens' },
+        { name: 'Automation tips', desc: 'Notion formulas and links that cut repetitive work' },
+        { name: 'Upgrade · Offer link', desc: 'Benefits that lead to the full template and membership' }
+      ],
+      affiliate: [
+        { name: 'Compare · Review', desc: 'Pros, cons and a comparison table of products you used' },
+        { name: 'Savings · Routine', desc: 'When to buy and routines that cut living costs' },
+        { name: 'Link · Coupon', desc: 'A short note with the partner link and coupon' }
+      ]
+    }
+  };
+
+  var ANGLES = {
+    ko: [
+      ['{topic} 시작하기 전에 꼭 알아야 할 3가지', '{topic} 초보가 0원으로 따라 하는 순서', '{topic} 오늘 바로 하는 10분 루틴', '{topic} 하면 꼭 나오는 질문 5개 한 번에 정리'],
+      ['{topic} 3주 해 보고 달라진 한 가지', '{topic} 30일 실험 결과를 숫자로 정리', '{topic} 하다가 실패한 이유 3가지와 고친 방법', '{topic} 하면서 제일 많이 들은 말과 제 답'],
+      ['{topic}에 쓸 수 있는 무료 도구 3개 (0원)', '{topic} 처음 하는 분께 먼저 챙겨 드리는 것', '{topic} 한 달 해 본 뒤 남은 것 — 다음 단계 안내', '{topic} 같이 하실 분께 — 이번 주 시작 순서']
+    ],
+    en: [
+      ['3 things to know before you start {topic}', 'How to start {topic} at ₩0 — step by step', 'A 10-minute {topic} routine you can do today', '5 questions everyone asks about {topic}, answered'],
+      ['Three weeks into {topic}: the one thing that changed', 'My 30-day {topic} experiment, in numbers', '3 reasons {topic} failed for me — and the fixes', 'The question I hear most about {topic} (and my answer)'],
+      ['3 free tools for {topic} (₩0)', 'What I give away first to anyone starting {topic}', 'After one month of {topic}: what is left — next step', 'Doing {topic} together? Start in this order this week']
+    ]
+  };
+
+  var HOOKS = {
+    ko: [
+      ['솔직히 {topic}, 이거 모르면 시간만 날려요.', '{topic} 초보는 이 순서대로만 하세요.', '오늘 {topic} 10분만 해 보세요. 결과부터 보여드릴게요.', '{topic} 하면 꼭 나오는 질문 5개, 한 번에 정리했어요.'],
+      ['{topic} 3주 만에 바뀐 건 딱 하나였어요.', '{topic} 30일 해 보니 숫자가 이렇게 나왔어요.', '{topic} 하다가 그만둘 뻔한 날이 있었어요.', '"그거 어떻게 해요?" — {topic}에서 제일 많이 들은 말이에요.'],
+      ['{topic} 하려고 돈 쓰지 마세요. 0원으로 됩니다.', '{topic} 처음 시작하는 분께 먼저 드리는 게 있어요.', '{topic} 한 달 해 보니 남은 건 이거였어요.', '{topic} 같이 하실 분, 이번 주 이 순서로 시작해요.']
+    ],
+    en: [
+      ['Honestly, {topic} is a waste of time if you miss this.', 'Beginners: do {topic} in this order only.', 'Try 10 minutes of {topic} today — I will show the result first.', '5 questions everyone asks about {topic}, answered in one place.'],
+      ['Three weeks into {topic}, only one thing changed everything.', '30 days of {topic} — the numbers came out like this.', 'There was a day I almost quit {topic}.', '"How do you even do that?" — the question I hear most about {topic}.'],
+      ['Don\'t spend money on {topic}. You can do it at ₩0.', 'There is something I give away first to anyone starting {topic}.', 'After a month of {topic}, this is what is left.', 'Joining {topic}? Start in this order this week.']
+    ]
+  };
+
+  var WEEKS = {
+    ko: [
+      { name: '문제 제기', focus: '공감 가는 문제와 첫인사로 시작해요', target: '프로필 방문 늘리기' },
+      { name: '실험과 증거', focus: '숫자와 후기로 믿을 거리를 만들어요', target: '저장 · 댓글 늘리기' },
+      { name: '정리와 노하우', focus: '따라 할 수 있는 순서와 체크리스트를 올려요', target: '저장 1.5배' },
+      { name: '사례와 연결', focus: '결과·소개와 함께 판매·구독 링크를 자연스럽게', target: '링크 클릭 늘리기' }
+    ],
+    en: [
+      { name: 'Name the problem', focus: 'Start with a relatable problem and a first hello', target: 'More profile visits' },
+      { name: 'Experiment & proof', focus: 'Build trust with numbers and reviews', target: 'More saves · comments' },
+      { name: 'Organize the know-how', focus: 'Post steps and checklists people can follow', target: 'Saves ×1.5' },
+      { name: 'Cases & offer', focus: 'Results and intro, with the sales or subscription link naturally', target: 'More link clicks' }
+    ]
+  };
+
+  var CHECKLIST = {
+    ko: [
+      '이번 주 주제를 미리 정하고 요일별로 나눴는가',
+      '원본 글 1개를 먼저 쓰고 재가공은 따로 시간을 잡았는가',
+      '첫 줄 후킹에 숫자·반전·질문 중 하나가 들어갔는가',
+      '글마다 CTA(질문·저장·링크)를 한 줄 넣었는가',
+      '판매·연결 글은 전체의 30%를 넘지 않았는가',
+      '발행 후 30분 안에 댓글·답글을 달았는가',
+      '예약 발행으로 아침·점심·저녁 중 내 시간대에 맞췄는가',
+      '이번 주 글을 한 번 이상 재가공했는가',
+      '반응 좋았던 글의 첫 줄을 기록해 두었는가',
+      '일주일 끝에 발행 수·저장·방문자를 3줄로 기록했는가',
+      '다음 주 아이디어를 3개 이상 메모해 두었는가',
+      '하루 작업 시간을 넘기지 않고 휴식일을 지켰는가'
+    ],
+    en: [
+      'Did you pick this week\'s topics and split them by day in advance?',
+      'Did you write the original post first and set a separate slot for repurposing?',
+      'Does the first line have a number, a twist or a question?',
+      'Does every post have one CTA line (question · save · link)?',
+      'Is the sales or offer pillar kept under 30% of the week?',
+      'Did you reply to comments within 30 minutes of posting?',
+      'Did you schedule it at your morning, lunch or evening slot?',
+      'Did you repurpose at least one post this week?',
+      'Did you write down the first line of your best-performing post?',
+      'At week\'s end, did you log posts, saves and visitors in 3 lines?',
+      'Did you note at least 3 ideas for next week?',
+      'Did you stay within your daily time and keep your rest day?'
+    ]
+  };
+
+  var I18N = {
+    ko: {
+      metaDesc: '주제와 주당 발행 횟수, 글당 작업 시간만 넣으면 — 요일별 발행 캘린더, 콘텐츠 기둥 3개, 원본 1개를 5개 산출물로 바꾸는 재가공 맵, 4주 발행 계획, 발행 루틴 체크리스트, 캘린더 마크다운까지 바로 만들어 주는 무료 웹툴. 보들이 AI 실험실 무료 웹툴 7호.',
+      docTitle: '1인 부업 주간 콘텐츠 캘린더 · 발행 루틴 · 재가공 기획기 | 보들이 AI 실험실 무료 웹툴 7호',
+      brandName: '보들이 AI 실험실',
+      topTag: '0원부터 시작하는 보들이의 AI 실험실',
+      brandChip: '무료 웹툴 7호',
+      tool1Link: '웹툴 1호 · 후킹 문구',
+      tool2Link: '웹툴 2호 · 손익분기',
+      tool3Link: '웹툴 3호 · 쇼츠 대본',
+      tool4Link: '웹툴 4호 · 상세 카피',
+      tool5Link: '웹툴 5호 · CTA 유입',
+      tool6Link: '웹툴 6호 · 가격 사다리 →',
+      heroEyebrow: '● 0원 · 가입 없이 바로 쓰는 무료 웹툴',
+      heroTitle: '1인 부업 <em>주간 콘텐츠 캘린더</em><br>발행 루틴 · 재가공 기획기',
+      heroLead: '주제와 주당 발행 횟수, 글당 작업 시간만 넣으면 — 요일별 발행 캘린더, 콘텐츠 기둥 3개, 원본 1개를 5개 산출물로 바꾸는 재가공 맵, 4주 발행 계획, 발행 루틴 체크리스트, 캘린더 마크다운까지 한 번에 나와요. 스레드 · 인스타그램 · 티스토리 블로그 · 유튜브 쇼츠 어디든 그대로 쓸 수 있어요.',
+      stat1: '요일별 발행 캘린더 자동 배치',
+      stat2: '콘텐츠 기둥 3개 비중 설계',
+      stat3: '원본 1개 → 재가공 5개 맵',
+      stat4: '4주 계획 · 캘린더 마크다운 복사',
+      calcTitle: '입력',
+      presetLabel: '예시 주제로 빠르게 채우기',
+      presetTipDefault: '예시 값이에요 — 주제 유형을 바꾸면 기둥 구성과 캘린더도 바로 다시 만들어져요',
+      presetNames: { hustle: '1인 부업 노하우', essay: '위로 에세이', notion: '노션 템플릿', affiliate: '쿠팡 파트너스 리뷰' },
+      presetTips: {
+        hustle: '1인 부업 노하우 · 보들이 AI 실험실 · 주 5회 · 글당 25분 · 하루 60분 · 스레드 중심 · 균형 믹스',
+        essay: '위로 에세이 · 위로 에세이 · 마음의 문장 · 주 4회 · 글당 20분 · 하루 50분 · 인스타그램 중심 · 균형 믹스',
+        notion: '노션 템플릿 · 1인 부업 노션 자동화 템플릿 · 주 5회 · 글당 30분 · 하루 75분 · 티스토리 블로그 중심 · 전문성 믹스',
+        affiliate: '쿠팡 파트너스 리뷰 · 쿠팡 파트너스 생활 절약 리뷰 · 주 6회 · 글당 25분 · 하루 75분 · 스레드 중심 · 판매 믹스'
+      },
+      fTopic: '계정 · 브랜드 주제 (선택)',
+      hTopic: '캘린더의 주제 아이디어와 첫 줄 후킹에 그대로 들어가요',
+      phTopic: '예: 보들이 AI 실험실 · 1인 부업',
+      fPerWeek: '주당 발행 횟수 (회)',
+      hPerWeek: '1~7회 — 월~일 중 활동일이 자동으로 정해져요',
+      fMins: '글 1개 작업 시간 (분)',
+      hMins: '원본 글 하나를 쓰는 데 걸리는 평균 시간',
+      fHours: '하루 쓸 수 있는 시간 (분)',
+      hHours: '콘텐츠에 쓸 수 있는 하루 작업 시간',
+      platformLabel: '주 플랫폼 (원본 글을 올리는 곳)',
+      mixLabel: '콘텐츠 기둥 믹스 (노하우 · 경험·증거 · 판매·연결)',
+      mixNames: { balanced: '균형 50 · 30 · 20', expert: '전문성 60 · 25 · 15', promo: '판매 35 · 25 · 40' },
+      mixSubs: {
+        balanced: '노하우 절반 + 경험·증거 30% + 판매·연결 20% — 처음 시작할 때 기본',
+        expert: '노하우를 더 두껍게 — 신뢰를 먼저 쌓고 싶을 때',
+        promo: '판매·연결 글을 늘린 비중 — 상품이 이미 있고 지금 팔고 싶을 때'
+      },
+      genBtn: '주간 캘린더 만들기 →',
+      genNote: '숫자를 바꾸면 캘린더도 바로 바뀌어요',
+      resultsTitle: '주간 콘텐츠 캘린더 · 재가공 · 4주 계획',
+      shareBtn: '공유',
+      copyAllBtn: '전체 복사',
+      timeTpl: '실제 {t}초 만에 계산',
+      heroLabel: '이번 주 발행 캘린더 한눈에 보기',
+      heroBadgeTpl: '{mix} · {platform}',
+      heroValueTpl: '주 {posts}회 · 글당 {mins}분 · 하루 {load}분',
+      heroFormulaTpl: '주간 총 {total}분 (원본 {origin}분 + 재가공 {rep}분) · 활동일 {active}일 · 휴식일 {rest}일 · 4주 {monthly}회 발행',
+      heroCommentTpl: '하루 가능 시간 {hours}분 중 {load}분만 쓰면 주 {posts}회를 지킬 수 있어요. 원본 {posts}개로 산출물 {outputs}개를 뽑아요.',
+      kpiPostsLabel: '주간 발행',
+      kpiPostsValTpl: '주 {n}회',
+      kpiPostsSubTpl: '한 달 {n}회 · 4주 기준',
+      kpiMinsLabel: '글 1개 작업 시간',
+      kpiMinsValTpl: '{n}분',
+      kpiMinsSub: '원본 글 초안 기준 · 재가공은 별도',
+      kpiOutputsLabel: '주간 총 산출물',
+      kpiOutputsValTpl: '{n}개',
+      kpiOutputsSubTpl: '원본 {posts}개 + 재가공 {rep}개',
+      kpiLoadLabel: '하루 집중 부하',
+      kpiLoadValTpl: '{n}분',
+      kpiLoadSubTpl: '하루 가능 {hours}분 · 활동일 {active}일 · 휴식일 {rest}일',
+      calHeading: '주간 발행 캘린더 (월 → 일)',
+      calSub: '활동일은 발행 횟수에 맞춰 자동 배치돼요 — 요일 카드마다 주제 · 첫 줄 후킹 · 시간대가 들어 있어요',
+      calCountTpl: '주 {posts}회 · 산출물 {outputs}개',
+      copyMdBtn: '캘린더 마크다운 복사',
+      dayCopy: '복사',
+      dayMinsTpl: '약 {n}분',
+      calRestTitle: '휴식 · 댓글 소통',
+      calRestSub: '댓글 답장 10분 + 다음 주 아이디어 메모',
+      pillarHeading: '콘텐츠 기둥 3개',
+      pillarSub: '같은 주제라도 세 기둥을 번갈아 쓰면 지루하지 않고 신뢰가 쌓여요',
+      pillarCountTpl: '기둥 3개 · 주 {n}회 배분',
+      pillarBadgeTpl: '기둥 {i} · {share}%',
+      pillarWeekLabel: '이번 주 배정',
+      pillarWeekValTpl: '{n}회',
+      pillarMonthLabel: '4주 환산',
+      pillarMonthValTpl: '{n}회',
+      pillarExampleLabel: '예시 주제: {idea}',
+      repHeading: '재가공 맵 · 원본 1개 → 산출물 5개',
+      repSub: '원본 글 하나를 쓰면 아래 순서대로 4개를 더 뽑아 주간 산출물로 써요',
+      repCountTpl: '원본 1개 → 산출물 5개',
+      repNoteTpl: '원본 1개 {mins}분 → 재가공 {extra}분 · 주간 재가공 {weekly}분 · 4주 {monthly}개 산출물',
+      repTimeTpl: '약 {n}분',
+      repCtaLabel: 'CTA: {cta}',
+      weeksHeading: '4주 발행 계획',
+      weeksSub: '한 달 동안 같은 주제를 네 가지 각도로 나눠 발행해요',
+      weekCountTpl: '4주 발행 {n}회 · 산출물 {m}개',
+      weekBadgeTpl: '{w}주차',
+      weekPostsTpl: '발행 {n}회',
+      weekOutsTpl: '산출물 {n}개',
+      weekMinsTpl: '예상 {n}분',
+      weekTargetTpl: '목표: {target}',
+      diagHeading: '발행 루틴 진단',
+      diagSub: '숫자가 말해 주는 지금 발행 계획의 강점과 고칠 점',
+      diag1Ok: '원본 글 1개에 {mins}분 — 20~60분 범위라 재가공할 재료가 충분해요.',
+      diag1WarnShort: '원본 글 1개가 {mins}분은 너무 짧아요. 재가공할 재료가 부족하니 20분 이상으로 올려 보세요.',
+      diag1WarnLong: '{mins}분은 길어요. 60분 안에 끝나도록 범위를 좁히면 매주 지킬 수 있어요.',
+      diag2Ok: '활동일 {days}일 기준 하루 {load}분 — 하루 가능 시간 {hours}분 안에 들어와요.',
+      diag2Warn: '하루 {load}분 필요 — 가능 시간 {hours}분을 {over}분 넘어요. 발행 수를 줄이거나 글당 시간을 줄여 보세요.',
+      diag3Ok: '주 {posts}회 발행 — 유입과 지속성 사이의 적정 범위(3~7회)예요.',
+      diag3WarnLow: '주 {posts}회는 유입이 약해요. 주 3회 이상을 추천해요.',
+      diag3WarnHigh: '주 {posts}회는 지키기 어려워요. 주 7회 이하로 줄여 보세요.',
+      diag4Ok: '판매·연결 기둥 비중 {promo}% — 30% 이하로 유지해 신뢰가 쌓이게 해요.',
+      diag4Warn: '판매·연결 기둥이 {promo}% — 30%를 넘으면 팔로우가 떨어져요. 비중을 낮춰 보세요.',
+      diag5Ok: '원본 1개로 재가공 {repCount}개, 주간 총 산출물 {outputs}개 — 같은 재료를 {mult}번 쓰는 구조예요.',
+      diag5Warn: '글당 {mins}분이면 재가공하기에 짧아요 — 20분 이상 투자해 원본 품질을 올리세요.',
+      diag6Ok: '휴식일 {rest}일 — 댓글 소통과 다음 주 아이디어 메모에 써요.',
+      diag6Warn: '휴식일이 0일이에요 — 하루는 쉬면서 댓글 소통과 다음 주 아이디어를 정리하세요.',
+      checkHeading: '이번 주 발행 루틴 체크리스트',
+      checkSub: '일주일 동안 하나씩 눌러 확인하세요 — 다 채우면 이번 주는 끝!',
+      checkCountTpl: '{done} / {total} 체크',
+      resultsCreditLabel: 'Powered by 보들이 AI 실험실 (@bodeuri_ailab-w8h)',
+      resultsCreditPro: '입문 패키지 4,900원 런칭 특가 (정가 9,900원) · 무료 웹툴 7종 · 실전 프롬프트 30종 · 노션 발행 보드',
+      cross1Badge: '무료 웹툴 1호',
+      cross1Title: '10초 후킹 제목 · 홍보문구 생성기 →',
+      cross1Sub: '키워드 하나로 후킹 제목 10선 · 스레드 홍보글 3종 · 상세 첫 줄 카피 3종',
+      cross2Badge: '무료 웹툴 2호',
+      cross2Title: '1인 부업 시급 · 손익분기 계산기 →',
+      cross2Sub: '매출·시간·비용만 넣으면 실질 시급, 손익분기 판매량, 목표까지 필요한 개수와 시간이 바로 나와요',
+      cross3Badge: '무료 웹툴 3호',
+      cross3Title: '유튜브 쇼츠·릴스 3초 후킹 대본 · 체크리스트 →',
+      cross3Sub: '키워드 하나로 3초 후킹 문장 10선, 타임코드 대본, 촬영 전 체크리스트, 제목·해시태그까지 바로 뽑아요',
+      cross4Badge: '무료 웹툴 4호',
+      cross4Title: '크몽·디지털 상품 상세페이지 설득 카피 · FAQ · 키워드 →',
+      cross4Sub: '상품명 하나로 헤드라인 카피 10선, 7단계 설득 카피, FAQ 10문항, 서비스 제목 5선, 키워드 20개·해시태그 10개까지 바로 뽑아요',
+      cross5Badge: '무료 웹툴 5호',
+      cross5Title: '스레드·인스타 1인 부업 CTA · 첫 댓글 유입 문구 →',
+      cross5Sub: '계정 주제 하나로 CTA 12선, 첫 댓글 유입 문구 5종, DM 답장 스크립트 3종, 프로필 문구 5선, 해시태그 10개까지 바로 뽑아요',
+      cross6Badge: '무료 웹툴 6호',
+      cross6Title: '디지털 상품 3단 가격 사다리 · 번들 · 프로모션 설계기 →',
+      cross6Sub: '상품명과 3단 정가, 목표 월 수익만 넣으면 가격 사다리, 3종 번들, 필요 판매량, 프로모션 5종, 가격표 HTML·마크다운까지 바로 나와요',
+      proBadge: '입문 패키지 · 런칭 특가',
+      proTitle: '캘린더까지 짰다면, 이제 매주 반복할 루틴만 남았어요',
+      proLead: '무료 웹툴 7종의 모든 기능에 더해, 바로 쓸 수 있는 프롬프트와 노션 발행 보드를 4,900원에 한 번에 드려요.',
+      proReg: '정가 9,900원',
+      proNow: '4,900원',
+      proNowNote: '런칭 특가',
+      proItems: [
+        '무료 웹툴 7종 무제한 이용 + PRO 웹툴 · 템플릿 전체 — 캘린더를 더 빠르게 채워요',
+        '실전 프롬프트 30종 — 제목, 스레드, 상세페이지, SEO, 쇼츠, 후기까지',
+        '노션 콘텐츠 발행 보드 — 아이디어 → 예약 → 결과를 한 화면에'
+      ],
+      proBtn: '입문 패키지 알아보기',
+      proLink: 'PRO 웹툴 미리보기 →',
+      footerCredit: 'Powered by 보들이 AI 실험실 (@bodeuri_ailab-w8h)',
+      footerLine: '0원부터 시작하는 보들이의 AI 실험실 · 무료 웹툴 7호',
+      footerTag: '천천히, 오래 같이 가요.',
+      defaultName: '내 1인 부업',
+      toastDayCopied: '요일 카드를 복사했어요!',
+      toastMdCopied: '캘린더 마크다운을 복사했어요!',
+      toastAllCopied: '주간 캘린더 전체를 복사했어요!',
+      toastShare: '공유 링크를 복사했어요!',
+      toastProSoon: '입문 패키지 4,900원 런칭 준비 중이에요! (정가 9,900원)',
+      toastPreset: '{name} 예시로 채웠어요',
+      shareTextTpl: '{topic} — 주 {posts}회 · 글당 {mins}분 · {platform} 중심 주간 콘텐츠 캘린더 (보들이 AI 실험실 무료 웹툴 7호)',
+      copyHeader: '[보들이 AI 실험실 무료 웹툴 7호 · 1인 부업 주간 콘텐츠 캘린더 · 발행 루틴 · 재가공 기획기]',
+      copyInputsTpl: '주제: {topic} | 유형: {type} | 플랫폼: {platform} | 주 {posts}회 · 글당 {mins}분 · 하루 {hours}분 | 믹스: {mix}',
+      copyPillarTitle: '■ 콘텐츠 기둥 3개',
+      copyPillarRowTpl: '{i}. {name} ({share}%) — 이번 주 {week}회 · 4주 {month}회 · {desc}',
+      copyCalTitle: '■ 주간 발행 캘린더',
+      copyCalRowTpl: '{day} {slot} · {pillar} — {idea}\n    첫 줄: {hook}\n    형식: {format} · 약 {mins}분 · {cta}',
+      copyRestRowTpl: '{day} · 휴식 — 댓글 답장 10분 + 다음 주 아이디어 메모',
+      copyRepTitle: '■ 재가공 맵 (원본 1개 → 산출물 5개)',
+      copyRepRowTpl: '{i}. {name} — {desc} (약 {mins}분)',
+      copyWeekTitle: '■ 4주 발행 계획',
+      copyWeekRowTpl: '{w}주차 · {name} — {focus} · 발행 {posts}회 · 산출물 {outs}개 · 목표: {target}',
+      copyCheckTitle: '■ 이번 주 발행 루틴 체크리스트',
+      copyFooter: '무료 웹툴 7호 · 입문 패키지 4,900원 런칭 특가 (정가 9,900원) · 보들이 AI 실험실 (@bodeuri_ailab-w8h)',
+      ckDone: '✓',
+      ckTodo: '□',
+      mdTitleTpl: '## {topic} — 주간 콘텐츠 캘린더',
+      mdSubTpl: '주 {posts}회 · 글당 {mins}분 · 하루 {hours}분 · {platform} 중심 · {mix}',
+      mdDayCol: '요일',
+      mdPillarCol: '기둥',
+      mdIdeaCol: '주제 아이디어',
+      mdHookCol: '첫 줄 후킹',
+      mdTimeCol: '시간대',
+      mdRestCell: '휴식 · 댓글 소통'
+    },
+    en: {
+      metaDesc: 'Enter your topic, posts per week and minutes per post — get a weekday publishing calendar, 3 content pillars, a repurposing map that turns 1 original into 5 pieces, a 4-week plan, a weekly routine checklist and a Markdown calendar. Free Tool #7 by Bodeuri AI Lab.',
+      docTitle: 'Side-Hustle Weekly Content Calendar · Publishing Routine · Repurposing Planner | Bodeuri AI Lab Free Tool #7',
+      brandName: '보들이 AI 실험실',
+      topTag: "Bodeuri's AI Lab, starting from ₩0",
+      brandChip: 'Free Tool #7',
+      tool1Link: 'Tool #1 · Hooks',
+      tool2Link: 'Tool #2 · Break-even',
+      tool3Link: 'Tool #3 · Shorts script',
+      tool4Link: 'Tool #4 · Sales copy',
+      tool5Link: 'Tool #5 · CTA leads',
+      tool6Link: 'Tool #6 · Price ladder →',
+      heroEyebrow: '● ₩0 · Free web tool, no sign-up',
+      heroTitle: 'Side-Hustle <em>Weekly Content Calendar</em><br>Publishing Routine & Repurposing Planner',
+      heroLead: 'Enter your topic, posts per week and minutes per post — get a weekday publishing calendar, 3 content pillars, a repurposing map that turns 1 original into 5 pieces, a 4-week plan, a weekly routine checklist and a Markdown calendar. Works for Threads, Instagram, Tistory blog or YouTube Shorts.',
+      stat1: 'Auto-placed weekday calendar',
+      stat2: '3 content pillars with shares',
+      stat3: '1 original → 5 repurposed pieces',
+      stat4: '4-week plan · Markdown copy',
+      calcTitle: 'Inputs',
+      presetLabel: 'Fill quickly with an example topic',
+      presetTipDefault: 'Example values — switch the topic type to rebuild pillars and calendar right away',
+      presetNames: { hustle: 'Side-hustle how-to', essay: 'Comfort essay', notion: 'Notion template', affiliate: 'Coupang Partners review' },
+      presetTips: {
+        hustle: 'Side-hustle how-to · Bodeuri AI Lab · 5 posts/wk · 25 min per post · 60 min a day · Threads · balanced mix',
+        essay: 'Comfort essay · Comfort essay · lines for the heart · 4 posts/wk · 20 min per post · 50 min a day · Instagram · balanced mix',
+        notion: 'Notion template · Side-hustle Notion automation template · 5 posts/wk · 30 min per post · 75 min a day · Tistory blog · expert mix',
+        affiliate: 'Coupang Partners review · Living-savings reviews · 6 posts/wk · 25 min per post · 75 min a day · Threads · promo mix'
+      },
+      fTopic: 'Account · brand topic (optional)',
+      hTopic: 'Used directly in the calendar ideas and first-line hooks',
+      phTopic: 'e.g. Bodeuri AI Lab · side hustle',
+      fPerWeek: 'Posts per week',
+      hPerWeek: '1–7 — active weekdays are placed automatically',
+      fMins: 'Minutes per post',
+      hMins: 'Average time to write one original post',
+      fHours: 'Minutes available per day',
+      hHours: 'Daily time you can spend on content',
+      platformLabel: 'Main platform (where the original post goes)',
+      mixLabel: 'Content pillar mix (how-to · proof · offer)',
+      mixNames: { balanced: 'Balanced 50 · 30 · 20', expert: 'Expert 60 · 25 · 15', promo: 'Promo 35 · 25 · 40' },
+      mixSubs: {
+        balanced: 'Half how-to + 30% proof + 20% offer — the default when you start',
+        expert: 'Thicker how-to — when you want to build trust first',
+        promo: 'More offer posts — when the product exists and you want to sell now'
+      },
+      genBtn: 'Build my weekly calendar →',
+      genNote: 'Change any number and the calendar updates right away',
+      resultsTitle: 'Weekly content calendar · repurposing · 4-week plan',
+      shareBtn: 'Share',
+      copyAllBtn: 'Copy all',
+      timeTpl: 'Calculated in {t}s',
+      heroLabel: 'Your week at a glance',
+      heroBadgeTpl: '{mix} · {platform}',
+      heroValueTpl: '{posts}/wk · {mins} min/post · {load} min/day',
+      heroFormulaTpl: '{total} min a week (original {origin} + repurposing {rep}) · {active} active days · {rest} rest days · {monthly} posts in 4 weeks',
+      heroCommentTpl: 'Using {load} of your {hours} daily minutes keeps {posts} posts a week going. {posts} originals become {outputs} pieces.',
+      kpiPostsLabel: 'Posts per week',
+      kpiPostsValTpl: '{n}/wk',
+      kpiPostsSubTpl: '{n} a month · 4-week basis',
+      kpiMinsLabel: 'Time per post',
+      kpiMinsValTpl: '{n} min',
+      kpiMinsSub: 'For the original draft · repurposing separate',
+      kpiOutputsLabel: 'Weekly outputs',
+      kpiOutputsValTpl: '{n} pieces',
+      kpiOutputsSubTpl: '{posts} originals + {rep} repurposed',
+      kpiLoadLabel: 'Daily focus load',
+      kpiLoadValTpl: '{n} min',
+      kpiLoadSubTpl: 'Available {hours} min · {active} active days · {rest} rest days',
+      calHeading: 'Weekly publishing calendar (Mon → Sun)',
+      calSub: 'Active days are placed to match your post count — each day card holds an idea, first-line hook and time slot',
+      calCountTpl: '{posts}/wk · {outputs} outputs',
+      copyMdBtn: 'Copy calendar Markdown',
+      dayCopy: 'Copy',
+      dayMinsTpl: '~{n} min',
+      calRestTitle: 'Rest · reply to comments',
+      calRestSub: '10 min replying + note next week\'s ideas',
+      pillarHeading: '3 content pillars',
+      pillarSub: 'Rotate three pillars around one topic — it stays fresh and builds trust',
+      pillarCountTpl: '3 pillars · {n} posts a week',
+      pillarBadgeTpl: 'Pillar {i} · {share}%',
+      pillarWeekLabel: 'This week',
+      pillarWeekValTpl: '{n} posts',
+      pillarMonthLabel: 'Over 4 weeks',
+      pillarMonthValTpl: '{n} posts',
+      pillarExampleLabel: 'Example idea: {idea}',
+      repHeading: 'Repurposing map · 1 original → 5 outputs',
+      repSub: 'Write one original post, then pull 4 more pieces in this order for the week',
+      repCountTpl: '1 original → 5 outputs',
+      repNoteTpl: '1 original {mins} min → repurposing {extra} min · weekly repurposing {weekly} min · {monthly} outputs over 4 weeks',
+      repTimeTpl: '~{n} min',
+      repCtaLabel: 'CTA: {cta}',
+      weeksHeading: '4-week publishing plan',
+      weeksSub: 'Split the same topic into four angles over a month',
+      weekCountTpl: '{n} posts · {m} outputs in 4 weeks',
+      weekBadgeTpl: 'Week {w}',
+      weekPostsTpl: '{n} posts',
+      weekOutsTpl: '{n} outputs',
+      weekMinsTpl: '~{n} min',
+      weekTargetTpl: 'Goal: {target}',
+      diagHeading: 'Publishing routine check-up',
+      diagSub: 'What the numbers say about your publishing plan',
+      diag1Ok: '{mins} min per original — inside the 20–60 min range with plenty of material to repurpose.',
+      diag1WarnShort: '{mins} min per original is too short. Raise it to 20+ min so there is enough material to repurpose.',
+      diag1WarnLong: '{mins} min is long. Narrow the scope so it finishes within 60 min and you can keep it up weekly.',
+      diag2Ok: '{load} min a day across {days} active days — fits inside your {hours} daily minutes.',
+      diag2Warn: '{load} min a day is needed — {over} min over your {hours}. Cut posts or time per post.',
+      diag3Ok: '{posts} posts a week — right in the 3–7 range for reach and consistency.',
+      diag3WarnLow: '{posts} post(s) a week is weak for reach. 3 or more is recommended.',
+      diag3WarnHigh: '{posts} posts a week is hard to sustain. Bring it down to 7 or fewer.',
+      diag4Ok: 'Offer pillar is {promo}% — kept under 30% so trust can grow.',
+      diag4Warn: 'Offer pillar is {promo}% — over 30% loses followers. Lower its share.',
+      diag5Ok: '1 original becomes {repCount} repurposed pieces — {outputs} outputs a week. You use the same material {mult} times.',
+      diag5Warn: '{mins} min per post is short for repurposing — invest 20+ min to raise the original quality.',
+      diag6Ok: '{rest} rest day(s) — use them to reply to comments and note next week\'s ideas.',
+      diag6Warn: '0 rest days — take one day for replies and next week\'s ideas.',
+      checkHeading: 'This week\'s publishing routine checklist',
+      checkSub: 'Tick them one by one through the week — finish them all and the week is done!',
+      checkCountTpl: '{done} / {total} checked',
+      resultsCreditLabel: 'Powered by 보들이 AI 실험실 (@bodeuri_ailab-w8h)',
+      resultsCreditPro: 'Starter package ₩4,900 launch price (reg. ₩9,900) · 7 free web tools · 30 prompts · Notion publishing board',
+      cross1Badge: 'Free Tool #1',
+      cross1Title: '10-Second Hook Title & Promo Copy Generator →',
+      cross1Sub: 'One keyword → 10 hook titles · 3 Threads posts · 3 product-page hooks',
+      cross2Badge: 'Free Tool #2',
+      cross2Title: 'Side-Hustle Hourly Rate & Break-Even Calculator →',
+      cross2Sub: 'Enter revenue, hours and costs → real hourly rate, break-even volume, and the sales and time left to your goal',
+      cross3Badge: 'Free Tool #3',
+      cross3Title: 'YouTube Shorts & Reels 3-Second Hook Script & Checklist →',
+      cross3Sub: 'One keyword → 10 three-second hooks, a timed script, a pre-shoot checklist, titles and hashtags',
+      cross4Badge: 'Free Tool #4',
+      cross4Title: 'Sales Page Persuasion Copy, FAQ & Keyword Generator →',
+      cross4Sub: 'One product name → 10 headline hooks, 7-step persuasion copy, 10 FAQs, 5 titles, 20 keywords and 10 hashtags',
+      cross5Badge: 'Free Tool #5',
+      cross5Title: 'Threads & Instagram Side-Hustle CTA & First-Comment Leads →',
+      cross5Sub: 'One niche → 12 CTAs, 5 first-comment leads, 3 DM reply scripts, 5 bio lines and 10 hashtags',
+      cross6Badge: 'Free Tool #6',
+      cross6Title: 'Digital Product 3-Tier Price Ladder · Bundle & Promotion Planner →',
+      cross6Sub: 'Enter product name, 3 tier prices and a monthly goal → price ladder, bundle, units needed, 5 promotions and an HTML/Markdown price table',
+      proBadge: 'STARTER PACKAGE · LAUNCH PRICE',
+      proTitle: 'Calendar done? Now all that is left is the weekly routine',
+      proLead: 'Everything in the seven free tools, plus ready-to-use prompts and a Notion publishing board — ₩4,900 once.',
+      proReg: 'Regular ₩9,900',
+      proNow: '₩4,900',
+      proNowNote: 'Launch price',
+      proItems: [
+        'Unlimited use of all 7 free tools + full PRO web tool and templates — fill the calendar faster',
+        '30 practical prompts — titles, Threads, product pages, SEO, Shorts and reviews',
+        'Notion content publishing board — idea → schedule → results on one screen'
+      ],
+      proBtn: 'See the Starter package',
+      proLink: 'Preview the PRO web tool →',
+      footerCredit: 'Powered by 보들이 AI 실험실 (@bodeuri_ailab-w8h)',
+      footerLine: "Bodeuri's AI Lab, starting from ₩0 · Free Tool #7",
+      footerTag: 'Slowly, together, for a long time.',
+      defaultName: 'My side hustle',
+      toastDayCopied: 'Day card copied!',
+      toastMdCopied: 'Calendar Markdown copied!',
+      toastAllCopied: 'Whole weekly calendar copied!',
+      toastShare: 'Share link copied!',
+      toastProSoon: 'The Starter package is coming soon! (₩4,900 launch price, reg. ₩9,900)',
+      toastPreset: 'Filled with the {name} example',
+      shareTextTpl: '{topic} — {posts}/wk · {mins} min/post · {platform}-first weekly content calendar (Bodeuri AI Lab Free Tool #7)',
+      copyHeader: '[Bodeuri AI Lab Free Tool #7 · Side-Hustle Weekly Content Calendar · Publishing Routine & Repurposing Planner]',
+      copyInputsTpl: 'Topic: {topic} | Type: {type} | Platform: {platform} | {posts}/wk · {mins} min/post · {hours} min/day | Mix: {mix}',
+      copyPillarTitle: '■ 3 content pillars',
+      copyPillarRowTpl: '{i}. {name} ({share}%) — {week} this week · {month} over 4 weeks · {desc}',
+      copyCalTitle: '■ Weekly publishing calendar',
+      copyCalRowTpl: '{day} {slot} · {pillar} — {idea}\n    First line: {hook}\n    Format: {format} · ~{mins} min · {cta}',
+      copyRestRowTpl: '{day} · Rest — 10 min replies + note next week\'s ideas',
+      copyRepTitle: '■ Repurposing map (1 original → 5 outputs)',
+      copyRepRowTpl: '{i}. {name} — {desc} (~{mins} min)',
+      copyWeekTitle: '■ 4-week publishing plan',
+      copyWeekRowTpl: 'Week {w} · {name} — {focus} · {posts} posts · {outs} outputs · Goal: {target}',
+      copyCheckTitle: '■ This week\'s publishing routine checklist',
+      copyFooter: 'Free Tool #7 · Starter package ₩4,900 launch price (reg. ₩9,900) · Bodeuri AI Lab (@bodeuri_ailab-w8h)',
+      ckDone: '✓',
+      ckTodo: '□',
+      mdTitleTpl: '## {topic} — Weekly Content Calendar',
+      mdSubTpl: '{posts}/wk · {mins} min/post · {hours} min/day · {platform}-first · {mix}',
+      mdDayCol: 'Day',
+      mdPillarCol: 'Pillar',
+      mdIdeaCol: 'Idea',
+      mdHookCol: 'First-line hook',
+      mdTimeCol: 'Time',
+      mdRestCell: 'Rest · reply to comments'
+    }
+  };
+
+  var state = {
+    lang: 'ko', type: 'hustle', platform: 'threads', mix: 'balanced', preset: 'hustle',
+    checked: {}, lastTime: null, calc: null, days: null
+  };
+
+  function $(id){ return document.getElementById(id); }
+  function trim(v){ return String(v == null ? '' : v).replace(/\s+/g, ' ').trim(); }
+  function numVal(id, fallback){
+    var raw = String($(id).value == null ? '' : $(id).value).replace(/,/g, '').trim();
+    if(raw === '') return fallback;
+    var n = parseFloat(raw);
+    return (isFinite(n) && n >= 0) ? n : fallback;
+  }
+  function fmtN(n){
+    var v = Math.round(Number(n) || 0);
+    return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function fill(str, map){
+    return String(str == null ? '' : str).replace(/\{(\w+)\}/g, function(m, k){
+      return (map && map[k] != null) ? map[k] : m;
+    });
+  }
+  function escPipe(s){ return String(s == null ? '' : s).replace(/\|/g, '\\|').replace(/\n/g, ' '); }
+
+  function platOf(){ return PLATFORMS[state.lang][state.platform]; }
+  function pillarOf(i){ return PILLARS[state.lang][state.type][i]; }
+
+  function computeAll(){
+    var d = I18N[state.lang];
+    var topic = trim($('topic').value) || d.defaultName;
+    var pref = PRESETS[state.type] || PRESETS.hustle;
+    var perWeek = Math.round(numVal('perWeek', pref.perWeek));
+    perWeek = Math.max(1, Math.min(7, perWeek));
+    var mins = Math.max(5, Math.round(numVal('mins', pref.mins)));
+    var hours = Math.max(10, Math.round(numVal('hours', pref.hours)));
+    var share = MIXES[state.mix] || MIXES.balanced;
+    var activeDays = DAYSETS[perWeek] || DAYSETS[5];
+    var raw = [share[0] * perWeek / 100, share[1] * perWeek / 100, share[2] * perWeek / 100];
+    var counts = [Math.floor(raw[0]), Math.floor(raw[1]), Math.floor(raw[2])];
+    var used = counts[0] + counts[1] + counts[2];
+    var rem = perWeek - used;
+    var frac = [raw[0] - counts[0], raw[1] - counts[1], raw[2] - counts[2]];
+    var order = [0, 1, 2].slice().sort(function(a, b){ return frac[b] - frac[a]; });
+    for(var ri = 0; ri < rem; ri++){ counts[order[ri % 3]] += 1; }
+    var seq = [], left = counts.slice(), guard = 0;
+    while(seq.length < perWeek && guard < 20){
+      for(var p = 0; p < 3 && seq.length < perWeek; p++){
+        if(left[p] > 0){ seq.push(p); left[p]--; }
+      }
+      guard++;
+    }
+    while(seq.length < perWeek) seq.push(0);
+    var repMins = [];
+    for(var f = 0; f < REP_FACTORS.length; f++){ repMins.push(Math.max(1, Math.round(mins * REP_FACTORS[f]))); }
+    var repPerPost = 0;
+    for(var r = 1; r < repMins.length; r++) repPerPost += repMins[r];
+    var weeklyOrigin = perWeek * mins;
+    var weeklyRep = perWeek * repPerPost;
+    var weeklyTotal = weeklyOrigin + weeklyRep;
+    var activeCount = activeDays.length;
+    var dayLoad = Math.round(weeklyTotal / activeCount);
+    var restDays = 7 - activeCount;
+    var outputsWeekly = perWeek * 5;
+    var monthlyPosts = perWeek * 4;
+    var outputsMonthly = outputsWeekly * 4;
+    return {
+      topic: topic, perWeek: perWeek, mins: mins, hours: hours, share: share,
+      counts: counts, seq: seq, activeDays: activeDays, repMins: repMins,
+      repPerPost: repPerPost, weeklyOrigin: weeklyOrigin, weeklyRep: weeklyRep,
+      weeklyTotal: weeklyTotal, activeCount: activeCount, dayLoad: dayLoad,
+      restDays: restDays, outputsWeekly: outputsWeekly, monthlyPosts: monthlyPosts,
+      outputsMonthly: outputsMonthly
+    };
+  }
+
+  function buildDays(x){
+    var plat = platOf();
+    var angles = ANGLES[state.lang], hooks = HOOKS[state.lang];
+    var used = [0, 0, 0];
+    var byDay = {};
+    for(var i = 0; i < x.perWeek; i++){
+      var p = x.seq[i];
+      var k = used[p] % 4;
+      used[p]++;
+      var dayIdx = x.activeDays[i];
+      byDay[dayIdx] = {
+        active: true, dayIdx: dayIdx, pillar: p,
+        idea: fill(angles[p][k], { topic: x.topic }),
+        hook: fill(hooks[p][k], { topic: x.topic }),
+        slot: plat.slots[i % plat.slots.length],
+        mins: x.mins
+      };
+    }
+    return byDay;
+  }
+
+  function applyI18n(){
+    var d = I18N[state.lang];
+    document.documentElement.lang = state.lang;
+    document.title = d.docTitle;
+    var meta = document.querySelector('meta[name="description"]');
+    if(meta) meta.setAttribute('content', d.metaDesc);
+    var nodes = document.querySelectorAll('[data-i18n]');
+    for(var i = 0; i < nodes.length; i++){
+      var k = nodes[i].getAttribute('data-i18n');
+      if(d[k] != null) nodes[i].innerHTML = d[k];
+    }
+    $('topic').setAttribute('placeholder', d.phTopic);
+  }
+
+  function renderChips(){
+    var d = I18N[state.lang];
+    var wrapP = $('presetChips');
+    wrapP.innerHTML = '';
+    TYPES.forEach(function(key){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip' + (state.preset === key ? ' active' : '');
+      b.textContent = d.presetNames[key];
+      b.addEventListener('click', function(){ applyPreset(key, true); });
+      wrapP.appendChild(b);
+    });
+    $('presetTip').textContent = state.preset ? d.presetTips[state.preset] : d.presetTipDefault;
+
+    var wrapPl = $('platformChips');
+    wrapPl.innerHTML = '';
+    PLATFORM_KEYS.forEach(function(key){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip' + (state.platform === key ? ' active' : '');
+      b.textContent = PLATFORMS[state.lang][key].name;
+      b.addEventListener('click', function(){ state.platform = key; renderChips(); render(true); syncUrl(); });
+      wrapPl.appendChild(b);
+    });
+
+    var wrapM = $('mixChips');
+    wrapM.innerHTML = '';
+    MIX_KEYS.forEach(function(key){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip' + (state.mix === key ? ' active' : '');
+      b.textContent = d.mixNames[key];
+      b.title = d.mixSubs[key];
+      b.addEventListener('click', function(){ state.mix = key; renderChips(); render(true); syncUrl(); });
+      wrapM.appendChild(b);
+    });
+  }
+
+  function renderProList(){
+    var d = I18N[state.lang];
+    var ul = $('proList');
+    ul.innerHTML = '';
+    d.proItems.forEach(function(item){
+      var li = document.createElement('li');
+      li.textContent = item;
+      ul.appendChild(li);
+    });
+  }
+
+  function dayCopyText(day, x){
+    var d = I18N[state.lang], plat = platOf();
+    return fill(d.copyCalRowTpl, {
+      day: DAY_NAMES[state.lang][day.dayIdx], slot: day.slot,
+      pillar: pillarOf(day.pillar).name, idea: day.idea, hook: day.hook,
+      format: plat.format, mins: fmtN(day.mins), cta: plat.cta
+    });
+  }
+
+  function render(timing){
+    var d = I18N[state.lang];
+    var t0 = performance.now();
+    var x = computeAll();
+    state.calc = x;
+    state.days = buildDays(x);
+    var plat = platOf();
+    var mixName = d.mixNames[state.mix] || '';
+
+    // hero
+    $('heroValue').textContent = fill(d.heroValueTpl, { posts: x.perWeek, mins: fmtN(x.mins), load: fmtN(x.dayLoad) });
+    $('heroBadge').textContent = fill(d.heroBadgeTpl, { mix: mixName, platform: plat.name });
+    $('heroFormula').textContent = fill(d.heroFormulaTpl, {
+      total: fmtN(x.weeklyTotal), origin: fmtN(x.weeklyOrigin), rep: fmtN(x.weeklyRep),
+      active: x.activeCount, rest: x.restDays, monthly: fmtN(x.monthlyPosts)
+    });
+    $('heroComment').textContent = fill(d.heroCommentTpl, {
+      hours: fmtN(x.hours), load: fmtN(x.dayLoad), posts: x.perWeek, outputs: fmtN(x.outputsWeekly)
+    });
+
+    // KPIs
+    $('kpiPosts').textContent = fill(d.kpiPostsValTpl, { n: x.perWeek });
+    $('kpiPostsSub').textContent = fill(d.kpiPostsSubTpl, { n: fmtN(x.monthlyPosts) });
+    $('kpiMins').textContent = fill(d.kpiMinsValTpl, { n: fmtN(x.mins) });
+    $('kpiMinsSub').textContent = d.kpiMinsSub;
+    $('kpiOutputs').textContent = fill(d.kpiOutputsValTpl, { n: fmtN(x.outputsWeekly) });
+    $('kpiOutputsSub').textContent = fill(d.kpiOutputsSubTpl, { posts: x.perWeek, rep: fmtN(x.outputsWeekly - x.perWeek) });
+    $('kpiLoad').textContent = fill(d.kpiLoadValTpl, { n: fmtN(x.dayLoad) });
+    $('kpiLoadSub').textContent = fill(d.kpiLoadSubTpl, { hours: fmtN(x.hours), active: x.activeCount, rest: x.restDays });
+
+    // weekly calendar
+    $('calCount').textContent = fill(d.calCountTpl, { posts: x.perWeek, outputs: fmtN(x.outputsWeekly) });
+    var grid = $('dayGrid');
+    grid.innerHTML = '';
+    for(var di = 0; di < 7; di++){
+      var day = state.days[di];
+      if(day){
+        var card = document.createElement('div');
+        card.className = 'day-card';
+        var top = document.createElement('div'); top.className = 'day-top';
+        var dn = document.createElement('span'); dn.className = 'day-name'; dn.textContent = DAY_NAMES[state.lang][di];
+        var dt = document.createElement('span'); dt.className = 'day-time'; dt.textContent = day.slot;
+        top.appendChild(dn); top.appendChild(dt);
+
+        var pb = document.createElement('span');
+        pb.className = 'day-pillar p' + day.pillar;
+        pb.textContent = pillarOf(day.pillar).name;
+
+        var idea = document.createElement('div'); idea.className = 'day-idea'; idea.textContent = day.idea;
+        var hook = document.createElement('div'); hook.className = 'day-hook'; hook.textContent = '“' + day.hook + '”';
+
+        var foot = document.createElement('div'); foot.className = 'day-foot';
+        var dm = document.createElement('span'); dm.className = 'day-mins'; dm.textContent = fill(d.dayMinsTpl, { n: fmtN(day.mins) });
+        var cb = document.createElement('button');
+        cb.type = 'button'; cb.className = 'day-copy'; cb.textContent = d.dayCopy;
+        (function(dd){
+          cb.addEventListener('click', function(){
+            copyText(dayCopyText(dd, state.calc)).then(function(ok){ if(ok) toast(I18N[state.lang].toastDayCopied); });
+          });
+        })(day);
+        foot.appendChild(dm); foot.appendChild(cb);
+
+        card.appendChild(top); card.appendChild(pb); card.appendChild(idea); card.appendChild(hook); card.appendChild(foot);
+        grid.appendChild(card);
+      } else {
+        var rc = document.createElement('div');
+        rc.className = 'day-card rest';
+        var rn = document.createElement('span'); rn.className = 'day-name'; rn.textContent = DAY_NAMES[state.lang][di];
+        var rt = document.createElement('span'); rt.className = 'day-rest-title'; rt.textContent = d.calRestTitle;
+        var rs = document.createElement('span'); rs.className = 'day-rest-sub'; rs.textContent = d.calRestSub;
+        rc.appendChild(rn); rc.appendChild(rt); rc.appendChild(rs);
+        grid.appendChild(rc);
+      }
+    }
+
+    // pillars
+    $('pillarCount').textContent = fill(d.pillarCountTpl, { n: fmtN(x.perWeek) });
+    var pg = $('pillarGrid');
+    pg.innerHTML = '';
+    for(var pi = 0; pi < 3; pi++){
+      var pl = pillarOf(pi);
+      var pcard = document.createElement('article');
+      pcard.className = 'tier-card' + (pi === 0 ? ' featured' : '');
+      var pbadge = document.createElement('span'); pbadge.className = 'tier-badge';
+      pbadge.textContent = fill(d.pillarBadgeTpl, { i: pi + 1, share: x.share[pi] });
+      var ptitle = document.createElement('h4'); ptitle.className = 'tier-title'; ptitle.textContent = pl.name;
+      var psub = document.createElement('p'); psub.className = 'tier-sub'; psub.textContent = pl.desc;
+      var pfeat = document.createElement('ul'); pfeat.className = 'tier-feat';
+      var pli = document.createElement('li');
+      pli.textContent = fill(d.pillarExampleLabel, { idea: fill(ANGLES[state.lang][pi][0], { topic: x.topic }) });
+      pfeat.appendChild(pli);
+      var pstats = document.createElement('div'); pstats.className = 'tier-stats';
+      var ps1 = document.createElement('div'); ps1.className = 'tier-stat';
+      var psb1 = document.createElement('b'); psb1.textContent = fill(d.pillarWeekValTpl, { n: fmtN(x.counts[pi]) });
+      var psl1 = document.createElement('span'); psl1.textContent = d.pillarWeekLabel;
+      ps1.appendChild(psb1); ps1.appendChild(psl1);
+      var ps2 = document.createElement('div'); ps2.className = 'tier-stat';
+      var psb2 = document.createElement('b'); psb2.textContent = fill(d.pillarMonthValTpl, { n: fmtN(x.counts[pi] * 4) });
+      var psl2 = document.createElement('span'); psl2.textContent = d.pillarMonthLabel;
+      ps2.appendChild(psb2); ps2.appendChild(psl2);
+      pstats.appendChild(ps1); pstats.appendChild(ps2);
+      pcard.appendChild(pbadge); pcard.appendChild(ptitle); pcard.appendChild(psub); pcard.appendChild(pfeat); pcard.appendChild(pstats);
+      pg.appendChild(pcard);
+    }
+
+    // repurpose map
+    $('repCount').textContent = d.repCountTpl;
+    $('repNote').textContent = fill(d.repNoteTpl, {
+      mins: fmtN(x.mins), extra: fmtN(x.repPerPost), weekly: fmtN(x.weeklyRep), monthly: fmtN(x.outputsMonthly)
+    }) + ' · ' + fill(d.repCtaLabel, { cta: plat.cta });
+    var rl = $('repList');
+    rl.innerHTML = '';
+    for(var ri = 0; ri < 5; ri++){
+      var rp = plat.repurpose[ri];
+      var row = document.createElement('div'); row.className = 'rep-row';
+      var num = document.createElement('span'); num.className = 'rep-num'; num.textContent = String(ri + 1);
+      var main = document.createElement('div'); main.className = 'rep-main';
+      var nm = document.createElement('span'); nm.className = 'rep-name'; nm.textContent = rp.n;
+      var ds = document.createElement('span'); ds.className = 'rep-desc'; ds.textContent = rp.d;
+      main.appendChild(nm); main.appendChild(ds);
+      var tm = document.createElement('span'); tm.className = 'rep-time'; tm.textContent = fill(d.repTimeTpl, { n: fmtN(x.repMins[ri]) });
+      row.appendChild(num); row.appendChild(main); row.appendChild(tm);
+      rl.appendChild(row);
+    }
+
+    // 4-week plan
+    $('weekCount').textContent = fill(d.weekCountTpl, { n: fmtN(x.monthlyPosts), m: fmtN(x.outputsMonthly) });
+    var wg = $('weekGrid');
+    wg.innerHTML = '';
+    var weeks = WEEKS[state.lang];
+    for(var wi = 0; wi < 4; wi++){
+      var wk = weeks[wi];
+      var wc = document.createElement('div'); wc.className = 'week-card';
+      var wb = document.createElement('span'); wb.className = 'week-badge'; wb.textContent = fill(d.weekBadgeTpl, { w: wi + 1 });
+      var wt = document.createElement('h4'); wt.className = 'week-title'; wt.textContent = wk.name;
+      var wf = document.createElement('p'); wf.className = 'week-focus'; wf.textContent = wk.focus;
+      var ws = document.createElement('div'); ws.className = 'week-stats';
+      [fill(d.weekTargetTpl, { target: wk.target }), fill(d.weekPostsTpl, { n: x.perWeek }),
+       fill(d.weekOutsTpl, { n: x.perWeek * 5 }), fill(d.weekMinsTpl, { n: fmtN(x.weeklyTotal) })].forEach(function(txt){
+        var sp = document.createElement('span'); sp.className = 'week-stat'; sp.textContent = txt;
+        ws.appendChild(sp);
+      });
+      wc.appendChild(wb); wc.appendChild(wt); wc.appendChild(wf); wc.appendChild(ws);
+      wg.appendChild(wc);
+    }
+
+    // diagnosis
+    var diag = [];
+    if(x.mins >= 20 && x.mins <= 60){
+      diag.push({ warn: false, text: fill(d.diag1Ok, { mins: fmtN(x.mins) }) });
+    } else if(x.mins < 20){
+      diag.push({ warn: true, text: fill(d.diag1WarnShort, { mins: fmtN(x.mins) }) });
+    } else {
+      diag.push({ warn: true, text: fill(d.diag1WarnLong, { mins: fmtN(x.mins) }) });
+    }
+    if(x.dayLoad <= x.hours){
+      diag.push({ warn: false, text: fill(d.diag2Ok, { days: x.activeCount, load: fmtN(x.dayLoad), hours: fmtN(x.hours) }) });
+    } else {
+      diag.push({ warn: true, text: fill(d.diag2Warn, { days: x.activeCount, load: fmtN(x.dayLoad), hours: fmtN(x.hours), over: fmtN(x.dayLoad - x.hours) }) });
+    }
+    if(x.perWeek >= 3 && x.perWeek <= 7){
+      diag.push({ warn: false, text: fill(d.diag3Ok, { posts: x.perWeek }) });
+    } else if(x.perWeek < 3){
+      diag.push({ warn: true, text: fill(d.diag3WarnLow, { posts: x.perWeek }) });
+    } else {
+      diag.push({ warn: true, text: fill(d.diag3WarnHigh, { posts: x.perWeek }) });
+    }
+    if(x.share[2] <= 30){
+      diag.push({ warn: false, text: fill(d.diag4Ok, { promo: x.share[2] }) });
+    } else {
+      diag.push({ warn: true, text: fill(d.diag4Warn, { promo: x.share[2] }) });
+    }
+    if(x.mins >= 20){
+      diag.push({ warn: false, text: fill(d.diag5Ok, { repCount: 4, outputs: fmtN(x.outputsWeekly), mult: 5 }) });
+    } else {
+      diag.push({ warn: true, text: fill(d.diag5Warn, { mins: fmtN(x.mins) }) });
+    }
+    if(x.restDays >= 1){
+      diag.push({ warn: false, text: fill(d.diag6Ok, { rest: fmtN(x.restDays) }) });
+    } else {
+      diag.push({ warn: true, text: d.diag6Warn });
+    }
+    var dl = $('diagList');
+    dl.innerHTML = '';
+    diag.forEach(function(item){
+      var li = document.createElement('li');
+      if(item.warn) li.className = 'warn';
+      li.textContent = item.text;
+      dl.appendChild(li);
+    });
+
+    // checklist
+    var checks = CHECKLIST[state.lang];
+    var total = checks.length, done = 0;
+    for(var ci = 0; ci < total; ci++){ if(state.checked[ci]) done++; }
+    $('checkCount').textContent = fill(d.checkCountTpl, { done: done, total: total });
+    var cl = $('checkList');
+    cl.innerHTML = '';
+    checks.forEach(function(text, idx){
+      var li = document.createElement('li');
+      var label = document.createElement('label');
+      label.className = 'ck-item' + (state.checked[idx] ? ' done' : '');
+      var cb = document.createElement('input');
+      cb.type = 'checkbox'; cb.checked = !!state.checked[idx];
+      cb.addEventListener('change', function(){
+        state.checked[idx] = cb.checked;
+        renderChecklistOnly();
+      });
+      var sp = document.createElement('span'); sp.className = 'ck-text'; sp.textContent = text;
+      label.appendChild(cb); label.appendChild(sp);
+      li.appendChild(label);
+      cl.appendChild(li);
+    });
+
+    var t1 = performance.now();
+    if(timing){
+      var secs = (t1 - t0) / 1000;
+      state.lastTime = secs < 0.001 ? '0.001' : secs.toFixed(3);
+      $('genTime').textContent = fill(d.timeTpl, { t: state.lastTime });
+    } else if(state.lastTime != null){
+      $('genTime').textContent = fill(d.timeTpl, { t: state.lastTime });
+    }
+  }
+
+  function renderChecklistOnly(){
+    var d = I18N[state.lang];
+    var checks = CHECKLIST[state.lang];
+    var total = checks.length, done = 0;
+    for(var ci = 0; ci < total; ci++){ if(state.checked[ci]) done++; }
+    var items = document.querySelectorAll('#checkList .ck-item');
+    for(var i = 0; i < items.length; i++){
+      if(items[i]) items[i].classList.toggle('done', !!state.checked[i]);
+    }
+    $('checkCount').textContent = fill(d.checkCountTpl, { done: done, total: total });
+  }
+
+  // ───────────────────────── markdown / copy / share ─────────────────────────
+  function buildCalMd(){
+    var d = I18N[state.lang], x = state.calc, plat = platOf();
+    var lines = [];
+    lines.push(fill(d.mdTitleTpl, { topic: x.topic }));
+    lines.push('');
+    lines.push(fill(d.mdSubTpl, { posts: x.perWeek, mins: fmtN(x.mins), hours: fmtN(x.hours), platform: plat.name, mix: d.mixNames[state.mix] }));
+    lines.push('');
+    lines.push('| ' + [d.mdDayCol, d.mdPillarCol, d.mdIdeaCol, d.mdHookCol, d.mdTimeCol].join(' | ') + ' |');
+    lines.push('| --- | --- | --- | --- | --- |');
+    for(var i = 0; i < 7; i++){
+      var day = state.days[i];
+      if(day){
+        lines.push('| ' + [DAY_SHORT[state.lang][i], escPipe(pillarOf(day.pillar).name), escPipe(day.idea), escPipe(day.hook), day.slot].join(' | ') + ' |');
+      } else {
+        lines.push('| ' + [DAY_SHORT[state.lang][i], escPipe(d.mdRestCell), '—', '—', '—'].join(' | ') + ' |');
+      }
+    }
+    return lines.join('\n');
+  }
+
+  function buildShareUrl(){
+    var base = location.href.split('#')[0].split('?')[0];
+    var p = new URLSearchParams();
+    p.set('topic', trim($('topic').value));
+    p.set('type', state.type);
+    p.set('platform', state.platform);
+    NUM_KEYS.forEach(function(k){ p.set(k, String(Math.round(parseFloat($(k).value) || 0))); });
+    p.set('mix', state.mix);
+    p.set('lang', state.lang);
+    return base + '?' + p.toString();
+  }
+
+  function syncUrl(){
+    try {
+      if(location.protocol === 'file:') return;
+      history.replaceState(null, '', buildShareUrl());
+    } catch(e){ /* ignore */ }
+  }
+
+  function copyText(text){
+    if(navigator.clipboard && window.isSecureContext){
+      return navigator.clipboard.writeText(text).then(function(){ return true; }, function(){ return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  function legacyCopy(text){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch(e){ return false; }
+  }
+  var toastTimer = null;
+  function toast(msg){
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 2300);
+  }
+
+  function buildCopyAll(){
+    var d = I18N[state.lang], x = state.calc, plat = platOf();
+    var out = [];
+    out.push(d.copyHeader);
+    out.push(fill(d.copyInputsTpl, {
+      topic: x.topic, type: d.presetNames[state.type], platform: plat.name,
+      posts: x.perWeek, mins: fmtN(x.mins), hours: fmtN(x.hours), mix: d.mixNames[state.mix]
+    }));
+    out.push('');
+    out.push(d.copyPillarTitle);
+    for(var p = 0; p < 3; p++){
+      var pl = pillarOf(p);
+      out.push(fill(d.copyPillarRowTpl, {
+        i: p + 1, name: pl.name, share: x.share[p], week: fmtN(x.counts[p]),
+        month: fmtN(x.counts[p] * 4), desc: pl.desc
+      }));
+    }
+    out.push('');
+    out.push(d.copyCalTitle);
+    for(var i = 0; i < 7; i++){
+      var day = state.days[i];
+      if(day){
+        out.push(dayCopyText(day, x));
+      } else {
+        out.push(fill(d.copyRestRowTpl, { day: DAY_NAMES[state.lang][i] }));
+      }
+    }
+    out.push('');
+    out.push(d.copyRepTitle);
+    for(var r = 0; r < 5; r++){
+      var rp = plat.repurpose[r];
+      out.push(fill(d.copyRepRowTpl, { i: r + 1, name: rp.n, desc: rp.d, mins: fmtN(x.repMins[r]) }));
+    }
+    out.push('');
+    out.push(d.copyWeekTitle);
+    for(var w = 0; w < 4; w++){
+      var wk = WEEKS[state.lang][w];
+      out.push(fill(d.copyWeekRowTpl, {
+        w: w + 1, name: wk.name, focus: wk.focus, posts: x.perWeek,
+        outs: x.perWeek * 5, target: wk.target
+      }));
+    }
+    out.push('');
+    out.push(d.copyCheckTitle);
+    CHECKLIST[state.lang].forEach(function(c, ci){ out.push('  ' + (state.checked[ci] ? d.ckDone : d.ckTodo) + ' ' + c); });
+    out.push('');
+    out.push(d.copyFooter);
+    return out.join('\n');
+  }
+
+  // ───────────────────────── events ─────────────────────────
+  function applyPreset(key, fromClick){
+    var p = PRESETS[key];
+    if(!p) return;
+    state.preset = key;
+    state.type = key;
+    state.platform = p.platform;
+    state.mix = p.mix;
+    $('topic').value = p.topic;
+    NUM_KEYS.forEach(function(k){ $(k).value = p[k]; });
+    renderChips();
+    render(true);
+    syncUrl();
+    if(fromClick) toast(fill(I18N[state.lang].toastPreset, { name: I18N[state.lang].presetNames[key] }));
+  }
+
+  function generate(fromClick){
+    render(true);
+    syncUrl();
+    if(fromClick){
+      var r = $('results');
+      var rect = r.getBoundingClientRect();
+      if(rect.top < 0 || rect.top > window.innerHeight * 0.7){
+        r.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  }
+
+  function bindEvents(){
+    $('genBtn').addEventListener('click', function(){ generate(true); });
+    ['topic'].concat(NUM_KEYS).forEach(function(id){
+      $(id).addEventListener('input', function(){
+        if(state.preset && id !== 'topic'){ state.preset = null; renderChips(); }
+        render(false);
+        syncUrl();
+      });
+      $(id).addEventListener('keydown', function(e){
+        if(e.key === 'Enter'){ e.preventDefault(); generate(true); }
+      });
+    });
+    $('shareBtn').addEventListener('click', function(){
+      var d = I18N[state.lang], x = state.calc, plat = platOf();
+      var url = buildShareUrl();
+      var text = fill(d.shareTextTpl, { topic: x.topic, posts: x.perWeek, mins: fmtN(x.mins), platform: plat.name });
+      var isMobile = /Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent || '');
+      if(navigator.share && isMobile){
+        navigator.share({ title: d.docTitle, text: text, url: url }).catch(function(err){
+          if(err && err.name === 'AbortError') return;
+          copyText(url).then(function(ok){ if(ok) toast(d.toastShare); });
+        });
+        return;
+      }
+      copyText(url).then(function(ok){ if(ok) toast(d.toastShare); });
+    });
+    $('copyAllBtn').addEventListener('click', function(){
+      copyText(buildCopyAll()).then(function(ok){ if(ok) toast(I18N[state.lang].toastAllCopied); });
+    });
+    $('copyMdBtn').addEventListener('click', function(){
+      copyText(buildCalMd()).then(function(ok){ if(ok) toast(I18N[state.lang].toastMdCopied); });
+    });
+    $('proBtn').addEventListener('click', function(){
+      if(PRO_URL){ window.open(PRO_URL, '_blank', 'noopener'); }
+      else { toast(I18N[state.lang].toastProSoon); }
+    });
+    var langBtns = document.querySelectorAll('.lang-btn');
+    for(var i = 0; i < langBtns.length; i++){
+      (function(b){
+        b.addEventListener('click', function(){ setLang(b.dataset.lang); });
+      })(langBtns[i]);
+    }
+  }
+
+  function setLang(lang){
+    if(lang === state.lang) return;
+    state.lang = lang;
+    var btns = document.querySelectorAll('.lang-btn');
+    for(var i = 0; i < btns.length; i++){
+      btns[i].classList.toggle('active', btns[i].dataset.lang === lang);
+    }
+    applyI18n();
+    renderChips();
+    renderProList();
+    render(true);
+    syncUrl();
+  }
+
+  // ───────────────────────── init ─────────────────────────
+  function init(){
+    var params = new URLSearchParams(location.search);
+    state.lang = params.get('lang') === 'en' ? 'en' : 'ko';
+    var hasParam = params.get('topic') != null || params.get('perWeek') != null || params.get('type') != null;
+    if(hasParam){
+      state.preset = null;
+      state.type = TYPES.indexOf(params.get('type')) !== -1 ? params.get('type') : 'hustle';
+      var pref = PRESETS[state.type];
+      state.platform = PLATFORM_KEYS.indexOf(params.get('platform')) !== -1 ? params.get('platform') : pref.platform;
+      state.mix = MIX_KEYS.indexOf(params.get('mix')) !== -1 ? params.get('mix') : pref.mix;
+      $('topic').value = trim(params.get('topic')) || '';
+      NUM_KEYS.forEach(function(k){
+        var raw = params.get(k);
+        var v = (raw != null && raw !== '') ? parseFloat(raw) : NaN;
+        $(k).value = (isFinite(v) && v >= 0) ? v : pref[k];
+      });
+    } else {
+      state.preset = 'hustle';
+      state.type = 'hustle';
+      var p = PRESETS.hustle;
+      state.platform = p.platform;
+      state.mix = p.mix;
+      $('topic').value = p.topic;
+      NUM_KEYS.forEach(function(k){ $(k).value = p[k]; });
+    }
+    var btns = document.querySelectorAll('.lang-btn');
+    for(var i = 0; i < btns.length; i++){
+      btns[i].classList.toggle('active', btns[i].dataset.lang === state.lang);
+    }
+    applyI18n();
+    renderChips();
+    renderProList();
+    bindEvents();
+    render(true);
+  }
+
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+
+</script>
+</body>
+</html>
