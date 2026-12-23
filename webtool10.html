@@ -1,0 +1,2377 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>1인 부업 월 1,000만 원 역산 시뮬레이터 · 상품 믹스 & 주간 목표 분해 | 보들이 AI 실험실 무료 웹툴 10호</title>
+<meta name="description" content="목표 월 수익만 넣으면 — 상품 믹스 3단(이름·가격·매출 비중)별 필요 판매량, 전환율로 월·하루 필요 방문자, 글 1개당 방문자로 하루 콘텐츠 수, 주간 목표 분해, 전환율 민감도, 이번 달 진행률까지 거꾸로 계산해 주는 무료 웹툴. 보들이 AI 실험실 무료 웹툴 10호.">
+<meta property="og:title" content="1인 부업 월 1,000만 원 역산 시뮬레이터 · 상품 믹스 & 주간 목표 분해 | 보들이 AI 실험실 무료 웹툴 10호">
+<meta property="og:description" content="월 1,000만 원 목표를 상품 믹스·전환율·주간 목표·오늘의 행동까지 0원, 가입 없이 바로 역산해 드려요.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#17786B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%2317786B'/%3E%3Ccircle cx='20' cy='20' r='11' fill='%23FFE3BD'/%3E%3Ccircle cx='20' cy='20' r='5' fill='%23E8663C'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAF5EC;
+  --card:#FFFDF9;
+  --cream:#FBF6EE;
+  --ink:#3B2A1E;
+  --muted:#7B6A5A;
+  --faint:#9C8B7A;
+  --teal:#17786B;
+  --teal-dark:#0F5C52;
+  --teal-soft:#E4F1EE;
+  --coral:#E8663C;
+  --coral-dark:#C9502A;
+  --coral-soft:#FCEBE2;
+  --line:#E8DCCB;
+  --line-soft:#F0E7DA;
+  --shadow:0 14px 40px rgba(59,42,30,.09);
+  --radius:22px;
+  --serif:'Noto Serif KR','MaruBuri','Nanum Myeongjo',Georgia,serif;
+  --sans:'Noto Sans KR',system-ui,-apple-system,'Segoe UI',Roboto,'Malgun Gothic',sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:var(--sans);
+  color:var(--ink);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(900px 480px at 88% -100px, rgba(240,178,120,.22), transparent 62%),
+    radial-gradient(720px 520px at -10% 18%, rgba(23,120,107,.10), transparent 60%),
+    radial-gradient(700px 500px at 105% 68%, rgba(232,102,60,.08), transparent 60%),
+    linear-gradient(180deg,#FBF6EE 0%,#FAF5EC 45%,#F5EEE2 100%);
+  min-height:100vh;
+}
+button{font-family:inherit;cursor:pointer}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* ── top bar ── */
+.topbar{max-width:1060px;margin:0 auto;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{width:34px;height:34px;flex:0 0 auto;border-radius:50%;box-shadow:0 4px 12px rgba(23,120,107,.25)}
+.brand-text{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.brand-text strong{font-family:var(--serif);font-size:16px;font-weight:900;letter-spacing:-.01em}
+.brand-text span{font-size:11px;color:var(--faint);font-weight:500;white-space:nowrap}
+.brand-chip{font-size:11.5px;font-weight:700;color:var(--teal);background:var(--teal-soft);padding:4px 9px;border-radius:999px;white-space:nowrap}
+.top-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tool-link{font-size:12.5px;font-weight:700;color:var(--teal-dark);background:var(--teal-soft);padding:6px 12px;border-radius:999px;text-decoration:none;white-space:nowrap;transition:.15s}
+.tool-link:hover{background:#D4EAE5}
+.lang-toggle{display:flex;background:#F1E8DA;border-radius:999px;padding:3px;gap:2px}
+.lang-btn{border:0;background:transparent;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;color:var(--muted);transition:.15s}
+.lang-btn.active{background:var(--card);color:var(--teal);box-shadow:0 2px 8px rgba(59,42,30,.12)}
+
+/* ── layout ── */
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+
+/* ── hero ── */
+.hero{padding:26px 0 16px}
+.eyebrow{display:inline-flex;align-items:center;font-size:12.5px;font-weight:700;color:var(--teal);background:var(--teal-soft);padding:7px 13px;border-radius:999px;letter-spacing:.01em}
+.hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(30px,5.2vw,52px);line-height:1.16;letter-spacing:-.02em;margin:16px 0 12px;word-break:keep-all}
+.hero h1 em{font-style:normal;color:var(--coral)}
+.hero .lead{margin:0;font-size:16px;color:var(--muted);max-width:720px;line-height:1.72;word-break:keep-all}
+.hero-stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.stat{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.stat::before{content:"✓";color:var(--teal);font-weight:700}
+
+/* ── input panel ── */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin-top:10px}
+.mini-label{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:7px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:#FFF9F1;color:var(--ink);border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:600;transition:.15s}
+.chip:hover{border-color:var(--teal);color:var(--teal)}
+.chip.active{background:var(--teal);border-color:var(--teal);color:#fff;box-shadow:0 6px 14px rgba(23,120,107,.25)}
+.platform-tip{margin:8px 2px 0;font-size:12.5px;color:var(--faint);min-height:18px;word-break:keep-all}
+.opt-row{margin-top:18px}
+.form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 14px;margin-top:18px}
+.fld.span2{grid-column:span 2}
+.field-label{display:block;font-size:13px;font-weight:700;color:var(--ink);margin-bottom:7px}
+.fld input{
+  width:100%;height:52px;border:1.5px solid var(--line);border-radius:14px;background:#FFFCF7;
+  padding:0 14px;font-family:var(--sans);font-size:16px;font-weight:700;color:var(--ink);outline:none;
+  transition:border-color .15s,box-shadow .15s;font-variant-numeric:tabular-nums;
+  -moz-appearance:textfield;appearance:textfield;
+}
+.fld input[type=number]::-webkit-outer-spin-button,
+.fld input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.fld input:focus{border-color:var(--teal);box-shadow:0 0 0 4px rgba(23,120,107,.14)}
+.fld input::placeholder{color:#B4A595;font-weight:500}
+.hint{margin:6px 2px 0;font-size:11.5px;color:var(--faint);line-height:1.45;word-break:keep-all}
+.calc-row{display:flex;align-items:center;gap:14px;margin-top:22px;flex-wrap:wrap}
+.btn-primary{height:56px;padding:0 26px;border:0;border-radius:16px;background:var(--coral);color:#fff;font-size:16px;font-weight:700;white-space:nowrap;box-shadow:0 8px 20px rgba(232,102,60,.28);transition:background .15s,transform .12s}
+.btn-primary:hover{background:var(--coral-dark);transform:translateY(-1px)}
+.btn-primary:active{transform:translateY(0)}
+.calc-note{font-size:12.5px;color:var(--faint)}
+
+/* ── results ── */
+.results{margin-top:34px;scroll-margin-top:14px}
+.result-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.time-pill{display:inline-flex;font-size:12px;font-weight:700;color:var(--teal);background:var(--teal-soft);padding:5px 10px;border-radius:999px;margin-bottom:8px}
+.result-head h2{font-family:var(--serif);font-size:28px;margin:0;font-weight:900;letter-spacing:-.01em}
+.head-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn-ghost{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:9px 13px;font-size:13px;font-weight:700;transition:.15s}
+.btn-ghost:hover{border-color:var(--teal);color:var(--teal)}
+.btn-teal{border:0;background:var(--teal);color:#fff;border-radius:12px;padding:10px 16px;font-size:13px;font-weight:700;box-shadow:0 6px 16px rgba(23,120,107,.25);transition:.15s}
+.btn-teal:hover{background:var(--teal-dark)}
+
+.hero-card{
+  margin-top:14px;border-radius:26px;padding:26px 28px 24px;color:#FDF6EA;position:relative;overflow:hidden;
+  background:radial-gradient(520px 260px at 100% 0%, rgba(232,102,60,.34), transparent 65%),linear-gradient(135deg,#11544B,#17786B 55%,#1E8A7B);
+  box-shadow:0 18px 44px rgba(15,92,82,.28);
+}
+.hc-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hc-label{font-size:13.5px;font-weight:700;color:rgba(253,246,234,.85);letter-spacing:.02em}
+.hc-badge{display:inline-flex;align-items:center;font-size:12px;font-weight:800;padding:5px 11px;border-radius:999px;background:rgba(255,224,184,.2);color:#FFE0B8;white-space:nowrap}
+.hc-badge.hide{display:none}
+.hc-hook{font-family:var(--serif);font-size:clamp(24px,4.4vw,40px);font-weight:900;color:#FFE0B8;line-height:1.28;margin:12px 0 8px;letter-spacing:-.01em;word-break:keep-all;font-variant-numeric:tabular-nums}
+.hc-formula{margin:0;font-size:13.5px;color:rgba(253,246,234,.86);word-break:keep-all}
+.hc-comment{margin:8px 0 0;font-size:13.5px;font-weight:700;color:#FBF3E6;word-break:keep-all}
+
+.kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 8px 26px rgba(59,42,30,.06);margin-top:14px}
+.kpi-grid .card{margin-top:0}
+.kpi-label{display:inline-block;font-size:12px;font-weight:700;color:var(--teal);background:var(--teal-soft);padding:4px 10px;border-radius:999px}
+.kpi-value{font-family:var(--serif);font-size:26px;font-weight:900;margin:11px 0 5px;letter-spacing:-.01em;line-height:1.22;word-break:keep-all;font-variant-numeric:tabular-nums}
+.kpi-sub{margin:0;font-size:12px;color:var(--muted);line-height:1.55;word-break:keep-all}
+.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.card-head h3{font-family:var(--serif);font-size:21px;margin:0 0 3px;font-weight:900;letter-spacing:-.01em}
+.card-sub{margin:0;font-size:12.5px;color:var(--faint);word-break:keep-all}
+.count-pill{font-size:12px;font-weight:800;color:var(--teal);background:var(--teal-soft);padding:5px 11px;border-radius:999px;white-space:nowrap}
+
+/* tier cards */
+.tier-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:4px}
+.tier-card{display:flex;flex-direction:column;background:var(--cream);border:1.5px solid var(--line-soft);border-radius:20px;padding:18px;min-width:0}
+.tier-card.featured{border-color:#9ECCC4;background:linear-gradient(180deg,#FFFDF9,#F2F9F7);box-shadow:0 10px 26px rgba(23,120,107,.12)}
+.tier-badge{align-self:flex-start;font-size:11.5px;font-weight:800;color:var(--teal-dark);background:var(--teal-soft);padding:4px 10px;border-radius:999px}
+.tier-card.featured .tier-badge{background:var(--teal);color:#fff}
+.tier-title{font-family:var(--serif);font-size:18px;font-weight:900;letter-spacing:-.01em;margin:10px 0 2px;line-height:1.32;word-break:keep-all}
+.tier-sub{margin:0 0 12px;font-size:12px;color:var(--muted);word-break:keep-all}
+.tier-price-row{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.tier-price{font-family:var(--serif);font-size:28px;font-weight:900;letter-spacing:-.01em;color:var(--teal-dark);line-height:1.1;font-variant-numeric:tabular-nums}
+.tier-per{font-size:12px;font-weight:700;color:var(--muted)}
+.tier-orig{margin-top:3px;font-size:12.5px;color:var(--faint);text-decoration:line-through}
+.tier-early{display:inline-block;align-self:flex-start;margin-top:7px;font-size:11.5px;font-weight:800;color:var(--coral-dark);background:var(--coral-soft);padding:3px 9px;border-radius:999px}
+.tier-feat{list-style:none;margin:12px 0 14px;padding:0;display:grid;gap:6px}
+.tier-feat li{position:relative;padding-left:17px;font-size:12.5px;line-height:1.5;word-break:keep-all}
+.tier-feat li::before{content:"✓";position:absolute;left:0;top:0;color:var(--teal);font-weight:800}
+.tier-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:12px;border-top:1px dashed var(--line)}
+.tier-stat{background:var(--card);border:1px solid var(--line-soft);border-radius:12px;padding:8px 9px;min-width:0}
+.tier-stat b{display:block;font-family:var(--serif);font-size:16px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.25}
+.tier-stat span{display:block;font-size:10.5px;color:var(--muted);line-height:1.35}
+.tier-daily{margin:10px 0 0;font-size:11.5px;color:var(--faint);text-align:center}
+
+/* mix table */
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:4px}
+.calc-table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:620px}
+.calc-table th{font-size:11.5px;font-weight:800;color:var(--muted);text-align:right;padding:8px 9px;border-bottom:1.5px solid var(--line);white-space:nowrap}
+.calc-table th:first-child,.calc-table td:first-child{text-align:left}
+.calc-table td{padding:10px 9px;border-bottom:1px dashed var(--line-soft);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.calc-table td:first-child{font-weight:700}
+.calc-table tfoot td{font-weight:800;color:var(--teal-dark);border-top:1.5px solid var(--line);border-bottom:0}
+.solo-wrap{margin-top:14px;padding:14px;border-radius:16px;background:var(--cream);border:1px solid var(--line-soft)}
+.solo-label{display:block;font-size:12px;font-weight:800;color:var(--muted);margin-bottom:8px;word-break:keep-all}
+.solo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.solo-item{background:var(--card);border:1px solid var(--line-soft);border-radius:12px;padding:10px 11px;font-size:12.5px;font-weight:700;line-height:1.45;word-break:keep-all}
+
+/* bundle box */
+.bundle-box{margin-top:4px;border-radius:20px;padding:20px;background:linear-gradient(180deg,#FFF9F1,#F9F2E7);border:1.5px dashed #E2C9A8}
+.bundle-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bundle-badge{font-size:11.5px;font-weight:800;color:#fff;background:var(--coral);padding:4px 10px;border-radius:999px}
+.bundle-name{font-family:var(--serif);font-size:19px;font-weight:900;letter-spacing:-.01em;margin:0;word-break:keep-all}
+.bundle-parts{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.bundle-part{font-size:12px;font-weight:700;color:var(--teal-dark);background:var(--teal-soft);border-radius:999px;padding:5px 10px;word-break:keep-all}
+.bundle-price-row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:14px}
+.bundle-sum{font-size:13.5px;color:var(--faint);text-decoration:line-through}
+.bundle-price{font-family:var(--serif);font-size:34px;font-weight:900;color:var(--teal-dark);line-height:1;font-variant-numeric:tabular-nums}
+.bundle-save{font-size:12px;font-weight:800;color:var(--coral-dark);background:var(--coral-soft);padding:4px 9px;border-radius:999px}
+.bundle-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.bundle-stat{background:var(--card);border:1px solid var(--line-soft);border-radius:12px;padding:10px 11px;min-width:0}
+.bundle-stat b{display:block;font-family:var(--serif);font-size:16px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.25;word-break:keep-all}
+.bundle-stat span{display:block;font-size:10.5px;color:var(--muted);line-height:1.35}
+
+/* promo list */
+.fc-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.fc-item{display:flex;gap:10px;align-items:flex-start;padding:13px 14px;background:var(--cream);border:1px solid var(--line-soft);border-radius:14px}
+.fc-body{flex:1 1 auto;min-width:0}
+.fc-badge{display:inline-block;font-size:11.5px;font-weight:800;color:var(--teal-dark);background:var(--teal-soft);padding:3px 9px;border-radius:999px;margin-bottom:5px}
+.fc-text{display:block;font-size:14.5px;font-weight:700;line-height:1.62;word-break:keep-all}
+.st-tip{display:block;margin-top:8px;font-size:12.5px;color:var(--muted);line-height:1.55;word-break:keep-all}
+.st-tip::before{content:"💡 "}
+.hook-copy{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--teal-dark);border-radius:10px;padding:6px 10px;font-size:12px;font-weight:700;transition:.15s;white-space:nowrap}
+.hook-copy:hover{border-color:var(--teal);background:var(--teal-soft)}
+
+/* diag */
+.diag-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.diag-list li{display:flex;gap:10px;align-items:flex-start;padding:11px 13px;background:var(--cream);border:1px solid var(--line-soft);border-radius:14px;font-size:14px;line-height:1.62;word-break:keep-all}
+.diag-list li::before{content:"✓";flex:0 0 auto;width:21px;height:21px;border-radius:50%;background:var(--teal-soft);color:var(--teal);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.diag-list li.warn{background:var(--coral-soft);border-color:#F6D7C8}
+.diag-list li.warn::before{content:"!";background:#F9D3C1;color:var(--coral-dark)}
+
+/* checklist */
+.check-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ck-item{display:flex;align-items:flex-start;gap:11px;padding:11px 13px;background:var(--cream);border:1px solid var(--line-soft);border-radius:14px;font-size:14.5px;line-height:1.55;word-break:keep-all;cursor:pointer;transition:.15s}
+.ck-item:hover{border-color:#BFDAD5}
+.ck-item input{flex:0 0 auto;width:20px;height:20px;margin:2px 0 0;accent-color:var(--teal);cursor:pointer}
+.ck-item.done{background:var(--teal-soft);border-color:#BFDAD5;color:var(--teal-dark)}
+.ck-item.done .ck-text{text-decoration:line-through;opacity:.8}
+.ck-text{flex:1}
+
+.credit-box{margin-top:16px;text-align:center;padding:14px 16px;border-radius:16px;background:linear-gradient(180deg,#FFF9F1,#FBF3E7);border:1px solid var(--line-soft)}
+.credit-brand{font-family:var(--serif);font-weight:900;color:var(--teal);font-size:14px}
+.credit-pro{margin:4px 0 0;font-size:12.5px;color:var(--coral-dark);font-weight:700}
+
+/* ── cross link ── */
+.cross{margin-top:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cross-card{display:flex;flex-direction:column;gap:4px;background:var(--card);border:1.5px dashed #BFDAD5;border-radius:20px;padding:18px 20px;text-decoration:none;color:var(--ink);box-shadow:0 8px 22px rgba(59,42,30,.05);transition:.15s}
+.cross-card:hover{border-style:solid;border-color:var(--teal);transform:translateY(-1px)}
+.cross-badge{align-self:flex-start;font-size:11.5px;font-weight:700;color:var(--teal);background:var(--teal-soft);padding:3px 9px;border-radius:999px}
+.cross-title{font-family:var(--serif);font-size:17px;font-weight:900;color:var(--teal-dark);letter-spacing:-.01em;line-height:1.35;word-break:keep-all}
+.cross-sub{font-size:12.5px;color:var(--muted);word-break:keep-all}
+
+/* ── pro banner ── */
+.pro{margin-top:22px;border-radius:26px;padding:26px 26px 28px;background:radial-gradient(500px 240px at 100% 0%, rgba(232,102,60,.32), transparent 65%),linear-gradient(135deg,#125C53,#17786B 55%,#1E8A7B);color:#FDF6EA;box-shadow:0 18px 44px rgba(15,92,82,.28);position:relative;overflow:hidden}
+.pro-badge{display:inline-block;background:var(--coral);color:#fff;font-size:12px;font-weight:800;padding:5px 11px;border-radius:999px;letter-spacing:.02em}
+.pro h2{font-family:var(--serif);font-size:26px;margin:12px 0 4px;font-weight:900;letter-spacing:-.01em;word-break:keep-all}
+.pro-lead{margin:0;font-size:14px;color:rgba(253,246,234,.82);max-width:600px;word-break:keep-all}
+.price-row{display:flex;align-items:baseline;gap:10px;margin:16px 0 12px;flex-wrap:wrap}
+.price-reg{font-size:14px;color:rgba(253,246,234,.65);text-decoration:line-through}
+.price-now{font-family:var(--serif);font-size:40px;font-weight:900;color:#FFE0B8;line-height:1}
+.price-note{font-size:12.5px;font-weight:700;background:rgba(255,224,184,.16);color:#FFE0B8;padding:4px 9px;border-radius:999px}
+.pro-list{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:8px}
+.pro-list li{display:flex;gap:9px;align-items:flex-start;font-size:14px;color:#FBF3E6;line-height:1.5;word-break:keep-all}
+.pro-list li::before{content:"✓";flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:rgba(255,224,184,.22);color:#FFE0B8;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.btn-pro{border:0;background:#FFF4E2;color:var(--teal-dark);font-weight:800;font-size:15px;border-radius:14px;padding:13px 22px;box-shadow:0 10px 22px rgba(0,0,0,.16);transition:.15s}
+.btn-pro:hover{background:#fff;transform:translateY(-1px)}
+.pro-link{display:inline-block;margin-left:14px;font-size:13px;font-weight:700;color:#FFE0B8;text-decoration:underline;text-underline-offset:3px}
+.pro-link:hover{color:#fff}
+
+/* ── footer ── */
+footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:center;color:var(--muted);font-size:12.5px}
+.foot-credit{font-family:var(--serif);font-weight:900;font-size:14px;color:var(--teal)}
+.foot-line{margin-top:4px}
+.foot-tag{margin-top:6px;font-family:var(--serif);font-size:13px;color:var(--ink);font-weight:700}
+
+/* ── toast ── */
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);background:#3B2A1E;color:#FFF6E9;font-size:13.5px;font-weight:700;padding:11px 18px;border-radius:999px;box-shadow:0 12px 28px rgba(59,42,30,.3);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:99;max-width:calc(100vw - 32px);text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.pop{animation:pop .3s ease}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+@media(max-width:860px){
+  .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fld.span2{grid-column:span 2}
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cross{grid-template-columns:1fr}
+  .tier-grid{grid-template-columns:1fr}
+  .bundle-stats{grid-template-columns:1fr}
+  .solo-grid{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .wrap{padding:0 14px}
+  .topbar{padding:14px 16px}
+  .brand-text span{display:none}
+  .hero{padding:14px 0 12px}
+  .hero .lead{font-size:15px}
+  .panel{padding:16px}
+  .form-grid{grid-template-columns:1fr;gap:14px}
+  .fld.span2{grid-column:auto}
+  .btn-primary{width:100%}
+  .calc-row{gap:10px}
+  .card{padding:17px}
+  .result-head h2{font-size:24px}
+  .hero-card{padding:22px 18px 20px;border-radius:22px}
+  .kpi-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .kpi-value{font-size:22px}
+  .fc-item{flex-wrap:wrap}
+  .fc-item .hook-copy{margin-left:0}
+  .pro{padding:22px 18px 24px;border-radius:22px}
+  .pro h2{font-size:22px}
+  .price-now{font-size:34px}
+  .pro-link{display:block;margin:12px 0 0}
+  .credit-box{padding:12px 12px}
+  .bundle-price{font-size:30px}
+}
+
+/* ── webtool 7 additions: weekly content calendar ── */
+.day-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:4px}
+.day-card{display:flex;flex-direction:column;gap:6px;background:var(--cream);border:1.5px solid var(--line-soft);border-radius:16px;padding:12px 13px;min-width:0}
+.day-card.rest{background:transparent;border-style:dashed;color:var(--faint);justify-content:center;align-items:center;text-align:center;min-height:150px}
+.day-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.day-name{font-family:var(--serif);font-weight:900;font-size:15px;letter-spacing:-.01em}
+.day-time{font-size:11px;font-weight:800;color:var(--teal-dark);background:var(--teal-soft);padding:2px 8px;border-radius:999px;white-space:nowrap}
+.day-pillar{align-self:flex-start;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--teal-soft);color:var(--teal-dark);word-break:keep-all}
+.day-pillar.p1{background:var(--coral-soft);color:var(--coral-dark)}
+.day-pillar.p2{background:#F6EFD8;color:#8A6A1F}
+.day-idea{font-size:13px;font-weight:700;line-height:1.48;word-break:keep-all}
+.day-hook{font-size:11.5px;color:var(--muted);line-height:1.48;word-break:keep-all}
+.day-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:6px;padding-top:8px;border-top:1px dashed var(--line);flex-wrap:wrap}
+.day-mins{font-size:10.5px;color:var(--faint);font-weight:700}
+.day-copy{border:1px solid var(--line);background:var(--card);color:var(--teal-dark);border-radius:8px;padding:4px 9px;font-size:11px;font-weight:700;transition:.15s}
+.day-copy:hover{border-color:var(--teal);background:var(--teal-soft)}
+.day-rest-title{font-family:var(--serif);font-size:14px;font-weight:900;color:var(--muted)}
+.day-rest-sub{font-size:11.5px;color:var(--faint);line-height:1.45;word-break:keep-all}
+
+.rep-list{display:grid;gap:8px}
+.rep-row{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;background:var(--cream);border:1px solid var(--line-soft);border-radius:14px}
+.rep-num{flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.rep-main{flex:1 1 auto;min-width:0}
+.rep-name{display:block;font-size:14px;font-weight:700;line-height:1.45;word-break:keep-all}
+.rep-desc{display:block;font-size:12px;color:var(--muted);line-height:1.5;word-break:keep-all;margin-top:2px}
+.rep-time{flex:0 0 auto;font-size:12px;font-weight:800;color:var(--teal-dark);background:var(--teal-soft);padding:3px 9px;border-radius:999px;white-space:nowrap}
+.rep-note{margin:0 0 10px;font-size:12.5px;color:var(--muted);word-break:keep-all}
+
+.week-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.week-card{background:var(--cream);border:1.5px solid var(--line-soft);border-radius:18px;padding:15px 16px;min-width:0}
+.week-badge{display:inline-block;font-size:11.5px;font-weight:800;color:var(--teal-dark);background:var(--teal-soft);padding:3px 9px;border-radius:999px}
+.week-title{font-family:var(--serif);font-size:17px;font-weight:900;margin:8px 0 3px;letter-spacing:-.01em;word-break:keep-all}
+.week-focus{font-size:12.5px;color:var(--muted);margin:0;line-height:1.55;word-break:keep-all}
+.week-stats{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.week-stat{font-size:11px;font-weight:700;background:var(--card);border:1px solid var(--line-soft);border-radius:999px;padding:3px 9px;word-break:keep-all}
+@media(max-width:860px){
+  .week-grid{grid-template-columns:1fr}
+  .day-grid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+}
+@media(max-width:640px){
+  .day-grid{grid-template-columns:1fr}
+  .day-card.rest{min-height:0}
+}
+
+
+/* ── webtool 8: retention message cards ── */
+.msg-list{display:grid;gap:12px}
+.msg-card{display:flex;flex-direction:column;gap:8px;background:var(--cream);border:1px solid var(--line-soft);border-radius:18px;padding:16px 18px;min-width:0}
+.msg-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.msg-day{font-size:11.5px;font-weight:800;color:#fff;background:var(--teal);padding:3px 9px;border-radius:999px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.msg-card.is-cs .msg-day{background:var(--coral)}
+.msg-title{font-family:var(--serif);font-size:17px;font-weight:900;letter-spacing:-.01em;flex:1 1 auto;min-width:0;word-break:keep-all;line-height:1.35}
+.msg-char{font-size:11.5px;font-weight:700;color:var(--teal-dark);background:var(--teal-soft);padding:3px 9px;border-radius:999px;white-space:nowrap}
+.msg-char.over{color:var(--coral-dark);background:var(--coral-soft)}
+.msg-copy{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--teal-dark);border-radius:10px;padding:6px 11px;font-size:12px;font-weight:700;transition:.15s;white-space:nowrap}
+.msg-copy:hover{border-color:var(--teal);background:var(--teal-soft)}
+.msg-subject{font-size:12.5px;font-weight:700;color:var(--teal-dark);background:var(--teal-soft);border-radius:10px;padding:7px 10px;word-break:keep-all}
+.msg-body{white-space:pre-line;font-size:14.5px;line-height:1.72;background:var(--card);border:1px solid var(--line-soft);border-radius:14px;padding:13px 14px;word-break:keep-all}
+.msg-why{margin:0;font-size:12.5px;color:var(--muted);line-height:1.55;word-break:keep-all}
+.msg-why::before{content:"💡 "}
+@media(max-width:640px){
+  .msg-card{padding:14px}
+  .msg-body{font-size:14px;padding:12px}
+  .msg-title{font-size:16px}
+  .head-actions .btn-ghost,.head-actions .btn-teal{flex:1 1 auto;text-align:center}
+}
+
+
+/* ── webtool 9: launch timeline & retro ── */
+.fld{min-width:0}
+.tl-list{display:grid;gap:12px}
+.tl-day{display:flex;flex-direction:column;gap:10px;background:var(--cream);border:1px solid var(--line-soft);border-radius:18px;padding:16px 18px;min-width:0}
+.tl-day.is-dday{border-color:#F0B28C;background:linear-gradient(180deg,#FFF6EF,#FCEBE2)}
+.tl-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tl-badge{font-size:11.5px;font-weight:800;color:#fff;background:var(--teal);padding:3px 9px;border-radius:999px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tl-day.is-dday .tl-badge{background:var(--coral)}
+.tl-date{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.tl-title{font-family:var(--serif);font-size:17px;font-weight:900;letter-spacing:-.01em;margin:0;flex:1 1 auto;min-width:0;word-break:keep-all;line-height:1.35}
+.tl-tasks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.tl-tasks .ck-item{background:var(--card)}
+.tl-promo-row{display:flex;align-items:stretch;gap:8px}
+.tl-promo{margin:0;flex:1 1 auto;min-width:0;white-space:pre-line;font-size:14px;line-height:1.65;background:var(--card);border:1px solid var(--line-soft);border-radius:14px;padding:11px 13px;word-break:keep-all}
+.tl-copy{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--teal-dark);border-radius:10px;padding:7px 11px;font-size:12px;font-weight:700;transition:.15s;white-space:nowrap}
+.tl-copy:hover{border-color:var(--teal);background:var(--teal-soft)}
+.tl-tip{margin:0;font-size:12.5px;color:var(--muted);line-height:1.55;word-break:keep-all}
+.tl-tip::before{content:"💡 "}
+
+.retro-fields{margin-top:2px}
+.retro-card{margin-top:16px;border-radius:22px;padding:22px 24px 20px;color:#FDF6EA;position:relative;overflow:hidden;
+  background:radial-gradient(520px 260px at 100% 0%, rgba(232,102,60,.34), transparent 65%),linear-gradient(135deg,#11544B,#17786B 55%,#1E8A7B);
+  box-shadow:0 18px 44px rgba(15,92,82,.28)}
+.retro-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.retro-label{font-size:13.5px;font-weight:700;color:rgba(253,246,234,.85);letter-spacing:.02em}
+.retro-badge{display:inline-flex;align-items:center;font-size:12px;font-weight:800;padding:5px 11px;border-radius:999px;background:rgba(255,224,184,.2);color:#FFE0B8;white-space:nowrap}
+.retro-rate{font-family:var(--serif);font-size:clamp(24px,4.4vw,40px);font-weight:900;color:#FFE0B8;line-height:1.28;margin:12px 0 4px;letter-spacing:-.01em;word-break:keep-all;font-variant-numeric:tabular-nums}
+.retro-grade{margin:0;font-size:15px;font-weight:800;color:#FBF3E6;word-break:keep-all}
+.retro-hint{margin:6px 0 0;font-size:13.5px;color:rgba(253,246,234,.88);word-break:keep-all}
+.retro-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+.retro-metric{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:11px 12px;min-width:0;display:flex;flex-direction:column;gap:3px}
+.retro-metric span{font-size:11.5px;font-weight:700;color:rgba(253,246,234,.8);word-break:keep-all}
+.retro-metric strong{font-size:17px;font-weight:900;color:#FFE0B8;font-variant-numeric:tabular-nums;word-break:keep-all}
+.retro-actions{margin-top:14px}
+.sub-h{margin:18px 0 8px;font-family:var(--serif);font-size:16px;font-weight:900;letter-spacing:-.01em;color:var(--ink);word-break:keep-all}
+.retro-q{margin:0;padding-left:20px;display:grid;gap:6px;font-size:14px;line-height:1.6;color:var(--ink);word-break:keep-all}
+.retro-q li::marker{color:var(--teal);font-weight:800}
+@media(max-width:640px){
+  .tl-day{padding:14px}
+  .tl-title{font-size:16px}
+  .tl-promo-row{flex-direction:column}
+  .tl-copy{align-self:flex-start}
+  .retro-card{padding:18px 16px}
+  .retro-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* ── webtool 10 additions: monthly goal reverse simulator ── */
+.mix-list{display:grid;gap:10px}
+.mix-row{display:grid;grid-template-columns:1.5fr 1fr .8fr;gap:10px;align-items:end;background:var(--cream);border:1px solid var(--line-soft);border-radius:16px;padding:12px 14px;min-width:0}
+.mix-row .fld input{height:46px;font-size:15px}
+.mix-name{font-weight:700}
+.mix-bar{display:block;height:5px;border-radius:999px;background:var(--line-soft);margin-top:6px;overflow:hidden;max-width:170px}
+.mix-bar i{display:block;height:100%;background:var(--teal);border-radius:999px}
+.calc-table td.mix-cell{white-space:normal;min-width:150px}
+.calc-table tr.is-base td{background:var(--teal-soft);font-weight:800}
+.ladder{display:grid;gap:6px}
+.lad-step{display:flex;gap:12px;align-items:center;padding:13px 15px;background:var(--cream);border:1px solid var(--line-soft);border-radius:16px;min-width:0}
+.lad-num{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+.lad-body{flex:1 1 auto;min-width:0}
+.lad-label{display:block;font-size:12px;font-weight:800;color:var(--teal-dark);letter-spacing:.01em}
+.lad-val{display:block;font-family:var(--serif);font-size:22px;font-weight:900;line-height:1.25;letter-spacing:-.01em;font-variant-numeric:tabular-nums;word-break:keep-all}
+.lad-sub{display:block;margin-top:2px;font-size:12px;color:var(--muted);line-height:1.5;word-break:keep-all}
+.lad-arrow{text-align:center;font-size:13px;color:var(--faint);line-height:1;margin:-2px 0}
+.prog{height:14px;border-radius:999px;background:var(--line-soft);overflow:hidden;margin-top:4px}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),#2AA391);border-radius:999px;transition:width .25s}
+.pace-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:14px}
+.pace-item{background:var(--cream);border:1px solid var(--line-soft);border-radius:14px;padding:11px 12px;min-width:0}
+.pace-item span{display:block;font-size:11px;font-weight:700;color:var(--muted);line-height:1.35;word-break:keep-all}
+.pace-item b{display:block;margin-top:3px;font-family:var(--serif);font-size:17px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.25;word-break:keep-all}
+@media(max-width:860px){
+  .pace-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:640px){
+  .mix-row{grid-template-columns:1fr 1fr}
+  .mix-row .fld:first-child{grid-column:span 2}
+  .pace-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lad-val{font-size:19px}
+}
+
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#17786B"/><circle cx="20" cy="20" r="11" fill="#FFE3BD"/><circle cx="20" cy="20" r="5" fill="#E8663C"/></svg>
+    <div class="brand-text">
+      <strong data-i18n="brandName">보들이 AI 실험실</strong>
+      <span data-i18n="topTag">0원부터 시작하는 보들이의 AI 실험실</span>
+    </div>
+    <span class="brand-chip" data-i18n="brandChip">무료 웹툴 10호</span>
+  </div>
+  <div class="top-right">
+    <a class="tool-link" href="index.html" data-i18n="tool1Link">웹툴 1호 · 후킹 문구</a>
+    <a class="tool-link" href="webtool2.html" data-i18n="tool2Link">웹툴 2호 · 손익분기</a>
+    <a class="tool-link" href="webtool3.html" data-i18n="tool3Link">웹툴 3호 · 쇼츠 대본</a>
+    <a class="tool-link" href="webtool4.html" data-i18n="tool4Link">웹툴 4호 · 상세 카피</a>
+    <a class="tool-link" href="webtool5.html" data-i18n="tool5Link">웹툴 5호 · CTA 유입</a>
+    <a class="tool-link" href="webtool6.html" data-i18n="tool6Link">웹툴 6호 · 가격 사다리</a>
+    <a class="tool-link" href="webtool7.html" data-i18n="tool7Link">웹툴 7호 · 주간 캘린더</a>
+    <a class="tool-link" href="webtool8.html" data-i18n="tool8Link">웹툴 8호 · 리텐션 메시지</a>
+    <a class="tool-link" href="webtool9.html" data-i18n="tool9Link">웹툴 9호 · 런칭 타임라인 →</a>
+    <div class="lang-toggle" role="group" aria-label="Language / 언어">
+      <button type="button" class="lang-btn active" data-lang="ko">한국어</button>
+      <button type="button" class="lang-btn" data-lang="en">EN</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <span class="eyebrow" data-i18n="heroEyebrow">● 0원 · 가입 없이 바로 쓰는 무료 웹툴</span>
+    <h1 data-i18n="heroTitle">1인 부업 <em>월 1,000만 원</em> 역산 시뮬레이터<br>상품 믹스 &amp; 주간 목표 분해</h1>
+    <p class="lead" data-i18n="heroLead">목표 월 수익과 상품 믹스 3단(이름·가격·매출 비중), 전환율만 넣으면 — 상품별 필요 판매량, 월·하루 필요 방문자, 하루에 쓸 글 수, 주간 목표 분해, 전환율 민감도, 이번 달 진행률과 오늘의 행동까지 거꾸로 계산해요. 값을 바꾸면 결과도 바로 바뀌어요.</p>
+    <div class="hero-stats">
+      <span class="stat" data-i18n="stat1">월 1,000만 원 → 하루 판매·방문자</span>
+      <span class="stat" data-i18n="stat2">상품 믹스 3단별 필요 판매량</span>
+      <span class="stat" data-i18n="stat3">주간 목표 분해 (4주 + 2일)</span>
+      <span class="stat" data-i18n="stat4">전환율 민감도 · 오늘의 행동 5가지</span>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="calcTitle">
+    <h2 id="calcTitle" class="sr-only" data-i18n="calcTitle">입력</h2>
+    <div>
+      <span class="mini-label" data-i18n="goalLabel">목표 월 수익 빠르게 고르기</span>
+      <div class="chips" id="goalChips" role="group" aria-label="Goals"></div>
+    </div>
+
+    <div style="margin-top:16px">
+      <span class="mini-label" data-i18n="presetLabel">예시 상품 믹스로 채우기</span>
+      <div class="chips" id="presetChips" role="group" aria-label="Presets"></div>
+      <p class="platform-tip" id="presetTip"></p>
+    </div>
+
+    <div class="form-grid">
+      <div class="fld">
+        <label class="field-label" for="target" data-i18n="fTarget">목표 월 수익 (원)</label>
+        <input id="target" type="number" inputmode="numeric" min="0" step="100000" autocomplete="off" placeholder="예: 10000000">
+        <p class="hint" data-i18n="hTarget">한 달에 벌고 싶은 금액 — 이 숫자에서 거꾸로 계산해요</p>
+      </div>
+      <div class="fld">
+        <label class="field-label" for="conv" data-i18n="fConv">방문자 → 구매 전환율 (%)</label>
+        <input id="conv" type="number" inputmode="decimal" min="0" step="0.1" autocomplete="off" placeholder="예: 2">
+        <p class="hint" data-i18n="hConv">방문 100명 중 몇 명이 구매하는지 — 보수적으로 잡아요</p>
+      </div>
+      <div class="fld">
+        <label class="field-label" for="perPost" data-i18n="fPerPost">글 1개당 평균 방문자 (명)</label>
+        <input id="perPost" type="number" inputmode="numeric" min="0" step="1" autocomplete="off" placeholder="예: 30">
+        <p class="hint" data-i18n="hPerPost">콘텐츠 1개가 데려오는 방문자 수 — 하루에 쓸 글 수를 역산해요</p>
+      </div>
+      <div class="fld">
+        <label class="field-label" for="current" data-i18n="fCurrent">이번 달 현재 수익 (원, 선택)</label>
+        <input id="current" type="number" inputmode="numeric" min="0" step="1000" autocomplete="off" placeholder="예: 0">
+        <p class="hint" data-i18n="hCurrent">지금까지 번 금액 — 진행률과 남은 하루 페이스를 보여요</p>
+      </div>
+    </div>
+
+    <div class="opt-row">
+      <span class="mini-label" data-i18n="mixLabel">상품 믹스 3단 — 이름 · 가격(원) · 매출 비중(%)</span>
+      <div class="mix-list" id="mixList">
+        <div class="mix-row">
+          <div class="fld">
+            <label class="field-label" for="pName1" data-i18n="mixName1">상품 1 · 이름</label>
+            <input id="pName1" type="text" maxlength="40" autocomplete="off" placeholder="예: 입문 위로 에세이">
+          </div>
+          <div class="fld">
+            <label class="field-label" for="pPrice1" data-i18n="mixPrice">가격 (원)</label>
+            <input id="pPrice1" type="number" inputmode="numeric" min="0" step="100" autocomplete="off" placeholder="예: 9900">
+          </div>
+          <div class="fld">
+            <label class="field-label" for="pShare1" data-i18n="mixShare">매출 비중 (%)</label>
+            <input id="pShare1" type="number" inputmode="decimal" min="0" step="1" autocomplete="off" placeholder="예: 50">
+          </div>
+        </div>
+        <div class="mix-row">
+          <div class="fld">
+            <label class="field-label" for="pName2" data-i18n="mixName2">상품 2 · 이름</label>
+            <input id="pName2" type="text" maxlength="40" autocomplete="off" placeholder="예: 입문 위로 에세이">
+          </div>
+          <div class="fld">
+            <label class="field-label" for="pPrice2" data-i18n="mixPrice">가격 (원)</label>
+            <input id="pPrice2" type="number" inputmode="numeric" min="0" step="100" autocomplete="off" placeholder="예: 9900">
+          </div>
+          <div class="fld">
+            <label class="field-label" for="pShare2" data-i18n="mixShare">매출 비중 (%)</label>
+            <input id="pShare2" type="number" inputmode="decimal" min="0" step="1" autocomplete="off" placeholder="예: 50">
+          </div>
+        </div>
+        <div class="mix-row">
+          <div class="fld">
+            <label class="field-label" for="pName3" data-i18n="mixName3">상품 3 · 이름</label>
+            <input id="pName3" type="text" maxlength="40" autocomplete="off" placeholder="예: 입문 위로 에세이">
+          </div>
+          <div class="fld">
+            <label class="field-label" for="pPrice3" data-i18n="mixPrice">가격 (원)</label>
+            <input id="pPrice3" type="number" inputmode="numeric" min="0" step="100" autocomplete="off" placeholder="예: 9900">
+          </div>
+          <div class="fld">
+            <label class="field-label" for="pShare3" data-i18n="mixShare">매출 비중 (%)</label>
+            <input id="pShare3" type="number" inputmode="decimal" min="0" step="1" autocomplete="off" placeholder="예: 50">
+          </div>
+        </div>
+      </div>
+      <p class="platform-tip" id="mixTip"></p>
+    </div>
+
+    <div class="calc-row">
+      <button type="button" id="genBtn" class="btn-primary" data-i18n="genBtn">목표 역산하기 →</button>
+      <span class="calc-note" data-i18n="genNote">값을 바꾸면 결과도 바로 바뀌어요</span>
+    </div>
+  </section>
+
+  <section class="results" id="results">
+    <div class="result-head">
+      <div>
+        <span class="time-pill" id="genTime"></span>
+        <h2 data-i18n="resultsTitle">월 목표 역산 결과 · 상품 믹스 · 주간 목표</h2>
+      </div>
+      <div class="head-actions">
+        <button type="button" class="btn-ghost" id="shareBtn" data-i18n="shareBtn">공유</button>
+        <button type="button" class="btn-ghost" id="saveBtn" data-i18n="saveBtn">저장</button>
+        <button type="button" class="btn-ghost" id="downloadBtn" data-i18n="downloadBtn">다운로드</button>
+        <button type="button" class="btn-teal" id="copyAllBtn" data-i18n="copyAllBtn">전체 복사</button>
+      </div>
+    </div>
+
+    <article class="hero-card" id="heroCard">
+      <div class="hc-top">
+        <span class="hc-label" data-i18n="heroLabel">월 목표 역산 — 목표에서 오늘 할 일까지</span>
+        <span class="hc-badge" id="heroBadge"></span>
+      </div>
+      <div class="hc-hook" id="heroValue">—</div>
+      <p class="hc-formula" id="heroFormula"></p>
+      <p class="hc-comment" id="heroComment"></p>
+    </article>
+
+    <div class="kpi-grid">
+      <article class="card kpi">
+        <span class="kpi-label" data-i18n="kpiUnitsLabel">필요 월 판매</span>
+        <div class="kpi-value" id="kpiUnits">—</div>
+        <p class="kpi-sub" id="kpiUnitsSub"></p>
+      </article>
+      <article class="card kpi">
+        <span class="kpi-label" data-i18n="kpiVisLabel">필요 월 방문자</span>
+        <div class="kpi-value" id="kpiVis">—</div>
+        <p class="kpi-sub" id="kpiVisSub"></p>
+      </article>
+      <article class="card kpi">
+        <span class="kpi-label" data-i18n="kpiPostLabel">하루 콘텐츠</span>
+        <div class="kpi-value" id="kpiPost">—</div>
+        <p class="kpi-sub" id="kpiPostSub"></p>
+      </article>
+      <article class="card kpi">
+        <span class="kpi-label" data-i18n="kpiAvgLabel">평균 객단가</span>
+        <div class="kpi-value" id="kpiAvg">—</div>
+        <p class="kpi-sub" id="kpiAvgSub"></p>
+      </article>
+    </div>
+
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <h3 data-i18n="ladderHeading">역산 사다리 — 목표에서 하루 할 일까지</h3>
+          <p class="card-sub" data-i18n="ladderSub">목표 금액을 6단계로 거꾸로 나눠 봤어요 — 각 단계의 계산식이 그대로 보여요</p>
+        </div>
+        <span class="count-pill" id="ladderBadge"></span>
+      </div>
+      <div class="ladder" id="ladderList"></div>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <h3 data-i18n="mixHeading">상품 믹스별 필요 판매량</h3>
+          <p class="card-sub" data-i18n="mixSub">매출 비중대로 나누면 상품마다 한 달·일주일·하루에 몇 개를 팔아야 하는지 나와요</p>
+        </div>
+        <span class="count-pill" id="mixCount"></span>
+      </div>
+      <div class="table-wrap">
+        <table class="calc-table" id="mixTable">
+          <thead>
+            <tr>
+              <th data-i18n="thProduct">상품</th>
+              <th data-i18n="thPrice">가격</th>
+              <th data-i18n="thShare">비중</th>
+              <th data-i18n="thMonthly">월 판매</th>
+              <th data-i18n="thWeekly">주간 판매</th>
+              <th data-i18n="thDaily">하루 판매</th>
+              <th data-i18n="thRevenue">월 매출</th>
+            </tr>
+          </thead>
+          <tbody id="mixBody"></tbody>
+          <tfoot id="mixFoot"></tfoot>
+        </table>
+      </div>
+      <p class="hint" id="mixNote"></p>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <h3 data-i18n="weekHeading">주간 목표 분해 (4주 + 2일)</h3>
+          <p class="card-sub" data-i18n="weekSub">한 달 30일 기준으로 주마다 필요한 매출·판매·방문자를 나눠 봤어요</p>
+        </div>
+        <div class="head-actions">
+          <span class="count-pill" id="weekCount"></span>
+          <button type="button" class="btn-ghost" id="copyWeekBtn" data-i18n="copyWeekBtn">주간 목표 복사</button>
+        </div>
+      </div>
+      <div class="week-grid" id="weekGrid"></div>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <h3 data-i18n="sensHeading">전환율 레버리지 — 방문자가 얼마나 줄까</h3>
+          <p class="card-sub" data-i18n="sensSub">같은 판매 건수라도 전환율이 오르면 필요한 방문자와 글 수가 이만큼 줄어요</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="calc-table" id="sensTable">
+          <thead>
+            <tr>
+              <th data-i18n="thConv">전환율</th>
+              <th data-i18n="thVisMonth">필요 월 방문자</th>
+              <th data-i18n="thVisDay">하루 방문자</th>
+              <th data-i18n="thPostDay">하루 글</th>
+              <th data-i18n="thSaved">지금 기준 절약</th>
+            </tr>
+          </thead>
+          <tbody id="sensBody"></tbody>
+        </table>
+      </div>
+      <ul class="diag-list" id="leverList" style="margin-top:12px"></ul>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <h3 data-i18n="paceHeading">이번 달 진행률 · 남은 페이스</h3>
+          <p class="card-sub" data-i18n="paceSub">이번 달 현재 수익을 넣으면 남은 날짜에 맞춰 하루 목표가 다시 계산돼요</p>
+        </div>
+        <span class="count-pill" id="paceBadge"></span>
+      </div>
+      <div class="prog" aria-hidden="true"><i id="paceBar"></i></div>
+      <div class="pace-grid">
+        <div class="pace-item">
+          <span data-i18n="paceNowLabel">진행률</span>
+          <b id="paceRate">—</b>
+        </div>
+        <div class="pace-item">
+          <span data-i18n="paceLeftLabel">남은 금액</span>
+          <b id="paceLeft">—</b>
+        </div>
+        <div class="pace-item">
+          <span data-i18n="paceDaysLabel">남은 일수</span>
+          <b id="paceDays">—</b>
+        </div>
+        <div class="pace-item">
+          <span data-i18n="paceDailyLabel">하루 필요 매출</span>
+          <b id="paceDaily">—</b>
+        </div>
+        <div class="pace-item">
+          <span data-i18n="paceEndLabel">이 페이스 월말 예상</span>
+          <b id="paceEnd">—</b>
+        </div>
+      </div>
+      <p class="hint" id="paceHint"></p>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <div>
+          <h3 data-i18n="todayHeading">오늘의 행동 5가지</h3>
+          <p class="card-sub" data-i18n="todaySub">위 숫자를 오늘 바로 굴러가게 만드는 순서예요</p>
+        </div>
+        <div class="head-actions">
+          <button type="button" class="btn-ghost" id="copySumBtn" data-i18n="copySumBtn">한 줄 요약 복사</button>
+          <button type="button" class="btn-ghost" id="copyMdBtn" data-i18n="copyMdBtn">마크다운 복사</button>
+        </div>
+      </div>
+      <ul class="diag-list" id="todayList"></ul>
+    </article>
+
+    <div class="credit-box">
+      <div class="credit-brand" data-i18n="resultsCreditLabel">Powered by 보들이 AI 실험실 (@bodeuri_ailab-w8h)</div>
+      <p class="credit-pro" data-i18n="resultsCreditPro">입문 패키지 4,900원 런칭 특가 (정가 9,900원) · 무료 웹툴 10종 · 실전 프롬프트 30종 · 노션 발행 보드</p>
+    </div>
+  </section>
+
+  <section class="cross" aria-label="다른 무료 웹툴">
+    <a class="cross-card" href="index.html">
+      <span class="cross-badge" data-i18n="cross1Badge">무료 웹툴 1호</span>
+      <span class="cross-title" data-i18n="cross1Title">10초 후킹 제목 · 홍보문구 생성기 →</span>
+      <span class="cross-sub" data-i18n="cross1Sub">키워드 하나로 후킹 제목 10선 · 스레드 홍보글 3종 · 상세 첫 줄 카피 3종</span>
+    </a>
+    <a class="cross-card" href="webtool2.html">
+      <span class="cross-badge" data-i18n="cross2Badge">무료 웹툴 2호</span>
+      <span class="cross-title" data-i18n="cross2Title">1인 부업 시급 · 손익분기 계산기 →</span>
+      <span class="cross-sub" data-i18n="cross2Sub">매출·시간·비용만 넣으면 실질 시급, 손익분기 판매량, 목표까지 필요한 개수와 시간이 바로 나와요</span>
+    </a>
+    <a class="cross-card" href="webtool3.html">
+      <span class="cross-badge" data-i18n="cross3Badge">무료 웹툴 3호</span>
+      <span class="cross-title" data-i18n="cross3Title">유튜브 쇼츠·릴스 3초 후킹 대본 · 체크리스트 →</span>
+      <span class="cross-sub" data-i18n="cross3Sub">키워드 하나로 3초 후킹 문장 10선, 타임코드 대본, 촬영 전 체크리스트, 제목·해시태그까지 바로 뽑아요</span>
+    </a>
+    <a class="cross-card" href="webtool4.html">
+      <span class="cross-badge" data-i18n="cross4Badge">무료 웹툴 4호</span>
+      <span class="cross-title" data-i18n="cross4Title">크몽·디지털 상품 상세페이지 설득 카피 · FAQ · 키워드 →</span>
+      <span class="cross-sub" data-i18n="cross4Sub">상품명 하나로 헤드라인 카피 10선, 7단계 설득 카피, FAQ 10문항, 서비스 제목 5선, 키워드 20개·해시태그 10개까지 바로 뽑아요</span>
+    </a>
+    <a class="cross-card" href="webtool5.html">
+      <span class="cross-badge" data-i18n="cross5Badge">무료 웹툴 5호</span>
+      <span class="cross-title" data-i18n="cross5Title">스레드·인스타 1인 부업 CTA · 첫 댓글 유입 문구 →</span>
+      <span class="cross-sub" data-i18n="cross5Sub">계정 주제 하나로 CTA 12선, 첫 댓글 유입 문구 5종, DM 답장 스크립트 3종, 프로필 문구 5선, 해시태그 10개까지 바로 뽑아요</span>
+    </a>
+    <a class="cross-card" href="webtool6.html">
+      <span class="cross-badge" data-i18n="cross6Badge">무료 웹툴 6호</span>
+      <span class="cross-title" data-i18n="cross6Title">디지털 상품 3단 가격 사다리 · 번들 · 프로모션 설계기 →</span>
+      <span class="cross-sub" data-i18n="cross6Sub">상품명과 3단 정가, 목표 월 수익만 넣으면 가격 사다리, 3종 번들, 필요 판매량, 프로모션 5종, 가격표 HTML·마크다운까지 바로 나와요</span>
+    </a>
+    <a class="cross-card" href="webtool7.html">
+      <span class="cross-badge" data-i18n="cross7Badge">무료 웹툴 7호</span>
+      <span class="cross-title" data-i18n="cross7Title">1인 부업 주간 콘텐츠 캘린더 · 발행 루틴 · 재가공 기획기 →</span>
+      <span class="cross-sub" data-i18n="cross7Sub">주제와 주당 발행 횟수만 넣으면 요일별 발행 캘린더, 콘텐츠 기둥 3개, 원본 1개 → 재가공 5개 맵, 4주 계획, 캘린더 마크다운까지 바로 나와요</span>
+    </a>
+    <a class="cross-card" href="webtool8.html">
+      <span class="cross-badge" data-i18n="cross8Badge">무료 웹툴 8호</span>
+      <span class="cross-title" data-i18n="cross8Title">1인 부업 고객 후기 · 재구매 · 리텐션 메시지 생성기 →</span>
+      <span class="cross-sub" data-i18n="cross8Sub">상품명과 혜택 한 줄만 넣으면 8단계 리텐션 메시지(주문 감사→후기→재구매→다시 부르기)와 CS 응대 4종이 채널·톤에 맞춰 바로 나와요</span>
+    </a>
+    <a class="cross-card" href="webtool9.html">
+      <span class="cross-badge" data-i18n="cross9Badge">무료 웹툴 9호</span>
+      <span class="cross-title" data-i18n="cross9Title">1인 부업 디지털 상품 런칭 타임라인 · 체크리스트 · 성과 회고 →</span>
+      <span class="cross-sub" data-i18n="cross9Sub">상품명·가격·목표·런칭일만 넣으면 D-7→D+7 15일 타임라인(할 일 30개 + 홍보 한 줄), 기본 점검 10항목, 성과 회고(달성률·전환율·다음 액션)까지 바로 나와요</span>
+    </a>
+  </section>
+
+  <section class="pro" id="pro" aria-labelledby="proTitle">
+    <span class="pro-badge" data-i18n="proBadge">입문 패키지 · 런칭 특가</span>
+    <h2 id="proTitle" data-i18n="proTitle">목표를 숫자로 쪼갰다면, 이제 팔 상품만 올리면 돼요</h2>
+    <p class="pro-lead" data-i18n="proLead">무료 웹툴 10종의 모든 기능에 더해, 바로 쓸 수 있는 프롬프트와 노션 발행 보드를 4,900원에 한 번에 드려요.</p>
+    <div class="price-row">
+      <span class="price-reg" data-i18n="proReg">정가 9,900원</span>
+      <span class="price-now" data-i18n="proNow">4,900원</span>
+      <span class="price-note" data-i18n="proNowNote">런칭 특가</span>
+    </div>
+    <ul class="pro-list" id="proList"></ul>
+    <button type="button" class="btn-pro" id="proBtn" data-i18n="proBtn">입문 패키지 알아보기</button>
+    <a class="pro-link" href="pro.html" data-i18n="proLink">PRO 웹툴 미리보기 →</a>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot-credit" data-i18n="footerCredit">Powered by 보들이 AI 실험실 (@bodeuri_ailab-w8h)</div>
+  <div class="foot-line" data-i18n="footerLine">0원부터 시작하는 보들이의 AI 실험실 · 무료 웹툴 10호</div>
+  <div class="foot-tag" data-i18n="footerTag">천천히, 오래 같이 가요.</div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="text-align:center;padding:20px">이 웹툴은 자바스크립트가 필요해요. 브라우저에서 자바스크립트를 켜 주세요.</p></noscript>
+
+<script>
+(function(){
+  'use strict';
+
+  // 판매 링크가 확정되면 여기에 크몽/검로드 URL을 넣어 주세요. 비어 있으면 안내 토스트만 보여요.
+  var PRO_URL = '';
+  var GOALS = [1000000, 3000000, 5000000, 10000000];
+  var MIX_PRESETS = ['essay', 'notion', 'course', 'service'];
+  var FIELD_KEYS = ['target', 'conv', 'perPost', 'current',
+    'pName1', 'pPrice1', 'pShare1', 'pName2', 'pPrice2', 'pShare2', 'pName3', 'pPrice3', 'pShare3'];
+  var STORE_KEY = 'bodeuri_webtool10_v1';
+  var DAYS = 30;
+
+  var PRESETS = {
+    essay: { items: [
+      { name: '입문 위로 에세이', price: 9900, share: 50 },
+      { name: '위로 에세이 10권 세트', price: 29900, share: 35 },
+      { name: '에세이 + 노션 감정 노트 번들', price: 59000, share: 15 }
+    ] },
+    notion: { items: [
+      { name: '노션 부업 대시보드 템플릿', price: 4900, share: 60 },
+      { name: '노션 자동화 세트', price: 14900, share: 30 },
+      { name: '1:1 노션 셋업', price: 49000, share: 10 }
+    ] },
+    course: { items: [
+      { name: '입문 온라인 클래스', price: 19900, share: 55 },
+      { name: '심화 온라인 클래스', price: 49000, share: 35 },
+      { name: '1:1 코칭', price: 199000, share: 10 }
+    ] },
+    service: { items: [
+      { name: '카피 첨삭', price: 49000, share: 60 },
+      { name: '랜딩페이지 제작', price: 199000, share: 30 },
+      { name: '월간 리뉴얼', price: 490000, share: 10 }
+    ] }
+  };
+
+  var PRESETS_EN = {
+    essay: { items: [
+      { name: 'Intro comfort essay', price: 9900, share: 50 },
+      { name: 'Comfort essay 10-book set', price: 29900, share: 35 },
+      { name: 'Essay + Notion mood journal bundle', price: 59000, share: 15 }
+    ] },
+    notion: { items: [
+      { name: 'Notion side-hustle dashboard template', price: 4900, share: 60 },
+      { name: 'Notion automation set', price: 14900, share: 30 },
+      { name: '1:1 Notion setup', price: 49000, share: 10 }
+    ] },
+    course: { items: [
+      { name: 'Beginner online class', price: 19900, share: 55 },
+      { name: 'Advanced online class', price: 49000, share: 35 },
+      { name: '1:1 coaching', price: 199000, share: 10 }
+    ] },
+    service: { items: [
+      { name: 'Copy review', price: 49000, share: 60 },
+      { name: 'Landing page build', price: 199000, share: 30 },
+      { name: 'Monthly refresh', price: 490000, share: 10 }
+    ] }
+  };
+
+  var I18N = {
+    ko: {
+      metaDesc: '목표 월 수익만 넣으면 — 상품 믹스 3단(이름·가격·매출 비중)별 필요 판매량, 전환율로 월·하루 필요 방문자, 글 1개당 방문자로 하루 콘텐츠 수, 주간 목표 분해, 전환율 민감도, 이번 달 진행률까지 거꾸로 계산해 주는 무료 웹툴. 보들이 AI 실험실 무료 웹툴 10호.',
+      docTitle: '1인 부업 월 1,000만 원 역산 시뮬레이터 · 상품 믹스 & 주간 목표 분해 | 보들이 AI 실험실 무료 웹툴 10호',
+      brandName: '보들이 AI 실험실',
+      topTag: '0원부터 시작하는 보들이의 AI 실험실',
+      brandChip: '무료 웹툴 10호',
+      tool1Link: '웹툴 1호 · 후킹 문구',
+      tool2Link: '웹툴 2호 · 손익분기',
+      tool3Link: '웹툴 3호 · 쇼츠 대본',
+      tool4Link: '웹툴 4호 · 상세 카피',
+      tool5Link: '웹툴 5호 · CTA 유입',
+      tool6Link: '웹툴 6호 · 가격 사다리',
+      tool7Link: '웹툴 7호 · 주간 캘린더',
+      tool8Link: '웹툴 8호 · 리텐션 메시지',
+      tool9Link: '웹툴 9호 · 런칭 타임라인 →',
+      heroEyebrow: '● 0원 · 가입 없이 바로 쓰는 무료 웹툴',
+      heroTitle: '1인 부업 <em>월 1,000만 원</em> 역산 시뮬레이터<br>상품 믹스 & 주간 목표 분해',
+      heroLead: '목표 월 수익과 상품 믹스 3단(이름·가격·매출 비중), 전환율만 넣으면 — 상품별 필요 판매량, 월·하루 필요 방문자, 하루에 쓸 글 수, 주간 목표 분해, 전환율 민감도, 이번 달 진행률과 오늘의 행동까지 거꾸로 계산해요. 값을 바꾸면 결과도 바로 바뀌어요.',
+      stat1: '월 1,000만 원 → 하루 판매·방문자',
+      stat2: '상품 믹스 3단별 필요 판매량',
+      stat3: '주간 목표 분해 (4주 + 2일)',
+      stat4: '전환율 민감도 · 오늘의 행동 5가지',
+      calcTitle: '입력',
+      goalLabel: '목표 월 수익 빠르게 고르기',
+      goalChips: ['월 100만', '월 300만', '월 500만', '월 1,000만'],
+      presetLabel: '예시 상품 믹스로 채우기',
+      presetNames: { essay: '위로 에세이 3단', notion: '노션 템플릿 3단', course: '온라인 클래스 3단', service: '1:1 서비스 3단' },
+      presetTipDefault: '예시 값이에요 — 상품 믹스 3단을 바꾸면 이름·가격·비중이 한 번에 바뀌어요',
+      presetTips: {
+        essay: '위로 에세이 3단 · 9,900원 50% / 29,900원 35% / 59,000원 15%',
+        notion: '노션 템플릿 3단 · 4,900원 60% / 14,900원 30% / 49,000원 10%',
+        course: '온라인 클래스 3단 · 19,900원 55% / 49,000원 35% / 199,000원 10%',
+        service: '1:1 서비스 3단 · 49,000원 60% / 199,000원 30% / 490,000원 10%'
+      },
+      fTarget: '목표 월 수익 (원)',
+      hTarget: '한 달에 벌고 싶은 금액 — 이 숫자에서 거꾸로 계산해요',
+      phTarget: '예: 10000000',
+      fConv: '방문자 → 구매 전환율 (%)',
+      hConv: '방문 100명 중 몇 명이 구매하는지 — 보수적으로 잡아요',
+      phConv: '예: 2',
+      fPerPost: '글 1개당 평균 방문자 (명)',
+      hPerPost: '콘텐츠 1개가 데려오는 방문자 수 — 하루에 쓸 글 수를 역산해요',
+      phPerPost: '예: 30',
+      fCurrent: '이번 달 현재 수익 (원, 선택)',
+      hCurrent: '지금까지 번 금액 — 진행률과 남은 하루 페이스를 보여요',
+      phCurrent: '예: 0',
+      mixLabel: '상품 믹스 3단 — 이름 · 가격(원) · 매출 비중(%)',
+      mixName1: '상품 1 · 이름',
+      mixName2: '상품 2 · 이름',
+      mixName3: '상품 3 · 이름',
+      mixPrice: '가격 (원)',
+      mixShare: '매출 비중 (%)',
+      phMixName: '예: 입문 위로 에세이',
+      phMixPrice: '예: 9900',
+      phMixShare: '예: 50',
+      mixTipNormTpl: '비중 합계 {sum}% → 자동으로 {p1}% · {p2}% · {p3}% 로 맞춰 계산해요.',
+      mixTipEmpty: '비중을 모두 0으로 두면 세 상품에 똑같이 33.3%씩 나눠 계산해요.',
+      genBtn: '목표 역산하기 →',
+      genNote: '값을 바꾸면 결과도 바로 바뀌어요',
+      resultsTitle: '월 목표 역산 결과 · 상품 믹스 · 주간 목표',
+      shareBtn: '공유',
+      saveBtn: '저장',
+      downloadBtn: '다운로드',
+      copyAllBtn: '전체 복사',
+      copyMdBtn: '마크다운 복사',
+      timeTpl: '실제 {t}초 만에 계산',
+      heroLabel: '월 목표 역산 — 목표에서 오늘 할 일까지',
+      heroBadgeTpl: '상품 {n}개 · 전환율 {conv}%',
+      heroValueTpl: '월 {target}원 → 하루 {dailyUnits}건 · 방문자 {dailyVis}명',
+      heroValueNoConvTpl: '월 {target}원 → 하루 {dailyUnits}건',
+      heroFormulaTpl: '평균 객단가 {avgPrice}원 · 월 {monthlyUnits}건 · 월 방문자 {monthlyVis}명 · 하루 글 {dailyPosts}개',
+      heroFormulaNoConvTpl: '평균 객단가 {avgPrice}원 · 월 {monthlyUnits}건',
+      heroFormulaNoPostTpl: '평균 객단가 {avgPrice}원 · 월 {monthlyUnits}건 · 월 방문자 {monthlyVis}명',
+      heroCommentTpl: '이 페이스면 한 달에 글 {monthPosts}개(글 1개당 방문자 {perPost}명 기준) — 전환율을 1%p만 올려도 하루 방문자 {savedDaily}명이 줄어요.',
+      heroCommentNoConv: '전환율을 1% 이상 넣으면 필요한 방문자와 글 수까지 계산돼요.',
+      heroCommentNoPost: '글 1개당 방문자를 1 이상 넣으면 하루에 쓸 글 수까지 계산돼요.',
+      kpiUnitsLabel: '필요 월 판매',
+      kpiUnitsValTpl: '{n}건',
+      kpiUnitsSubTpl: '하루 {daily}건 · 주간 {weekly}건',
+      kpiVisLabel: '필요 월 방문자',
+      kpiVisValTpl: '{n}명',
+      kpiVisSubTpl: '하루 {daily}명 · 전환율 {conv}%',
+      kpiVisSubNone: '전환율을 넣으면 계산돼요',
+      kpiPostLabel: '하루 콘텐츠',
+      kpiPostValTpl: '{daily}개',
+      kpiPostSubTpl: '월 {monthly}개 · 글 1개당 방문자 {perPost}명',
+      kpiPostSubNone: '전환율과 글 1개당 방문자를 넣으면 계산돼요',
+      kpiAvgLabel: '평균 객단가',
+      kpiAvgValTpl: '{avg}원',
+      kpiAvgSubTpl: '목표 {target}원 ÷ 월 {units}건',
+      ladderHeading: '역산 사다리 — 목표에서 하루 할 일까지',
+      ladderSub: '목표 금액을 6단계로 거꾸로 나눠 봤어요 — 각 단계의 계산식이 그대로 보여요',
+      ladBadgeTpl: '6단계 역산',
+      lad1Label: '① 목표 월 수익',
+      lad1Sub: '여기서부터 거꾸로 나눠요',
+      lad2Label: '② 평균 객단가',
+      lad2Sub: '상품 믹스 3단 가격의 비중 가중 평균',
+      lad3Label: '③ 월 필요 판매',
+      lad3SubTpl: '{target}원 ÷ {avg}원 = {units}건 (하루 {daily}건)',
+      lad4Label: '④ 월 필요 방문자',
+      lad4SubTpl: '{units}건 ÷ 전환율 {conv}% = {vis}명',
+      lad5Label: '⑤ 하루 필요 방문자',
+      lad5SubTpl: '{vis}명 ÷ 30일 = {daily}명 · 주간 {weekly}명',
+      lad6Label: '⑥ 하루 필요 콘텐츠',
+      lad6SubTpl: '{daily}명 ÷ 글 1개당 {perPost}명 = 하루 {posts}개 (월 {month}개)',
+      ladNeedConv: '전환율을 1 이상 넣으면 계산돼요',
+      ladNeedPost: '글 1개당 방문자를 1 이상 넣으면 계산돼요',
+      valWonTpl: '{n}원',
+      valUnitTpl: '{n}건',
+      valVisTpl: '{n}명',
+      valPostTpl: '{n}개',
+      mixHeading: '상품 믹스별 필요 판매량',
+      mixSub: '매출 비중대로 나누면 상품마다 한 달·일주일·하루에 몇 개를 팔아야 하는지 나와요',
+      mixCountTpl: '월 {units}건 · {rev}원',
+      thProduct: '상품',
+      thPrice: '가격',
+      thShare: '비중',
+      thMonthly: '월 판매',
+      thWeekly: '주간 판매',
+      thDaily: '하루 판매',
+      thRevenue: '월 매출',
+      mixFootLabel: '합계',
+      mixFootAvgTpl: '평균 {avg}원',
+      mixFootShare: '100%',
+      mixNoteTpl: '상품마다 최소 필요 수량을 올림해서 계산했어요 — 합계 매출 {rev}원 (목표의 {pct}%).',
+      weekHeading: '주간 목표 분해 (4주 + 2일)',
+      weekSub: '한 달 30일 기준으로 주마다 필요한 매출·판매·방문자를 나눠 봤어요',
+      weekCountTpl: '월 {rev}원',
+      copyWeekBtn: '주간 목표 복사',
+      weekNames: ['1주차', '2주차', '3주차', '4주차', '5주차'],
+      weekDays: ['1~7일', '8~14일', '15~21일', '22~28일', '29~30일'],
+      weekBadgeTpl: '{name} · {days}',
+      weekStatUnitsTpl: '판매 {n}건',
+      weekStatVisTpl: '방문자 {n}명',
+      weekStatCumTpl: '누적 {rev}원',
+      sensHeading: '전환율 레버리지 — 방문자가 얼마나 줄까',
+      sensSub: '같은 판매 건수라도 전환율이 오르면 필요한 방문자와 글 수가 이만큼 줄어요',
+      thConv: '전환율',
+      thVisMonth: '필요 월 방문자',
+      thVisDay: '하루 방문자',
+      thPostDay: '하루 글',
+      thSaved: '지금 기준 절약',
+      sensConvTpl: '{rate}%',
+      sensBaseTag: '지금',
+      sensSavedBase: '기준',
+      sensSavedTpl: '-{n}명',
+      sensSavedPlusTpl: '+{n}명',
+      sensNone: '—',
+      lever1Tpl: '전환율을 {conv}%로 올리면 월 방문자 {saved}명 · 하루 {savedDaily}명을 아껴요.',
+      leverNeedConv: '전환율을 1% 이상 넣으면 레버리지를 계산해 드려요.',
+      lever2Tpl: '가장 비싼 상품 「{hi}」의 비중을 10%p 높이면 평균 객단가 {avg}원 → 필요 판매 {units}건 ({saved}건 절약).',
+      lever2None: '가격이 다른 상품이 있고 비중이 10% 이상인 상품이 있어야 비중 이동 효과를 계산해요.',
+      lever3Tpl: '글 1개당 방문자가 {p}명 → {p2}명이 되면 하루 글 수가 {from}개 → {to}개로 줄어요.',
+      lever3None: '전환율과 글 1개당 방문자를 넣으면 콘텐츠 레버리지까지 계산해요.',
+      paceHeading: '이번 달 진행률 · 남은 페이스',
+      paceSub: '이번 달 현재 수익을 넣으면 남은 날짜에 맞춰 하루 목표가 다시 계산돼요',
+      paceBadgeTpl: '진행률 {rate}%',
+      paceNowLabel: '진행률',
+      paceRateTpl: '{rate}%',
+      paceLeftLabel: '남은 금액',
+      paceLeftTpl: '{n}원',
+      paceDaysLabel: '남은 일수',
+      paceDaysTpl: '{n}일',
+      paceDailyLabel: '하루 필요 매출',
+      paceDailyTpl: '{n}원',
+      paceEndLabel: '이 페이스 월말 예상',
+      paceEndTpl: '{n}원',
+      paceHintNoCur: '이번 달 현재 수익을 넣으면 진행률과 남은 하루 페이스가 계산돼요. 지금은 하루 {daily}원 페이스면 목표에 닿아요.',
+      paceHintDone: '목표를 이미 넘었어요! 다음 목표를 올리거나 남은 날짜로 한 번 더 나눠 보세요.',
+      paceHintOnTrackTpl: '이 페이스면 월말 {end}원 — 목표를 넘어요. 지금 속도를 유지해요.',
+      paceHintBehindTpl: '이 페이스면 월말 {end}원 — 목표보다 {gap}원 부족해요. 하루 {daily}원 페이스로 올려 보세요.',
+      todayHeading: '오늘의 행동 5가지',
+      todaySub: '위 숫자를 오늘 바로 굴러가게 만드는 순서예요',
+      copySumBtn: '한 줄 요약 복사',
+      act1Tpl: '오늘 목표: 판매 {units}건 · 매출 {rev}원',
+      act2Tpl: '오늘 방문자 {vis}명 — 글 {posts}개(글 1개당 {perPost}명) 분량',
+      act2NoPostTpl: '오늘 방문자 {vis}명 모으기 — 글 1개당 방문자 {perPost}명 기준이에요',
+      act2NoConv: '전환율을 넣으면 오늘 필요한 방문자가 나와요 — 지금은 판매 목표부터 챙겨요',
+      act3Tpl: '메인 상품 「{name}」({price}원 · 비중 {share}%) — 하루 {daily}건이 가장 큰 몫이에요',
+      act4Tpl: '전환율 {conv}% → {conv2}%만 올려도 하루 방문자 {saved}명 절약 — 상세 첫 화면에 혜택·가격·대상 3줄 점검',
+      act4NoConv: '상세 첫 화면에 혜택·가격·대상 3줄을 분명히 넣어 전환율을 먼저 올려 봐요',
+      act5Tpl: '이번 달 남은 {days}일 · 남은 금액 {rem}원 → 하루 {dailyRev}원 페이스 (현재 {cur}원 · 진행률 {rate}%)',
+      shareTextTpl: '월 {target}원 역산 시뮬레이터 — 보들이 AI 실험실 무료 웹툴 10호',
+      toastPreset: '\'{name}\' 예시로 채웠어요!',
+      toastGoal: '{n}원 목표로 바꿨어요!',
+      toastSaved: '이 브라우저에 저장했어요 — 다음에 열면 그대로예요.',
+      toastShare: '공유 링크를 복사했어요!',
+      toastAllCopied: '전체 플랜을 복사했어요!',
+      toastMdCopied: '마크다운을 복사했어요!',
+      toastDownloaded: '마크다운 파일로 다운로드했어요!',
+      toastSumCopied: '한 줄 요약을 복사했어요!',
+      toastWeekCopied: '주간 목표를 복사했어요!',
+      toastProSoon: '입문 패키지는 준비 중이에요 — 곧 크몽에서 만나요!',
+      defaultProduct: '이 상품',
+      resultsCreditLabel: 'Powered by 보들이 AI 실험실 (@bodeuri_ailab-w8h)',
+      resultsCreditPro: '입문 패키지 4,900원 런칭 특가 (정가 9,900원) · 무료 웹툴 10종 · 실전 프롬프트 30종 · 노션 발행 보드',
+      cross1Badge: '무료 웹툴 1호',
+      cross1Title: '10초 후킹 제목 · 홍보문구 생성기 →',
+      cross1Sub: '키워드 하나로 후킹 제목 10선 · 스레드 홍보글 3종 · 상세 첫 줄 카피 3종',
+      cross2Badge: '무료 웹툴 2호',
+      cross2Title: '1인 부업 시급 · 손익분기 계산기 →',
+      cross2Sub: '매출·시간·비용만 넣으면 실질 시급, 손익분기 판매량, 목표까지 필요한 개수와 시간이 바로 나와요',
+      cross3Badge: '무료 웹툴 3호',
+      cross3Title: '유튜브 쇼츠·릴스 3초 후킹 대본 · 체크리스트 →',
+      cross3Sub: '키워드 하나로 3초 후킹 문장 10선, 타임코드 대본, 촬영 전 체크리스트, 제목·해시태그까지 바로 뽑아요',
+      cross4Badge: '무료 웹툴 4호',
+      cross4Title: '크몽·디지털 상품 상세페이지 설득 카피 · FAQ · 키워드 →',
+      cross4Sub: '상품명 하나로 헤드라인 카피 10선, 7단계 설득 카피, FAQ 10문항, 서비스 제목 5선, 키워드 20개·해시태그 10개까지 바로 뽑아요',
+      cross5Badge: '무료 웹툴 5호',
+      cross5Title: '스레드·인스타 1인 부업 CTA · 첫 댓글 유입 문구 →',
+      cross5Sub: '계정 주제 하나로 CTA 12선, 첫 댓글 유입 문구 5종, DM 답장 스크립트 3종, 프로필 문구 5선, 해시태그 10개까지 바로 뽑아요',
+      cross6Badge: '무료 웹툴 6호',
+      cross6Title: '디지털 상품 3단 가격 사다리 · 번들 · 프로모션 설계기 →',
+      cross6Sub: '상품명과 3단 정가, 목표 월 수익만 넣으면 가격 사다리, 3종 번들, 필요 판매량, 프로모션 5종, 가격표 HTML·마크다운까지 바로 나와요',
+      cross7Badge: '무료 웹툴 7호',
+      cross7Title: '1인 부업 주간 콘텐츠 캘린더 · 발행 루틴 · 재가공 기획기 →',
+      cross7Sub: '주제와 주당 발행 횟수만 넣으면 요일별 발행 캘린더, 콘텐츠 기둥 3개, 원본 1개 → 재가공 5개 맵, 4주 계획, 캘린더 마크다운까지 바로 나와요',
+      cross8Badge: '무료 웹툴 8호',
+      cross8Title: '1인 부업 고객 후기 · 재구매 · 리텐션 메시지 생성기 →',
+      cross8Sub: '상품명과 혜택 한 줄만 넣으면 8단계 리텐션 메시지(주문 감사→후기→재구매→다시 부르기)와 CS 응대 4종이 채널·톤에 맞춰 바로 나와요',
+      cross9Badge: '무료 웹툴 9호',
+      cross9Title: '1인 부업 디지털 상품 런칭 타임라인 · 체크리스트 · 성과 회고 →',
+      cross9Sub: '상품명·가격·목표·런칭일만 넣으면 D-7→D+7 15일 타임라인(할 일 30개 + 홍보 한 줄), 기본 점검 10항목, 성과 회고(달성률·전환율·다음 액션)까지 바로 나와요',
+      proBadge: '입문 패키지 · 런칭 특가',
+      proTitle: '목표를 숫자로 쪼갰다면, 이제 팔 상품만 올리면 돼요',
+      proLead: '무료 웹툴 10종의 모든 기능에 더해, 바로 쓸 수 있는 프롬프트와 노션 발행 보드를 4,900원에 한 번에 드려요.',
+      proReg: '정가 9,900원',
+      proNow: '4,900원',
+      proNowNote: '런칭 특가',
+      proItems: [
+        '무료 웹툴 10종 무제한 이용 + PRO 웹툴 · 템플릿 전체 — 목표 역산을 더 빠르게',
+        '실전 프롬프트 30종 (제목·스레드·상세페이지·SEO·쇼츠·후기)',
+        '노션 콘텐츠 발행 보드 템플릿',
+        'PDF 사용 가이드 — 첫 1분부터 따라 해요'
+      ],
+      proBtn: '입문 패키지 알아보기',
+      proLink: 'PRO 웹툴 미리보기 →',
+      footerCredit: 'Powered by 보들이 AI 실험실 (@bodeuri_ailab-w8h)',
+      footerLine: '0원부터 시작하는 보들이의 AI 실험실 · 무료 웹툴 10호',
+      footerTag: '천천히, 오래 같이 가요.',
+      copyHeader: '[보들이 AI 실험실 무료 웹툴 10호] 월 {target}원 역산 플랜',
+      copyInputsTpl: '목표 월 수익: {target}원 · 전환율: {conv}% · 글 1개당 방문자: {perPost}명 · 현재 수익: {current}원',
+      copyLadderTitle: '▶ 역산 사다리',
+      ladLineTpl: '- {label}: {val} — {sub}',
+      copyMixTitle: '▶ 상품 믹스별 필요 판매량',
+      mixRowTpl: '- {name} | {price}원 | 비중 {share}% | 월 {units}건 | 주간 {weekly}건 | 하루 {daily}건 | 월 매출 {rev}원',
+      mixFootLineTpl: '- 합계: 월 {units}건 · 주간 {weekly}건 · 하루 {daily}건 · 월 매출 {rev}원 (평균 객단가 {avg}원)',
+      copyWeekTitle: '▶ 주간 목표 분해 (4주 + 2일)',
+      weekLineTpl: '- {name} ({days}) · {rev}원 · 판매 {units}건 · 방문자 {vis}명 · 누적 {cum}원',
+      copySensTitle: '▶ 전환율 레버리지',
+      sensLineTpl: '- 전환율 {conv}% → 월 방문자 {vis}명 · 하루 {dailyVis}명 · 하루 글 {posts}개 ({saved})',
+      copyTodayTitle: '▶ 오늘의 행동 5가지',
+      actLineTpl: '{i}. {text}',
+      copyFooter: '— 보들이 AI 실험실 (@bodeuri_ailab-w8h) · 무료 웹툴 10호',
+      mdTitleTpl: '# 월 {target}원 역산 플랜 — 상품 믹스 & 주간 목표',
+      mdIntroTpl: '- 목표 월 수익: {target}원 · 평균 객단가: {avg}원 · 월 필요 판매: {units}건 · 월 필요 방문자: {vis}명',
+      mdMetaTpl: '- 전환율: {conv}% · 글 1개당 방문자: {perPost}명 · 하루 글: {dailyPosts}개 · 날짜: {date}',
+      mdLadderTitle: '## 역산 사다리',
+      mdMixTitle: '## 상품 믹스별 필요 판매량',
+      mdMixHead: '| 상품 | 가격 | 비중 | 월 판매 | 주간 판매 | 하루 판매 | 월 매출 |\n|---|---:|---:|---:|---:|---:|---:|',
+      mdMixRowTpl: '| {name} | {price}원 | {share}% | {units}건 | {weekly}건 | {daily}건 | {rev}원 |',
+      mdWeekTitle: '## 주간 목표 분해 (4주 + 2일)',
+      mdWeekRowTpl: '- {name} ({days}): {rev}원 · 판매 {units}건 · 방문자 {vis}명 · 누적 {cum}원',
+      mdSensTitle: '## 전환율 레버리지',
+      mdTodayTitle: '## 오늘의 행동 5가지',
+      mdFooter: '— 보들이 AI 실험실 무료 웹툴 10호 · 0원부터 시작하는 보들이의 AI 실험실',
+      oneLineTpl: '월 {target}원 역산: 평균 객단가 {avg}원 · 월 {units}건(하루 {daily}건) · 전환율 {conv}% → 월 방문자 {vis}명(하루 {dailyVis}명) · 글 1개당 {perPost}명 → 하루 글 {dailyPosts}개',
+      oneLineNoConvTpl: '월 {target}원 역산: 평균 객단가 {avg}원 · 월 {units}건(하루 {daily}건) — 전환율을 넣으면 필요 방문자까지 나와요',
+      shareTextTpl: '월 {target}원 역산 시뮬레이터 — 보들이 AI 실험실 무료 웹툴 10호',
+      weekCopyTitle: '📅 주간 목표 분해 — 월 {target}원',
+      weekCopyFooter: '— 보들이 AI 실험실 무료 웹툴 10호'
+    },
+    en: {
+      metaDesc: 'Enter your monthly goal — required units per product in a 3-tier mix, monthly and daily visitors at your conversion rate, daily content at visitors per post, a weekly goal breakdown, conversion leverage and this month progress, all reverse-calculated. Bodeuri AI Lab Free Tool #10.',
+      docTitle: "Solo side-hustle ₩10M/month reverse simulator · product mix & weekly goals | Bodeuri AI Lab Free Tool #10",
+      brandName: '보들이 AI 실험실',
+      topTag: "Bodeuri's AI Lab, starting from ₩0",
+      brandChip: 'Free Tool #10',
+      tool1Link: 'Tool #1 · Hook Copy',
+      tool2Link: 'Tool #2 · Break-even',
+      tool3Link: 'Tool #3 · Shorts Script',
+      tool4Link: 'Tool #4 · Sales Copy',
+      tool5Link: 'Tool #5 · CTA & Leads',
+      tool6Link: 'Tool #6 · Price Ladder',
+      tool7Link: 'Tool #7 · Content Calendar',
+      tool8Link: 'Tool #8 · Retention Messages',
+      tool9Link: 'Tool #9 · Launch Timeline →',
+      heroEyebrow: '● ₩0 · free web tool, no sign-up',
+      heroTitle: 'Solo side-hustle <em>₩10M a month</em> reverse simulator<br>Product mix & weekly goal breakdown',
+      heroLead: 'Enter your monthly goal, a 3-tier product mix (name · price · revenue share) and your conversion rate — you get units needed per product, monthly and daily visitors, daily content, a weekly goal breakdown, conversion leverage, this month progress and today\'s 5 actions, all reverse-calculated. Results update as you type.',
+      stat1: '₩10M/mo → daily sales & visitors',
+      stat2: 'Units needed for each of 3 tiers',
+      stat3: 'Weekly goal breakdown (4 weeks + 2 days)',
+      stat4: 'Conversion leverage · 5 actions for today',
+      calcTitle: 'Input',
+      goalLabel: 'Quick-pick a monthly goal',
+      goalChips: ['₩1M', '₩3M', '₩5M', '₩10M'],
+      presetLabel: 'Fill with an example product mix',
+      presetNames: { essay: 'Comfort essay 3-tier', notion: 'Notion template 3-tier', course: 'Online class 3-tier', service: '1:1 service 3-tier' },
+      presetTipDefault: 'Example values — pick another product mix to swap all names, prices and shares at once',
+      presetTips: {
+        essay: 'Comfort essay 3-tier · ₩9,900 50% / ₩29,900 35% / ₩59,000 15%',
+        notion: 'Notion template 3-tier · ₩4,900 60% / ₩14,900 30% / ₩49,000 10%',
+        course: 'Online class 3-tier · ₩19,900 55% / ₩49,000 35% / ₩199,000 10%',
+        service: '1:1 service 3-tier · ₩49,000 60% / ₩199,000 30% / ₩490,000 10%'
+      },
+      fTarget: 'Monthly goal (KRW)',
+      hTarget: 'How much you want to earn a month — everything is calculated backwards from here',
+      phTarget: 'e.g. 10000000',
+      fConv: 'Visitor → buyer conversion (%)',
+      hConv: 'How many of 100 visitors buy — keep it conservative',
+      phConv: 'e.g. 2',
+      fPerPost: 'Avg. visitors per post',
+      hPerPost: 'Visitors one piece of content brings — used to reverse-calculate daily posts',
+      phPerPost: 'e.g. 30',
+      fCurrent: 'Earned this month so far (KRW, optional)',
+      hCurrent: 'What you have earned so far — shows progress and remaining daily pace',
+      phCurrent: 'e.g. 0',
+      mixLabel: '3-tier product mix — name · price (KRW) · revenue share (%)',
+      mixName1: 'Product 1 · name',
+      mixName2: 'Product 2 · name',
+      mixName3: 'Product 3 · name',
+      mixPrice: 'Price (KRW)',
+      mixShare: 'Revenue share (%)',
+      phMixName: 'e.g. Intro comfort essay',
+      phMixPrice: 'e.g. 9900',
+      phMixShare: 'e.g. 50',
+      mixTipNormTpl: 'Share total {sum}% → normalized to {p1}% · {p2}% · {p3}% for the calculation.',
+      mixTipEmpty: 'If all shares are 0, the three products are split evenly at 33.3% each.',
+      genBtn: 'Reverse-calculate →',
+      genNote: 'Results update as you change any value',
+      resultsTitle: 'Monthly goal breakdown · product mix · weekly goals',
+      shareBtn: 'Share',
+      saveBtn: 'Save',
+      downloadBtn: 'Download',
+      copyAllBtn: 'Copy all',
+      copyMdBtn: 'Copy Markdown',
+      timeTpl: 'Calculated in {t}s',
+      heroLabel: 'Monthly goal reverse calc — from goal to today\'s work',
+      heroBadgeTpl: '{n} products · {conv}% conversion',
+      heroValueTpl: '₩{target}/mo → {dailyUnits} sales · {dailyVis} visitors a day',
+      heroValueNoConvTpl: '₩{target}/mo → {dailyUnits} sales a day',
+      heroFormulaTpl: 'Avg. order {avgPrice} · {monthlyUnits} units/mo · {monthlyVis} visitors/mo · {dailyPosts} posts/day',
+      heroFormulaNoConvTpl: 'Avg. order {avgPrice} · {monthlyUnits} units/mo',
+      heroFormulaNoPostTpl: 'Avg. order {avgPrice} · {monthlyUnits} units/mo · {monthlyVis} visitors/mo',
+      heroCommentTpl: 'At this pace you need {monthPosts} posts a month (at {perPost} visitors per post) — raise conversion by 1%p and daily visitors drop by {savedDaily}.',
+      heroCommentNoConv: 'Enter a conversion rate of 1% or more to see required visitors and posts.',
+      heroCommentNoPost: 'Enter 1 or more visitors per post to see how many posts a day you need.',
+      kpiUnitsLabel: 'Units needed / mo',
+      kpiUnitsValTpl: '{n}',
+      kpiUnitsSubTpl: '{daily}/day · {weekly}/week',
+      kpiVisLabel: 'Visitors needed / mo',
+      kpiVisValTpl: '{n}',
+      kpiVisSubTpl: '{daily}/day · {conv}% conversion',
+      kpiVisSubNone: 'Enter a conversion rate to calculate',
+      kpiPostLabel: 'Content a day',
+      kpiPostValTpl: '{daily}',
+      kpiPostSubTpl: '{monthly}/mo · {perPost} visitors per post',
+      kpiPostSubNone: 'Enter a conversion rate and visitors per post',
+      kpiAvgLabel: 'Avg. order value',
+      kpiAvgValTpl: '₩{avg}',
+      kpiAvgSubTpl: 'Goal ₩{target} ÷ {units} units/mo',
+      ladderHeading: 'Reverse ladder — from the goal to today\'s work',
+      ladderSub: 'The monthly goal split backwards into 6 steps — each step shows its own formula',
+      ladBadgeTpl: '6 steps',
+      lad1Label: '① Monthly goal',
+      lad1Sub: 'Everything is divided backwards from here',
+      lad2Label: '② Avg. order value',
+      lad2Sub: 'Share-weighted average of the 3-tier prices',
+      lad3Label: '③ Units needed / mo',
+      lad3SubTpl: '₩{target} ÷ ₩{avg} = {units} units ({daily}/day)',
+      lad4Label: '④ Visitors needed / mo',
+      lad4SubTpl: '{units} units ÷ {conv}% conversion = {vis} visitors',
+      lad5Label: '⑤ Visitors needed / day',
+      lad5SubTpl: '{vis} visitors ÷ 30 days = {daily}/day · {weekly}/week',
+      lad6Label: '⑥ Content a day',
+      lad6SubTpl: '{daily} visitors ÷ {perPost} per post = {posts} posts/day ({month}/mo)',
+      ladNeedConv: 'Enter a conversion rate of 1 or more to calculate',
+      ladNeedPost: 'Enter 1 or more visitors per post to calculate',
+      valWonTpl: '₩{n}',
+      valUnitTpl: '{n}',
+      valVisTpl: '{n}',
+      valPostTpl: '{n}',
+      mixHeading: 'Units needed by product mix',
+      mixSub: 'Split by revenue share — how many units each product needs per month, week and day',
+      mixCountTpl: '{units}/mo · ₩{rev}',
+      thProduct: 'Product',
+      thPrice: 'Price',
+      thShare: 'Share',
+      thMonthly: 'Monthly',
+      thWeekly: 'Weekly',
+      thDaily: 'Daily',
+      thRevenue: 'Revenue / mo',
+      mixFootLabel: 'Total',
+      mixFootAvgTpl: 'Avg. ₩{avg}',
+      mixFootShare: '100%',
+      mixNoteTpl: 'Each product is rounded up to the minimum whole units — total revenue ₩{rev} ({pct}% of goal).',
+      weekHeading: 'Weekly goal breakdown (4 weeks + 2 days)',
+      weekSub: 'A 30-day month split into weekly revenue, units and visitors',
+      weekCountTpl: '₩{rev}/mo',
+      copyWeekBtn: 'Copy weekly goals',
+      weekNames: ['Week 1', 'Week 2', 'Week 3', 'Week 4', 'Week 5'],
+      weekDays: ['Days 1–7', 'Days 8–14', 'Days 15–21', 'Days 22–28', 'Days 29–30'],
+      weekBadgeTpl: '{name} · {days}',
+      weekStatUnitsTpl: '{n} units',
+      weekStatVisTpl: '{n} visitors',
+      weekStatCumTpl: 'Cumulative ₩{rev}',
+      sensHeading: 'Conversion leverage — how many visitors does it save?',
+      sensSub: 'Same sales, higher conversion — this is how much fewer visitors and posts you need',
+      thConv: 'Conversion',
+      thVisMonth: 'Visitors / mo',
+      thVisDay: 'Visitors / day',
+      thPostDay: 'Posts / day',
+      thSaved: 'Saved vs. now',
+      sensConvTpl: '{rate}%',
+      sensBaseTag: 'now',
+      sensSavedBase: 'base',
+      sensSavedTpl: '-{n}',
+      sensSavedPlusTpl: '+{n}',
+      sensNone: '—',
+      lever1Tpl: 'Raise conversion to {conv}% → save {saved} visitors a month ({savedDaily} a day).',
+      leverNeedConv: 'Enter a conversion rate of 1% or more to see leverage.',
+      lever2Tpl: 'Shift 10%p of share to your priciest product "{hi}" → avg. order ₩{avg} → {units} units needed ({saved} fewer).',
+      lever2None: 'Needs products at different prices and a tier with at least 10% share to calculate the shift.',
+      lever3Tpl: 'Visitors per post from {p} → {p2} cuts daily posts from {from} → {to}.',
+      lever3None: 'Enter a conversion rate and visitors per post to see content leverage.',
+      paceHeading: 'This month progress · remaining pace',
+      paceSub: 'Enter what you have earned this month — the daily target is recalculated for the days left',
+      paceBadgeTpl: '{rate}% done',
+      paceNowLabel: 'Progress',
+      paceRateTpl: '{rate}%',
+      paceLeftLabel: 'Remaining',
+      paceLeftTpl: '₩{n}',
+      paceDaysLabel: 'Days left',
+      paceDaysTpl: '{n} days',
+      paceDailyLabel: 'Needed per day',
+      paceDailyTpl: '₩{n}',
+      paceEndLabel: 'Month-end pace',
+      paceEndTpl: '₩{n}',
+      paceHintNoCur: 'Enter this month\'s earnings to see progress and remaining daily pace. For now, ₩{daily} a day reaches the goal.',
+      paceHintDone: 'You already passed the goal! Raise the next goal or split the rest over the remaining days.',
+      paceHintOnTrackTpl: 'At this pace you finish the month at ₩{end} — above goal. Keep the pace.',
+      paceHintBehindTpl: 'At this pace you finish at ₩{end} — ₩{gap} short. Raise to ₩{daily} a day.',
+      todayHeading: '5 actions for today',
+      todaySub: 'The order to turn these numbers into today\'s work',
+      copySumBtn: 'Copy one-line summary',
+      act1Tpl: 'Today\'s target: {units} sales · ₩{rev} revenue',
+      act2Tpl: 'Get {vis} visitors today — about {posts} posts (at {perPost} visitors per post)',
+      act2NoPostTpl: 'Get {vis} visitors today — at {perPost} visitors per post',
+      act2NoConv: 'Enter a conversion rate for today\'s visitor target — start with the sales target for now',
+      act3Tpl: 'Main product "{name}" (₩{price} · {share}% share) — {daily} units a day is your biggest chunk',
+      act4Tpl: 'Conversion {conv}% → {conv2}% saves {saved} visitors a day — check 3 lines on your top screen: benefit, price, audience',
+      act4NoConv: 'Put 3 clear lines on your top screen — benefit, price, audience — to lift conversion first',
+      act5Tpl: '{days} days left this month · ₩{rem} remaining → ₩{dailyRev}/day (now ₩{cur} · {rate}%)',
+      shareTextTpl: '₩{target}/mo reverse simulator — Bodeuri AI Lab Free Tool #10',
+      toastPreset: 'Filled with the "{name}" example!',
+      toastGoal: 'Goal set to ₩{n}!',
+      toastSaved: 'Saved in this browser — it will be here when you come back.',
+      toastShare: 'Share link copied!',
+      toastAllCopied: 'Whole plan copied!',
+      toastMdCopied: 'Markdown copied!',
+      toastDownloaded: 'Downloaded as a Markdown file!',
+      toastSumCopied: 'One-line summary copied!',
+      toastWeekCopied: 'Weekly goals copied!',
+      toastProSoon: 'The starter package is coming soon — see you on Kmong!',
+      defaultProduct: 'This product',
+      resultsCreditLabel: 'Powered by 보들이 AI 실험실 (@bodeuri_ailab-w8h)',
+      resultsCreditPro: 'Starter package ₩4,900 launch price (reg. ₩9,900) · 10 free web tools · 30 prompts · Notion board',
+      cross1Badge: 'Free Tool #1',
+      cross1Title: '10-second hook title · promo copy generator →',
+      cross1Sub: 'One keyword → 10 hook titles, 3 Threads promo posts and 3 first-line sales copy options',
+      cross2Badge: 'Free Tool #2',
+      cross2Title: 'Solo side-hustle hourly rate · break-even calculator →',
+      cross2Sub: 'Revenue, hours and cost → real hourly rate, break-even units, and how many you need to hit your goal',
+      cross3Badge: 'Free Tool #3',
+      cross3Title: 'YouTube Shorts · Reels 3-second hook script · checklist →',
+      cross3Sub: 'One keyword → 10 three-second hooks, a time-coded script, a pre-shoot checklist, titles and hashtags',
+      cross4Badge: 'Free Tool #4',
+      cross4Title: 'Kmong · digital product sales page copy · FAQ · keywords →',
+      cross4Sub: 'One product name → 10 headline options, 7-step sales copy, 10 FAQs, 5 service titles, 20 keywords and 10 hashtags',
+      cross5Badge: 'Free Tool #5',
+      cross5Title: 'Threads · Instagram side-hustle CTA · first-comment lead copy →',
+      cross5Sub: 'One account topic → 12 CTAs, 5 first-comment lead lines, 3 DM reply scripts, 5 profile lines and 10 hashtags',
+      cross6Badge: 'Free Tool #6',
+      cross6Title: 'Digital product 3-tier price ladder · bundle · promotion planner →',
+      cross6Sub: 'Product, 3 prices and a monthly goal → price ladder, 3-way bundle, units needed, 5 promotions, HTML and Markdown price table',
+      cross7Badge: 'Free Tool #7',
+      cross7Title: 'Side-hustle weekly content calendar · publishing routine & repurposing planner →',
+      cross7Sub: 'Topic and posts per week → weekday calendar, 3 pillars, a 1-original-to-5-outputs map, a 4-week plan and a Markdown calendar',
+      cross8Badge: 'Free Tool #8',
+      cross8Title: 'Side-Hustle Review · Repeat · Retention Message Generator →',
+      cross8Sub: 'Product name and one line of value → an 8-step retention sequence (thank-you → review → repeat → win-back) plus 4 CS replies, matched to your channel and tone',
+      cross9Badge: 'Free Tool #9',
+      cross9Title: 'Solo side-hustle digital product launch timeline · checklist · retrospective →',
+      cross9Sub: 'Product, price, goal and launch date → a D-7 to D+7 15-day timeline (30 tasks + one promo line a day), a 10-item checklist and a post-launch retrospective (goal rate, conversion, next actions)',
+      proBadge: 'Starter package · launch price',
+      proTitle: 'Now that the goal is split into numbers, only the product is left to list',
+      proLead: 'Everything in all 10 free tools, plus ready-to-use prompts and a Notion publishing board — all for ₩4,900.',
+      proReg: 'Reg. ₩9,900',
+      proNow: '₩4,900',
+      proNowNote: 'Launch price',
+      proItems: [
+        'Unlimited use of all 10 free tools + full PRO web tool and templates — reverse your goal faster',
+        '30 practical prompts (titles, Threads, sales page, SEO, Shorts, reviews)',
+        'A Notion content publishing board template',
+        'PDF user guide — follow along from the first minute'
+      ],
+      proBtn: 'See starter package',
+      proLink: 'Preview the PRO tool →',
+      footerCredit: 'Powered by 보들이 AI 실험실 (@bodeuri_ailab-w8h)',
+      footerLine: "Bodeuri's AI Lab, starting from ₩0 · Free Tool #10",
+      footerTag: 'Slowly, together, for a long time.',
+      copyHeader: '[Bodeuri AI Lab Free Tool #10] ₩{target}/mo reverse plan',
+      copyInputsTpl: 'Monthly goal: ₩{target} · Conversion: {conv}% · Visitors per post: {perPost} · Earned so far: ₩{current}',
+      copyLadderTitle: '▶ Reverse ladder',
+      ladLineTpl: '- {label}: {val} — {sub}',
+      copyMixTitle: '▶ Units needed by product mix',
+      mixRowTpl: '- {name} | ₩{price} | {share}% share | {units}/mo | {weekly}/wk | {daily}/day | ₩{rev}/mo',
+      mixFootLineTpl: '- Total: {units}/mo · {weekly}/wk · {daily}/day · ₩{rev}/mo (avg. order ₩{avg})',
+      copyWeekTitle: '▶ Weekly goal breakdown (4 weeks + 2 days)',
+      weekLineTpl: '- {name} ({days}) · ₩{rev} · {units} units · {vis} visitors · cumulative ₩{cum}',
+      copySensTitle: '▶ Conversion leverage',
+      sensLineTpl: '- Conversion {conv}% → {vis} visitors/mo · {dailyVis}/day · {posts} posts/day ({saved})',
+      copyTodayTitle: '▶ 5 actions for today',
+      actLineTpl: '{i}. {text}',
+      copyFooter: '— Bodeuri AI Lab (@bodeuri_ailab-w8h) · Free Tool #10',
+      mdTitleTpl: '# ₩{target}/mo reverse plan — product mix & weekly goals',
+      mdIntroTpl: '- Monthly goal: ₩{target} · Avg. order: ₩{avg} · Units/mo: {units} · Visitors/mo: {vis}',
+      mdMetaTpl: '- Conversion: {conv}% · Visitors per post: {perPost} · Posts/day: {dailyPosts} · Date: {date}',
+      mdLadderTitle: '## Reverse ladder',
+      mdMixTitle: '## Units needed by product mix',
+      mdMixHead: '| Product | Price | Share | Monthly | Weekly | Daily | Revenue / mo |\n|---|---:|---:|---:|---:|---:|---:|',
+      mdMixRowTpl: '| {name} | ₩{price} | {share}% | {units} | {weekly} | {daily} | ₩{rev} |',
+      mdWeekTitle: '## Weekly goal breakdown (4 weeks + 2 days)',
+      mdWeekRowTpl: '- {name} ({days}): ₩{rev} · {units} units · {vis} visitors · cumulative ₩{cum}',
+      mdSensTitle: '## Conversion leverage',
+      mdTodayTitle: '## 5 actions for today',
+      mdFooter: '— Bodeuri AI Lab Free Tool #10 · starting from ₩0',
+      oneLineTpl: '₩{target}/mo reverse: avg. order ₩{avg} · {units}/mo ({daily}/day) · {conv}% conversion → {vis} visitors/mo ({dailyVis}/day) · {perPost} visitors/post → {dailyPosts} posts/day',
+      oneLineNoConvTpl: '₩{target}/mo reverse: avg. order ₩{avg} · {units}/mo ({daily}/day) — add a conversion rate to see visitors needed',
+      shareTextTpl: '₩{target}/mo reverse simulator — Bodeuri AI Lab Free Tool #10',
+      weekCopyTitle: '📅 Weekly goal breakdown — ₩{target}/mo',
+      weekCopyFooter: '— Bodeuri AI Lab Free Tool #10'
+    }
+  };
+
+  var state = {
+    lang: 'ko', preset: 'essay', target: 10000000, conv: 2, perPost: 30, current: 0,
+    lastTime: null, calc: null
+  };
+
+  function $(id){ return document.getElementById(id); }
+  function trim(v){ return String(v == null ? '' : v).replace(/\s+/g, ' ').trim(); }
+  function toNum(v){
+    var n = Number(String(v == null ? '' : v).replace(/[^0-9.\-]/g, ''));
+    if(!isFinite(n) || n < 0) return 0;
+    return Math.round(n);
+  }
+  function toRate(v){
+    var n = Number(String(v == null ? '' : v).replace(/[^0-9.\-]/g, ''));
+    if(!isFinite(n) || n < 0) return 0;
+    return Math.round(n * 100) / 100;
+  }
+  function fmtN(n){
+    var v = Math.round(Number(n) || 0);
+    return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function fmtDec(n, d){
+    var v = Math.round((Number(n) || 0) * Math.pow(10, d)) / Math.pow(10, d);
+    var parts = v.toFixed(d).split('.');
+    var ip = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return d > 0 ? ip + '.' + parts[1] : ip;
+  }
+  function fmtRate(n){
+    var v = Math.round((Number(n) || 0) * 100) / 100;
+    return String(v);
+  }
+  function fill(str, map){
+    return String(str == null ? '' : str).replace(/\{(\w+)\}/g, function(m, k){
+      return (map && map[k] != null) ? map[k] : m;
+    });
+  }
+  function pct1(n){ return Math.round((Number(n) || 0) * 10) / 10; }
+
+  function productsOf(){
+    var out = [];
+    for(var i = 1; i <= 3; i++){
+      out.push({
+        name: trim($('pName' + i).value),
+        price: toNum($('pPrice' + i).value),
+        shareRaw: toRate($('pShare' + i).value)
+      });
+    }
+    return out;
+  }
+
+  function normShares(items){
+    var sum = 0, i;
+    for(i = 0; i < items.length; i++) sum += items[i].shareRaw;
+    var shares = [];
+    for(i = 0; i < items.length; i++){
+      shares.push(sum > 0 ? items[i].shareRaw / sum : 1 / items.length);
+    }
+    return { shares: shares, sum: sum };
+  }
+
+  function mixCalc(target, items, shares){
+    var unitsTotal = 0, revTotal = 0, rows = [];
+    for(var i = 0; i < items.length; i++){
+      var pr = items[i].price;
+      var sh = shares[i];
+      var alloc = target * sh;
+      var units = (pr > 0 && alloc > 0) ? Math.ceil(alloc / pr - 1e-9) : 0;
+      var rev = units * pr;
+      unitsTotal += units;
+      revTotal += rev;
+      rows.push({ name: items[i].name, price: pr, share: sh, units: units, rev: rev });
+    }
+    var avg = unitsTotal > 0 ? Math.round(revTotal / unitsTotal) : 0;
+    return { rows: rows, units: unitsTotal, rev: revTotal, avg: avg };
+  }
+
+  function computeAll(){
+    var d = I18N[state.lang];
+    var target = toNum($('target').value);
+    var conv = toRate($('conv').value);
+    var perPost = toNum($('perPost').value);
+    var current = toNum($('current').value);
+    var items = productsOf();
+    var i;
+
+    var norm = normShares(items);
+    var shares = norm.shares;
+    var sharesPct = [];
+    for(i = 0; i < shares.length; i++) sharesPct.push(pct1(shares[i] * 100));
+
+    var mix = mixCalc(target, items, shares);
+    var units = mix.units;
+    var monthlyRev = mix.rev;
+    var avg = mix.avg;
+
+    var monthlyVis = conv > 0 ? Math.ceil(units / (conv / 100)) : null;
+    var dailyUnits = units / DAYS;
+    var weeklyUnits = units * 7 / DAYS;
+    var dailyVis = monthlyVis != null ? monthlyVis / DAYS : null;
+    var weeklyVis = monthlyVis != null ? monthlyVis * 7 / DAYS : null;
+    var monthPosts = (monthlyVis != null && perPost > 0) ? Math.ceil(monthlyVis / perPost) : null;
+    var dailyPosts = monthPosts != null ? monthPosts / DAYS : null;
+
+    var now = new Date();
+    var daysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+    var dayOfMonth = now.getDate();
+    var daysLeft = daysInMonth - dayOfMonth + 1;
+    var progress = target > 0 ? Math.round(current / target * 1000) / 10 : 0;
+    var remaining = Math.max(0, target - current);
+    var needDailyRev = daysLeft > 0 ? remaining / daysLeft : remaining;
+    var paceEnd = dayOfMonth > 0 ? Math.round(current / dayOfMonth * daysInMonth) : 0;
+
+    // conversion leverage
+    var baseConv = conv > 0 ? conv : 2;
+    var convs = [baseConv * 0.5, baseConv, baseConv * 1.5, baseConv * 2, baseConv * 3];
+    var sens = [];
+    for(i = 0; i < convs.length; i++){
+      var c = Math.round(convs[i] * 100) / 100;
+      var v = c > 0 ? Math.ceil(units / (c / 100)) : null;
+      var dv = v != null ? v / DAYS : null;
+      var mp = (v != null && perPost > 0) ? Math.ceil(v / perPost) : null;
+      var dp = mp != null ? mp / DAYS : null;
+      var delta = (v != null && monthlyVis != null) ? (v - monthlyVis) : null;
+      sens.push({ conv: c, vis: v, dailyVis: dv, posts: dp, delta: delta, base: conv > 0 && c === Math.round(conv * 100) / 100 });
+    }
+
+    // levers
+    var levers = [];
+    var upDelta = null;
+    if(conv > 0){
+      var cUp = Math.round((conv + 1) * 100) / 100;
+      var vUp = Math.ceil(units / (cUp / 100));
+      upDelta = Math.max(0, monthlyVis - vUp);
+      levers.push(fill(d.lever1Tpl, { conv: fmtRate(cUp), saved: fmtN(upDelta), savedDaily: fmtDec(upDelta / DAYS, 1) }));
+    } else {
+      levers.push(d.leverNeedConv);
+    }
+    var hi = 0, lo = 0;
+    for(i = 1; i < items.length; i++){
+      if(items[i].price > items[hi].price) hi = i;
+      if(items[i].price < items[lo].price) lo = i;
+    }
+    if(target > 0 && items[hi].price > items[lo].price && shares[lo] >= 0.10){
+      var altShares = shares.slice();
+      altShares[hi] += 0.10;
+      altShares[lo] -= 0.10;
+      var alt = mixCalc(target, items, altShares);
+      levers.push(fill(d.lever2Tpl, {
+        hi: items[hi].name || d.defaultProduct,
+        avg: fmtN(alt.avg),
+        units: fmtN(alt.units),
+        saved: fmtN(Math.max(0, units - alt.units))
+      }));
+    } else {
+      levers.push(d.lever2None);
+    }
+    if(monthlyVis != null && perPost > 0){
+      var mp2 = Math.ceil(monthlyVis / (perPost * 2));
+      levers.push(fill(d.lever3Tpl, { p: fmtN(perPost), p2: fmtN(perPost * 2), from: fmtDec(dailyPosts, 1), to: fmtDec(mp2 / DAYS, 1) }));
+    } else {
+      levers.push(d.lever3None);
+    }
+
+    // weeks (4 weeks + 2 days = 30 days)
+    var weekDayCounts = [7, 7, 7, 7, 2];
+    var weeks = [], cumDays = 0;
+    for(i = 0; i < weekDayCounts.length; i++){
+      var wd = weekDayCounts[i];
+      cumDays += wd;
+      weeks.push({
+        name: d.weekNames[i],
+        days: d.weekDays[i],
+        rev: Math.round(target * wd / DAYS),
+        units: units * wd / DAYS,
+        vis: monthlyVis != null ? monthlyVis * wd / DAYS : null,
+        cum: Math.round(target * cumDays / DAYS)
+      });
+    }
+
+    // ladder
+    var lad = [];
+    lad.push({ num: '1', label: d.lad1Label, val: fill(d.valWonTpl, { n: fmtN(target) }), sub: d.lad1Sub });
+    lad.push({ num: '2', label: d.lad2Label, val: fill(d.valWonTpl, { n: fmtN(avg) }), sub: d.lad2Sub });
+    lad.push({ num: '3', label: d.lad3Label, val: fill(d.valUnitTpl, { n: fmtN(units) }), sub: fill(d.lad3SubTpl, { target: fmtN(target), avg: fmtN(avg), units: fmtN(units), daily: fmtDec(dailyUnits, 1) }) });
+    if(monthlyVis != null){
+      lad.push({ num: '4', label: d.lad4Label, val: fill(d.valVisTpl, { n: fmtN(monthlyVis) }), sub: fill(d.lad4SubTpl, { units: fmtN(units), conv: fmtRate(conv), vis: fmtN(monthlyVis) }) });
+      lad.push({ num: '5', label: d.lad5Label, val: fill(d.valVisTpl, { n: fmtDec(dailyVis, 1) }), sub: fill(d.lad5SubTpl, { vis: fmtN(monthlyVis), daily: fmtDec(dailyVis, 1), weekly: fmtDec(weeklyVis, 1) }) });
+      if(monthPosts != null){
+        lad.push({ num: '6', label: d.lad6Label, val: fill(d.valPostTpl, { n: fmtDec(dailyPosts, 1) }), sub: fill(d.lad6SubTpl, { daily: fmtDec(dailyVis, 1), perPost: fmtN(perPost), posts: fmtDec(dailyPosts, 1), month: fmtN(monthPosts) }) });
+      } else {
+        lad.push({ num: '6', label: d.lad6Label, val: '—', sub: d.ladNeedPost });
+      }
+    } else {
+      lad.push({ num: '4', label: d.lad4Label, val: '—', sub: d.ladNeedConv });
+      lad.push({ num: '5', label: d.lad5Label, val: '—', sub: d.ladNeedConv });
+      lad.push({ num: '6', label: d.lad6Label, val: '—', sub: d.ladNeedConv });
+    }
+
+    // main product = largest share
+    var topIdx = 0;
+    for(i = 1; i < shares.length; i++){ if(shares[i] > shares[topIdx]) topIdx = i; }
+
+    var todayActs = [];
+    todayActs.push(fill(d.act1Tpl, { units: fmtDec(dailyUnits, 1), rev: fmtN(target / DAYS) }));
+    if(monthlyVis != null && monthPosts != null) todayActs.push(fill(d.act2Tpl, { vis: fmtDec(dailyVis, 1), posts: fmtDec(dailyPosts, 1), perPost: fmtN(perPost) }));
+    else if(monthlyVis != null) todayActs.push(fill(d.act2NoPostTpl, { vis: fmtDec(dailyVis, 1), perPost: fmtN(perPost) }));
+    else todayActs.push(d.act2NoConv);
+    todayActs.push(fill(d.act3Tpl, {
+      name: mix.rows[topIdx].name || d.defaultProduct,
+      price: fmtN(mix.rows[topIdx].price),
+      share: fmtRate(sharesPct[topIdx]),
+      daily: fmtDec(mix.rows[topIdx].units / DAYS, 1)
+    }));
+    if(conv > 0) todayActs.push(fill(d.act4Tpl, { conv: fmtRate(conv), conv2: fmtRate(Math.round((conv + 1) * 100) / 100), saved: fmtDec(upDelta / DAYS, 1) }));
+    else todayActs.push(d.act4NoConv);
+    todayActs.push(fill(d.act5Tpl, { days: fmtN(daysLeft), rem: fmtN(remaining), dailyRev: fmtN(needDailyRev), cur: fmtN(current), rate: fmtRate(progress) }));
+
+    return {
+      target: target, conv: conv, perPost: perPost, current: current,
+      items: items, shares: shares, sharesPct: sharesPct, shareSum: norm.sum,
+      mix: mix, units: units, monthlyRev: monthlyRev, avg: avg,
+      monthlyVis: monthlyVis, dailyVis: dailyVis, weeklyVis: weeklyVis,
+      dailyUnits: dailyUnits, weeklyUnits: weeklyUnits,
+      monthPosts: monthPosts, dailyPosts: dailyPosts,
+      daysLeft: daysLeft, dayOfMonth: dayOfMonth, daysInMonth: daysInMonth,
+      progress: progress, remaining: remaining, needDailyRev: needDailyRev, paceEnd: paceEnd,
+      sens: sens, levers: levers, weeks: weeks, ladder: lad, todayActs: todayActs,
+      topIdx: topIdx, upDelta: upDelta,
+      today: new Date()
+    };
+  }
+
+  function applyI18n(){
+    var d = I18N[state.lang];
+    document.documentElement.lang = state.lang;
+    document.title = d.docTitle;
+    var meta = document.querySelector('meta[name="description"]');
+    if(meta) meta.setAttribute('content', d.metaDesc);
+    var nodes = document.querySelectorAll('[data-i18n]');
+    for(var i = 0; i < nodes.length; i++){
+      var k = nodes[i].getAttribute('data-i18n');
+      if(d[k] != null) nodes[i].innerHTML = d[k];
+    }
+    var phs = {
+      target: 'phTarget', conv: 'phConv', perPost: 'phPerPost', current: 'phCurrent',
+      pName1: 'phMixName', pName2: 'phMixName', pName3: 'phMixName',
+      pPrice1: 'phMixPrice', pPrice2: 'phMixPrice', pPrice3: 'phMixPrice',
+      pShare1: 'phMixShare', pShare2: 'phMixShare', pShare3: 'phMixShare'
+    };
+    for(var id in phs){
+      if(phs.hasOwnProperty(id) && $(id)) $(id).setAttribute('placeholder', d[phs[id]]);
+    }
+  }
+
+  function presetsOf(){ return state.lang === 'en' ? PRESETS_EN : PRESETS; }
+
+  function renderGoalChips(){
+    var d = I18N[state.lang];
+    var wrap = $('goalChips');
+    wrap.innerHTML = '';
+    for(var i = 0; i < GOALS.length; i++){
+      (function(v, idx){
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chip' + (toNum($('target').value) === v ? ' active' : '');
+        b.textContent = d.goalChips[idx];
+        b.addEventListener('click', function(){
+          $('target').value = v;
+          state.target = v;
+          renderGoalChips();
+          render(true);
+          syncUrl();
+          toast(fill(d.toastGoal, { n: fmtN(v) }));
+        });
+        wrap.appendChild(b);
+      })(GOALS[i], i);
+    }
+  }
+
+  function renderChips(){
+    var d = I18N[state.lang];
+    var wrapP = $('presetChips');
+    wrapP.innerHTML = '';
+    MIX_PRESETS.forEach(function(key){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip' + (state.preset === key ? ' active' : '');
+      b.textContent = d.presetNames[key];
+      b.addEventListener('click', function(){ applyPreset(key, true); });
+      wrapP.appendChild(b);
+    });
+    $('presetTip').textContent = state.preset ? d.presetTips[state.preset] : d.presetTipDefault;
+  }
+
+  function renderProList(){
+    var d = I18N[state.lang];
+    var ul = $('proList');
+    ul.innerHTML = '';
+    d.proItems.forEach(function(item){
+      var li = document.createElement('li');
+      li.textContent = item;
+      ul.appendChild(li);
+    });
+  }
+
+  function renderLadder(x, d){
+    var wrap = $('ladderList');
+    wrap.innerHTML = '';
+    x.ladder.forEach(function(step, idx){
+      if(idx > 0){
+        var ar = document.createElement('div');
+        ar.className = 'lad-arrow';
+        ar.textContent = '↓';
+        wrap.appendChild(ar);
+      }
+      var box = document.createElement('div');
+      box.className = 'lad-step';
+      var num = document.createElement('span');
+      num.className = 'lad-num'; num.textContent = step.num;
+      var body = document.createElement('div');
+      body.className = 'lad-body';
+      var lb = document.createElement('span'); lb.className = 'lad-label'; lb.textContent = step.label;
+      var vv = document.createElement('span'); vv.className = 'lad-val'; vv.textContent = step.val;
+      var ss = document.createElement('span'); ss.className = 'lad-sub'; ss.textContent = step.sub;
+      body.appendChild(lb); body.appendChild(vv); body.appendChild(ss);
+      box.appendChild(num); box.appendChild(body);
+      wrap.appendChild(box);
+    });
+  }
+
+  function renderMixTable(x, d){
+    var tb = $('mixBody');
+    tb.innerHTML = '';
+    for(var i = 0; i < x.mix.rows.length; i++){
+      var r = x.mix.rows[i];
+      var tr = document.createElement('tr');
+      var td0 = document.createElement('td');
+      td0.className = 'mix-cell';
+      var nm = document.createElement('span'); nm.className = 'mix-name'; nm.textContent = r.name || d.defaultProduct;
+      var bar = document.createElement('span'); bar.className = 'mix-bar';
+      var fillBar = document.createElement('i'); fillBar.style.width = Math.min(100, x.sharesPct[i]) + '%';
+      bar.appendChild(fillBar);
+      td0.appendChild(nm); td0.appendChild(bar);
+      tr.appendChild(td0);
+      var cells = [
+        fmtN(r.price) + (state.lang === 'en' ? '' : '원'),
+        fmtRate(x.sharesPct[i]) + '%',
+        fmtN(r.units) + (state.lang === 'en' ? '' : '건'),
+        fmtDec(r.units * 7 / DAYS, 1),
+        fmtDec(r.units / DAYS, 1),
+        fmtN(r.rev) + (state.lang === 'en' ? '' : '원')
+      ];
+      for(var c = 0; c < cells.length; c++){
+        var td = document.createElement('td');
+        td.textContent = cells[c];
+        tr.appendChild(td);
+      }
+      tb.appendChild(tr);
+    }
+    var tf = $('mixFoot');
+    tf.innerHTML = '';
+    var ftr = document.createElement('tr');
+    var foot = [
+      d.mixFootLabel,
+      fill(d.mixFootAvgTpl, { avg: fmtN(x.avg) }),
+      d.mixFootShare,
+      fmtN(x.units) + (state.lang === 'en' ? '' : '건'),
+      fmtDec(x.weeklyUnits, 1),
+      fmtDec(x.dailyUnits, 1),
+      fmtN(x.monthlyRev) + (state.lang === 'en' ? '' : '원')
+    ];
+    for(var f = 0; f < foot.length; f++){
+      var ftd = document.createElement('td');
+      ftd.textContent = foot[f];
+      ftr.appendChild(ftd);
+    }
+    tf.appendChild(ftr);
+    $('mixCount').textContent = fill(d.mixCountTpl, { units: fmtN(x.units), rev: fmtN(x.monthlyRev) });
+    $('mixNote').textContent = fill(d.mixNoteTpl, { rev: fmtN(x.monthlyRev), pct: fmtRate(x.target > 0 ? pct1(x.monthlyRev / x.target * 100) : 0) });
+  }
+
+  function renderWeeks(x, d){
+    var wrap = $('weekGrid');
+    wrap.innerHTML = '';
+    x.weeks.forEach(function(w){
+      var card = document.createElement('article');
+      card.className = 'week-card';
+      var bd = document.createElement('span'); bd.className = 'week-badge'; bd.textContent = fill(d.weekBadgeTpl, { name: w.name, days: w.days });
+      var title = document.createElement('h4'); title.className = 'week-title'; title.textContent = fill(d.valWonTpl, { n: fmtN(w.rev) });
+      var stats = document.createElement('div'); stats.className = 'week-stats';
+      var s1 = document.createElement('span'); s1.className = 'week-stat'; s1.textContent = fill(d.weekStatUnitsTpl, { n: fmtDec(w.units, 1) });
+      var s2 = document.createElement('span'); s2.className = 'week-stat'; s2.textContent = fill(d.weekStatVisTpl, { n: w.vis != null ? fmtDec(w.vis, 1) : '—' });
+      var s3 = document.createElement('span'); s3.className = 'week-stat'; s3.textContent = fill(d.weekStatCumTpl, { rev: fmtN(w.cum) });
+      stats.appendChild(s1); stats.appendChild(s2); stats.appendChild(s3);
+      card.appendChild(bd); card.appendChild(title); card.appendChild(stats);
+      wrap.appendChild(card);
+    });
+    $('weekCount').textContent = fill(d.weekCountTpl, { rev: fmtN(x.target) });
+  }
+
+  function renderSens(x, d){
+    var tb = $('sensBody');
+    tb.innerHTML = '';
+    x.sens.forEach(function(row){
+      var tr = document.createElement('tr');
+      if(row.base) tr.className = 'is-base';
+      var c0 = document.createElement('td');
+      c0.textContent = fill(d.sensConvTpl, { rate: fmtRate(row.conv) }) + (row.base ? ' · ' + d.sensBaseTag : '');
+      tr.appendChild(c0);
+      var vals = [
+        row.vis != null ? fmtN(row.vis) + (state.lang === 'en' ? '' : '명') : d.sensNone,
+        row.dailyVis != null ? fmtDec(row.dailyVis, 1) + (state.lang === 'en' ? '' : '명') : d.sensNone,
+        row.posts != null ? fmtDec(row.posts, 1) + (state.lang === 'en' ? '' : '개') : d.sensNone,
+        row.delta == null ? d.sensNone : (row.delta === 0 ? d.sensSavedBase : (row.delta > 0 ? fill(d.sensSavedPlusTpl, { n: fmtN(row.delta) }) : fill(d.sensSavedTpl, { n: fmtN(-row.delta) })))
+      ];
+      for(var i = 0; i < vals.length; i++){
+        var td = document.createElement('td');
+        td.textContent = vals[i];
+        tr.appendChild(td);
+      }
+      tb.appendChild(tr);
+    });
+    var ul = $('leverList');
+    ul.innerHTML = '';
+    x.levers.forEach(function(text){
+      var li = document.createElement('li');
+      li.textContent = text;
+      ul.appendChild(li);
+    });
+  }
+
+  function renderPace(x, d){
+    $('paceBadge').textContent = fill(d.paceBadgeTpl, { rate: fmtRate(x.progress) });
+    var bar = $('paceBar');
+    if(bar && bar.style) bar.style.width = Math.max(0, Math.min(100, x.progress)) + '%';
+    $('paceRate').textContent = fill(d.paceRateTpl, { rate: fmtRate(x.progress) });
+    $('paceLeft').textContent = fill(d.paceLeftTpl, { n: fmtN(x.remaining) });
+    $('paceDays').textContent = fill(d.paceDaysTpl, { n: fmtN(x.daysLeft) });
+    $('paceDaily').textContent = fill(d.paceDailyTpl, { n: fmtN(x.needDailyRev) });
+    $('paceEnd').textContent = fill(d.paceEndTpl, { n: fmtN(x.paceEnd) });
+    var hint;
+    if(x.current <= 0) hint = fill(d.paceHintNoCur, { daily: fmtN(x.needDailyRev) });
+    else if(x.current >= x.target) hint = d.paceHintDone;
+    else if(x.paceEnd >= x.target) hint = fill(d.paceHintOnTrackTpl, { end: fmtN(x.paceEnd) });
+    else hint = fill(d.paceHintBehindTpl, { end: fmtN(x.paceEnd), gap: fmtN(x.target - x.paceEnd), daily: fmtN(x.needDailyRev) });
+    $('paceHint').textContent = hint;
+  }
+
+  function renderToday(x, d){
+    var ul = $('todayList');
+    ul.innerHTML = '';
+    x.todayActs.forEach(function(text){
+      var li = document.createElement('li');
+      li.textContent = text;
+      ul.appendChild(li);
+    });
+  }
+
+  function render(timing){
+    var d = I18N[state.lang];
+    var t0 = performance.now();
+    var x = computeAll();
+    state.calc = x;
+
+    $('heroBadge').textContent = fill(d.heroBadgeTpl, { n: '3', conv: fmtRate(x.conv) });
+    $('heroValue').textContent = x.dailyVis != null
+      ? fill(d.heroValueTpl, { target: fmtN(x.target), dailyUnits: fmtDec(x.dailyUnits, 1), dailyVis: fmtDec(x.dailyVis, 1) })
+      : fill(d.heroValueNoConvTpl, { target: fmtN(x.target), dailyUnits: fmtDec(x.dailyUnits, 1) });
+    if(x.monthlyVis == null) $('heroFormula').textContent = fill(d.heroFormulaNoConvTpl, { avgPrice: fmtN(x.avg), monthlyUnits: fmtN(x.units) });
+    else if(x.dailyPosts == null) $('heroFormula').textContent = fill(d.heroFormulaNoPostTpl, { avgPrice: fmtN(x.avg), monthlyUnits: fmtN(x.units), monthlyVis: fmtN(x.monthlyVis) });
+    else $('heroFormula').textContent = fill(d.heroFormulaTpl, { avgPrice: fmtN(x.avg), monthlyUnits: fmtN(x.units), monthlyVis: fmtN(x.monthlyVis), dailyPosts: fmtDec(x.dailyPosts, 1) });
+    var hc;
+    if(x.conv <= 0) hc = d.heroCommentNoConv;
+    else if(x.monthPosts == null) hc = d.heroCommentNoPost;
+    else hc = fill(d.heroCommentTpl, { monthPosts: fmtN(x.monthPosts), perPost: fmtN(x.perPost), savedDaily: fmtDec(x.upDelta / DAYS, 1) });
+    $('heroComment').textContent = hc;
+
+    $('kpiUnits').textContent = fill(d.kpiUnitsValTpl, { n: fmtN(x.units) });
+    $('kpiUnitsSub').textContent = fill(d.kpiUnitsSubTpl, { daily: fmtDec(x.dailyUnits, 1), weekly: fmtDec(x.weeklyUnits, 1) });
+    $('kpiVis').textContent = x.monthlyVis != null ? fill(d.kpiVisValTpl, { n: fmtN(x.monthlyVis) }) : '—';
+    $('kpiVisSub').textContent = x.monthlyVis != null ? fill(d.kpiVisSubTpl, { daily: fmtDec(x.dailyVis, 1), conv: fmtRate(x.conv) }) : d.kpiVisSubNone;
+    $('kpiPost').textContent = x.dailyPosts != null ? fill(d.kpiPostValTpl, { daily: fmtDec(x.dailyPosts, 1) }) : '—';
+    $('kpiPostSub').textContent = x.dailyPosts != null ? fill(d.kpiPostSubTpl, { monthly: fmtN(x.monthPosts), perPost: fmtN(x.perPost) }) : d.kpiPostSubNone;
+    $('kpiAvg').textContent = fill(d.kpiAvgValTpl, { avg: fmtN(x.avg) });
+    $('kpiAvgSub').textContent = fill(d.kpiAvgSubTpl, { target: fmtN(x.target), units: fmtN(x.units) });
+
+    $('ladderBadge').textContent = d.ladBadgeTpl;
+    renderLadder(x, d);
+    renderMixTable(x, d);
+    renderWeeks(x, d);
+    renderSens(x, d);
+    renderPace(x, d);
+    renderToday(x, d);
+
+    // mix tip
+    var tip;
+    if(x.shareSum <= 0) tip = d.mixTipEmpty;
+    else tip = fill(d.mixTipNormTpl, { sum: fmtRate(x.shareSum), p1: fmtRate(x.sharesPct[0]), p2: fmtRate(x.sharesPct[1]), p3: fmtRate(x.sharesPct[2]) });
+    $('mixTip').textContent = tip;
+
+    var t1 = performance.now();
+    if(timing){
+      var secs = (t1 - t0) / 1000;
+      state.lastTime = secs < 0.001 ? '0.001' : secs.toFixed(3);
+      $('genTime').textContent = fill(d.timeTpl, { t: state.lastTime });
+    } else if(state.lastTime != null){
+      $('genTime').textContent = fill(d.timeTpl, { t: state.lastTime });
+    }
+  }
+
+  // ───────────────────────── texts: markdown / copy / share ─────────────────────────
+  function ladderLines(x, d){
+    var out = [];
+    x.ladder.forEach(function(step){
+      out.push(fill(d.ladLineTpl, { label: step.label, val: step.val, sub: step.sub }));
+    });
+    return out;
+  }
+
+  function mixLines(x, d){
+    var out = [];
+    for(var i = 0; i < x.mix.rows.length; i++){
+      var r = x.mix.rows[i];
+      out.push(fill(d.mixRowTpl, {
+        name: r.name || d.defaultProduct, price: fmtN(r.price), share: fmtRate(x.sharesPct[i]),
+        units: fmtN(r.units), weekly: fmtDec(r.units * 7 / DAYS, 1), daily: fmtDec(r.units / DAYS, 1), rev: fmtN(r.rev)
+      }));
+    }
+    out.push(fill(d.mixFootLineTpl, {
+      units: fmtN(x.units), weekly: fmtDec(x.weeklyUnits, 1), daily: fmtDec(x.dailyUnits, 1),
+      rev: fmtN(x.monthlyRev), avg: fmtN(x.avg)
+    }));
+    return out;
+  }
+
+  function weekLines(x, d){
+    var out = [];
+    x.weeks.forEach(function(w){
+      out.push(fill(d.weekLineTpl, {
+        name: w.name, days: w.days, rev: fmtN(w.rev), units: fmtDec(w.units, 1),
+        vis: w.vis != null ? fmtDec(w.vis, 1) : '—', cum: fmtN(w.cum)
+      }));
+    });
+    return out;
+  }
+
+  function sensLines(x, d){
+    var out = [];
+    x.sens.forEach(function(row){
+      var saved = row.delta == null ? d.sensNone : (row.delta === 0 ? d.sensSavedBase : (row.delta > 0 ? fill(d.sensSavedPlusTpl, { n: fmtN(row.delta) }) : fill(d.sensSavedTpl, { n: fmtN(-row.delta) })));
+      out.push(fill(d.sensLineTpl, {
+        conv: fmtRate(row.conv),
+        vis: row.vis != null ? fmtN(row.vis) : d.sensNone,
+        dailyVis: row.dailyVis != null ? fmtDec(row.dailyVis, 1) : d.sensNone,
+        posts: row.posts != null ? fmtDec(row.posts, 1) : d.sensNone,
+        saved: saved
+      }));
+    });
+    return out;
+  }
+
+  function buildOneLine(){
+    var d = I18N[state.lang], x = state.calc;
+    if(x.monthlyVis == null) return fill(d.oneLineNoConvTpl, { target: fmtN(x.target), avg: fmtN(x.avg), units: fmtN(x.units), daily: fmtDec(x.dailyUnits, 1) });
+    return fill(d.oneLineTpl, {
+      target: fmtN(x.target), avg: fmtN(x.avg), units: fmtN(x.units), daily: fmtDec(x.dailyUnits, 1),
+      conv: fmtRate(x.conv), vis: fmtN(x.monthlyVis), dailyVis: fmtDec(x.dailyVis, 1),
+      perPost: fmtN(x.perPost), dailyPosts: x.dailyPosts != null ? fmtDec(x.dailyPosts, 1) : '—'
+    });
+  }
+
+  function buildWeekCopy(){
+    var d = I18N[state.lang], x = state.calc;
+    var L = [];
+    L.push(fill(d.weekCopyTitle, { target: fmtN(x.target) }));
+    L.push('');
+    weekLines(x, d).forEach(function(line){ L.push(line); });
+    L.push('');
+    L.push(d.weekCopyFooter);
+    return L.join('\n');
+  }
+
+  function buildMd(){
+    var d = I18N[state.lang], x = state.calc;
+    var L = [];
+    L.push(fill(d.mdTitleTpl, { target: fmtN(x.target) }));
+    L.push('');
+    L.push(fill(d.mdIntroTpl, {
+      target: fmtN(x.target), avg: fmtN(x.avg), units: fmtN(x.units),
+      vis: x.monthlyVis != null ? fmtN(x.monthlyVis) : '—'
+    }));
+    L.push(fill(d.mdMetaTpl, {
+      conv: fmtRate(x.conv), perPost: fmtN(x.perPost),
+      dailyPosts: x.dailyPosts != null ? fmtDec(x.dailyPosts, 1) : '—',
+      date: isoDate(x.today)
+    }));
+    L.push('');
+    L.push(d.mdLadderTitle);
+    ladderLines(x, d).forEach(function(line){ L.push(line); });
+    L.push('');
+    L.push(d.mdMixTitle);
+    L.push(d.mdMixHead);
+    for(var i = 0; i < x.mix.rows.length; i++){
+      var r = x.mix.rows[i];
+      L.push(fill(d.mdMixRowTpl, {
+        name: r.name || d.defaultProduct, price: fmtN(r.price), share: fmtRate(x.sharesPct[i]),
+        units: fmtN(r.units), weekly: fmtDec(r.units * 7 / DAYS, 1), daily: fmtDec(r.units / DAYS, 1), rev: fmtN(r.rev)
+      }));
+    }
+    L.push('');
+    L.push(d.mdWeekTitle);
+    weekLines(x, d).forEach(function(line){ L.push(line); });
+    L.push('');
+    L.push(d.mdSensTitle);
+    sensLines(x, d).forEach(function(line){ L.push(line); });
+    L.push('');
+    L.push(d.mdTodayTitle);
+    x.todayActs.forEach(function(text, idx){ L.push((idx + 1) + '. ' + text); });
+    L.push('');
+    L.push('---');
+    L.push(d.mdFooter);
+    return L.join('\n');
+  }
+
+  function buildCopyAll(){
+    var d = I18N[state.lang], x = state.calc;
+    var out = [];
+    out.push(fill(d.copyHeader, { target: fmtN(x.target) }));
+    out.push(fill(d.copyInputsTpl, { target: fmtN(x.target), conv: fmtRate(x.conv), perPost: fmtN(x.perPost), current: fmtN(x.current) }));
+    out.push('');
+    out.push(d.copyLadderTitle);
+    ladderLines(x, d).forEach(function(line){ out.push(line); });
+    out.push('');
+    out.push(d.copyMixTitle);
+    mixLines(x, d).forEach(function(line){ out.push(line); });
+    out.push('');
+    out.push(d.copyWeekTitle);
+    weekLines(x, d).forEach(function(line){ out.push(line); });
+    out.push('');
+    out.push(d.copySensTitle);
+    sensLines(x, d).forEach(function(line){ out.push(line); });
+    out.push('');
+    out.push(d.copyTodayTitle);
+    x.todayActs.forEach(function(text, idx){ out.push(fill(d.actLineTpl, { i: idx + 1, text: text })); });
+    out.push('');
+    out.push(d.copyFooter);
+    return out.join('\n');
+  }
+
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function isoDate(d){ return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+
+  function buildShareUrl(){
+    var base = location.href.split('#')[0].split('?')[0];
+    var p = new URLSearchParams();
+    p.set('target', trim($('target').value));
+    p.set('conv', trim($('conv').value));
+    p.set('perPost', trim($('perPost').value));
+    p.set('current', trim($('current').value));
+    for(var i = 1; i <= 3; i++){
+      p.set('n' + i, trim($('pName' + i).value));
+      p.set('p' + i, trim($('pPrice' + i).value));
+      p.set('s' + i, trim($('pShare' + i).value));
+    }
+    p.set('preset', state.preset || '');
+    p.set('lang', state.lang);
+    return base + '?' + p.toString();
+  }
+
+  function syncUrl(){
+    try {
+      if(location.protocol === 'file:') return;
+      history.replaceState(null, '', buildShareUrl());
+    } catch(e){ /* ignore */ }
+  }
+
+  function copyText(text){
+    if(navigator.clipboard && window.isSecureContext){
+      return navigator.clipboard.writeText(text).then(function(){ return true; }, function(){ return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  function legacyCopy(text){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch(e){ return false; }
+  }
+  var toastTimer = null;
+  function toast(msg){
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 2300);
+  }
+
+  function saveState(){
+    try {
+      if(typeof localStorage === 'undefined') return false;
+      var items = [];
+      for(var i = 1; i <= 3; i++){
+        items.push({ name: $('pName' + i).value, price: $('pPrice' + i).value, share: $('pShare' + i).value });
+      }
+      var payload = {
+        v: 1, lang: state.lang, preset: state.preset,
+        target: $('target').value, conv: $('conv').value, perPost: $('perPost').value, current: $('current').value,
+        items: items
+      };
+      localStorage.setItem(STORE_KEY, JSON.stringify(payload));
+      return true;
+    } catch(e){ return false; }
+  }
+
+  function loadState(){
+    try {
+      if(typeof localStorage === 'undefined') return null;
+      var raw = localStorage.getItem(STORE_KEY);
+      if(!raw) return null;
+      var p = JSON.parse(raw);
+      if(!p || p.v !== 1) return null;
+      return p;
+    } catch(e){ return null; }
+  }
+
+  function applySaved(p){
+    if(p.lang === 'en' || p.lang === 'ko') state.lang = p.lang;
+    state.preset = (p.preset && MIX_PRESETS.indexOf(p.preset) !== -1) ? p.preset : null;
+    $('target').value = p.target != null ? String(p.target) : '';
+    $('conv').value = p.conv != null ? String(p.conv) : '';
+    $('perPost').value = p.perPost != null ? String(p.perPost) : '';
+    $('current').value = p.current != null ? String(p.current) : '';
+    if(p.items && p.items.length === 3){
+      for(var i = 0; i < 3; i++){
+        $('pName' + (i + 1)).value = p.items[i].name != null ? String(p.items[i].name) : '';
+        $('pPrice' + (i + 1)).value = p.items[i].price != null ? String(p.items[i].price) : '';
+        $('pShare' + (i + 1)).value = p.items[i].share != null ? String(p.items[i].share) : '';
+      }
+    }
+  }
+
+  function downloadMd(){
+    var d = I18N[state.lang];
+    try {
+      var text = buildMd();
+      var blob = new Blob([text], { type: 'text/markdown;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var dt = new Date();
+      var y = dt.getFullYear(), mo = ('0' + (dt.getMonth() + 1)).slice(-2), da = ('0' + dt.getDate()).slice(-2);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'bodeuri_reverse_plan_' + y + '-' + mo + '-' + da + '.md';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function(){ try { URL.revokeObjectURL(url); } catch(e){} }, 1500);
+      toast(d.toastDownloaded);
+    } catch(e){
+      toast(d.toastMdCopied);
+    }
+  }
+
+  // ───────────────────────── events ─────────────────────────
+  function applyPreset(key, fromClick){
+    var p = presetsOf()[key];
+    if(!p) return;
+    state.preset = key;
+    for(var i = 0; i < 3; i++){
+      var it = p.items[i];
+      $('pName' + (i + 1)).value = it.name || '';
+      $('pPrice' + (i + 1)).value = it.price != null ? it.price : '';
+      $('pShare' + (i + 1)).value = it.share != null ? it.share : '';
+    }
+    renderChips();
+    render(true);
+    syncUrl();
+    if(fromClick) toast(fill(I18N[state.lang].toastPreset, { name: I18N[state.lang].presetNames[key] }));
+  }
+
+  function generate(fromClick){
+    render(true);
+    renderGoalChips();
+    syncUrl();
+    if(fromClick){
+      var r = $('results');
+      if(r && r.getBoundingClientRect){
+        var rect = r.getBoundingClientRect();
+        if(rect.top < 0 || rect.top > window.innerHeight * 0.7){
+          r.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    }
+  }
+
+  function bindEvents(){
+    $('genBtn').addEventListener('click', function(){ generate(true); });
+    FIELD_KEYS.forEach(function(id){
+      $(id).addEventListener('input', function(){
+        render(false);
+        renderGoalChips();
+        syncUrl();
+      });
+      $(id).addEventListener('keydown', function(e){
+        if(e.key === 'Enter'){ e.preventDefault(); generate(true); }
+      });
+    });
+    $('shareBtn').addEventListener('click', function(){
+      var d = I18N[state.lang], x = state.calc;
+      var url = buildShareUrl();
+      var text = fill(d.shareTextTpl, { target: fmtN(x.target) });
+      var isMobile = /Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent || '');
+      if(navigator.share && isMobile){
+        navigator.share({ title: d.docTitle, text: text, url: url }).catch(function(err){
+          if(err && err.name === 'AbortError') return;
+          copyText(url).then(function(ok){ if(ok) toast(d.toastShare); });
+        });
+        return;
+      }
+      copyText(url).then(function(ok){ if(ok) toast(d.toastShare); });
+    });
+    $('saveBtn').addEventListener('click', function(){
+      var ok = saveState();
+      if(ok) toast(I18N[state.lang].toastSaved);
+    });
+    $('downloadBtn').addEventListener('click', function(){ downloadMd(); });
+    $('copyAllBtn').addEventListener('click', function(){
+      copyText(buildCopyAll()).then(function(ok){ if(ok) toast(I18N[state.lang].toastAllCopied); });
+    });
+    $('copyMdBtn').addEventListener('click', function(){
+      copyText(buildMd()).then(function(ok){ if(ok) toast(I18N[state.lang].toastMdCopied); });
+    });
+    $('copySumBtn').addEventListener('click', function(){
+      var d = I18N[state.lang];
+      copyText(buildOneLine()).then(function(ok){ if(ok) toast(d.toastSumCopied); });
+    });
+    $('copyWeekBtn').addEventListener('click', function(){
+      var d = I18N[state.lang];
+      copyText(buildWeekCopy()).then(function(ok){ if(ok) toast(d.toastWeekCopied); });
+    });
+    $('proBtn').addEventListener('click', function(){
+      if(PRO_URL){ window.open(PRO_URL, '_blank', 'noopener'); }
+      else { toast(I18N[state.lang].toastProSoon); }
+    });
+    var langBtns = document.querySelectorAll('.lang-btn');
+    for(var i = 0; i < langBtns.length; i++){
+      (function(b){
+        b.addEventListener('click', function(){ setLang(b.dataset.lang); });
+      })(langBtns[i]);
+    }
+  }
+
+  function setLang(lang){
+    if(lang === state.lang) return;
+    state.lang = lang;
+    var btns = document.querySelectorAll('.lang-btn');
+    for(var i = 0; i < btns.length; i++){
+      btns[i].classList.toggle('active', btns[i].dataset.lang === lang);
+    }
+    applyI18n();
+    renderGoalChips();
+    renderChips();
+    renderProList();
+    render(true);
+    syncUrl();
+  }
+
+  // ───────────────────────── init ─────────────────────────
+  function init(){
+    var params = new URLSearchParams(location.search);
+    state.lang = params.get('lang') === 'en' ? 'en' : 'ko';
+    var hasParam = params.get('target') != null || params.get('conv') != null || params.get('perPost') != null ||
+      params.get('current') != null || params.get('n1') != null || params.get('p1') != null || params.get('preset') != null;
+    if(hasParam){
+      var presetKey = MIX_PRESETS.indexOf(params.get('preset')) !== -1 ? params.get('preset') : null;
+      state.preset = presetKey;
+      var pref = presetsOf()[presetKey || 'essay'];
+      $('target').value = params.get('target') != null ? trim(params.get('target')) : state.target;
+      $('conv').value = params.get('conv') != null ? trim(params.get('conv')) : state.conv;
+      $('perPost').value = params.get('perPost') != null ? trim(params.get('perPost')) : state.perPost;
+      $('current').value = params.get('current') != null ? trim(params.get('current')) : state.current;
+      for(var i = 0; i < 3; i++){
+        var idx = i + 1;
+        $('pName' + idx).value = params.get('n' + idx) != null ? trim(params.get('n' + idx)) : pref.items[i].name;
+        $('pPrice' + idx).value = params.get('p' + idx) != null ? trim(params.get('p' + idx)) : pref.items[i].price;
+        $('pShare' + idx).value = params.get('s' + idx) != null ? trim(params.get('s' + idx)) : pref.items[i].share;
+      }
+    } else {
+      var saved = loadState();
+      if(saved && (saved.target != null || (saved.items && saved.items[0] && saved.items[0].name))){
+        applySaved(saved);
+      } else {
+        state.preset = 'essay';
+        var p = presetsOf().essay;
+        $('target').value = state.target;
+        $('conv').value = state.conv;
+        $('perPost').value = state.perPost;
+        $('current').value = state.current;
+        for(var j = 0; j < 3; j++){
+          $('pName' + (j + 1)).value = p.items[j].name;
+          $('pPrice' + (j + 1)).value = p.items[j].price;
+          $('pShare' + (j + 1)).value = p.items[j].share;
+        }
+      }
+    }
+
+    var btns = document.querySelectorAll('.lang-btn');
+    for(var k = 0; k < btns.length; k++){
+      btns[k].classList.toggle('active', btns[k].dataset.lang === state.lang);
+    }
+    applyI18n();
+    renderGoalChips();
+    renderChips();
+    renderProList();
+    bindEvents();
+    render(true);
+  }
+
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+
+</script>
+</body>
+</html>
