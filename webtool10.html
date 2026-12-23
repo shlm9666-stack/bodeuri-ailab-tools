@@ -1786,8 +1786,8 @@ footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:cent
         fmtN(r.price) + (state.lang === 'en' ? '' : '원'),
         fmtRate(x.sharesPct[i]) + '%',
         fmtN(r.units) + (state.lang === 'en' ? '' : '건'),
-        fmtDec(r.units * 7 / DAYS, 1),
-        fmtDec(r.units / DAYS, 1),
+        fmtDec(r.units * 7 / DAYS, 1) + (state.lang === 'en' ? '' : '건'),
+        fmtDec(r.units / DAYS, 1) + (state.lang === 'en' ? '' : '건'),
         fmtN(r.rev) + (state.lang === 'en' ? '' : '원')
       ];
       for(var c = 0; c < cells.length; c++){
@@ -1805,8 +1805,8 @@ footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:cent
       fill(d.mixFootAvgTpl, { avg: fmtN(x.avg) }),
       d.mixFootShare,
       fmtN(x.units) + (state.lang === 'en' ? '' : '건'),
-      fmtDec(x.weeklyUnits, 1),
-      fmtDec(x.dailyUnits, 1),
+      fmtDec(x.weeklyUnits, 1) + (state.lang === 'en' ? '' : '건'),
+      fmtDec(x.dailyUnits, 1) + (state.lang === 'en' ? '' : '건'),
       fmtN(x.monthlyRev) + (state.lang === 'en' ? '' : '원')
     ];
     for(var f = 0; f < foot.length; f++){
