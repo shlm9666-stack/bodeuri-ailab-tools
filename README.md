@@ -13,5 +13,23 @@
 - 무료 웹툴 9호 (1인 부업 디지털 상품 런칭 타임라인 · 체크리스트 · 성과 회고): `webtool9.html` → https://shlm9666-stack.github.io/bodeuri-ailab-tools/webtool9.html
 - 무료 웹툴 10호 (1인 부업 월 1,000만 원 역산 시뮬레이터 · 상품 믹스 & 주간 목표 분해): `webtool10.html` → https://shlm9666-stack.github.io/bodeuri-ailab-tools/webtool10.html
 - 프로 웹툴 (이용 코드 잠금): `pro.html` → https://shlm9666-stack.github.io/bodeuri-ailab-tools/pro.html
+- 📚 보들이 위로 에세이 10권 모아보기: `ebooks.html` → https://shlm9666-stack.github.io/bodeuri-ailab-tools/ebooks.html
+
+## 📚 보들이 위로 에세이 10권 (크몽 판매중 · 각 10,000원)
+
+지친 하루 끝에 가만히 기대어 쉬어 갈 수 있는 104쪽 안팎의 위로 에세이 10권입니다. 한 권마다 인물 수채화 표지와 30편의 짧은 글이 들어 있어요. 모두 크몽에서 판매 중이며, 가격은 한 권에 10,000원입니다.
+
+| 권 | 제목 | 크몽 링크 |
+| --- | --- | --- |
+| 09권 | 조금 힘 빼고 살아도 괜찮아요 - 위로 에세이 | https://kmong.com/gig/941818 |
+| 10권 | 지금도 충분히 잘하고 있어요 - 위로/응원 에세이 | https://kmong.com/gig/941849 |
+| 11권 | 그냥 숨만 쉬어도 괜찮아요 - 위로 에세이 | https://kmong.com/gig/941902 |
+| 12권 | 애쓰지 않아도 괜찮아요 - 위로 에세이 | https://kmong.com/gig/941970 |
+| 13권 | 오늘 하루도 정말 고생 많았어요 - 위로 에세이 | https://kmong.com/gig/942065 |
+| 14권 | 당신의 하루가 늘 따뜻했으면 좋겠어요 - 위로 에세이 | https://kmong.com/gig/949384 |
+| 15권 | 걱정하지 말아요 모두 다 잘될 거예요 - 위로 에세이 | https://kmong.com/gig/949471 |
+| 16권 | 나는 늘 당신 편이에요 - 자존감 에세이 | https://kmong.com/gig/949513 |
+| 17권 | 그냥 하고 싶은 대로 막 살아도 괜찮아요 - 위로 에세이 | https://kmong.com/gig/949540 |
+| 18권 | 있는 그대로 너무 예쁜 당신에게 - 위로 에세이 | https://kmong.com/gig/949618 |
 
 문의·저작권: 보들이 AI 실험실. 이 저장소의 파일은 사전 허락 없이 재판매·재배포할 수 없습니다.

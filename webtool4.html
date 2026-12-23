@@ -225,6 +225,20 @@ footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:cent
 .foot-line{margin-top:4px}
 .foot-tag{margin-top:6px;font-family:var(--serif);font-size:13px;color:var(--ink);font-weight:700}
 
+/* ── ebook banner ── */
+.ebook-banner{max-width:960px;margin:26px auto 0;padding:0 20px}
+.ebook-banner-in{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:linear-gradient(135deg,#FFFDF9 0%,#FBF1E4 55%,#FCEBE2 100%);border:1.5px solid #EAD9C3;border-radius:22px;padding:16px 20px;box-shadow:0 8px 22px rgba(59,42,30,.05)}
+.ebook-banner .eb-ico{flex:0 0 auto;font-size:26px;line-height:1}
+.ebook-banner .eb-text{flex:1 1 240px;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ebook-banner .eb-text strong{font-family:var(--serif);font-size:16.5px;font-weight:900;letter-spacing:-.01em;color:var(--ink)}
+.ebook-banner .eb-text span{font-size:12.5px;color:var(--muted);line-height:1.55;word-break:keep-all}
+.ebook-banner .eb-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ebook-banner .eb-btn{display:inline-block;background:var(--teal);color:#fff;font-size:13px;font-weight:700;padding:10px 16px;border-radius:999px;text-decoration:none;white-space:nowrap;transition:.15s}
+.ebook-banner .eb-btn:hover{background:var(--teal-dark)}
+.ebook-banner .eb-link{font-size:12.5px;font-weight:700;color:var(--teal-dark);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.ebook-banner .eb-link:hover{color:var(--coral-dark)}
+@media(max-width:600px){.ebook-banner-in{padding:15px 16px}.ebook-banner .eb-actions{width:100%}.ebook-banner .eb-btn{width:100%;text-align:center}}
+
 /* ── toast ── */
 #toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);background:#3B2A1E;color:#FFF6E9;font-size:13.5px;font-weight:700;padding:11px 18px;border-radius:999px;box-shadow:0 12px 28px rgba(59,42,30,.3);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:99;max-width:calc(100vw - 32px);text-align:center}
 #toast.show{opacity:1;transform:translate(-50%,0)}
@@ -547,6 +561,20 @@ footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:cent
   </section>
 
 </main>
+
+<section class="ebook-banner" aria-label="보들이 위로 에세이 10권">
+  <div class="ebook-banner-in">
+    <span class="eb-ico" aria-hidden="true">📚</span>
+    <span class="eb-text">
+      <strong data-i18n="ebTitle">보들이 위로 에세이 10권</strong>
+      <span data-i18n="ebSub">크몽 판매중 · 각 10,000원 · 104쪽 위로 에세이</span>
+    </span>
+    <span class="eb-actions">
+      <a class="eb-btn" href="ebooks.html" data-i18n="ebBtn">10권 전체 보기 →</a>
+      <a class="eb-link" href="https://kmong.com/gig/941818" target="_blank" rel="noopener" data-i18n="ebLink">대표작 크몽에서 보기</a>
+    </span>
+  </div>
+</section>
 
 <footer>
   <div class="foot-credit" data-i18n="footerCredit">Powered by 보들이 AI 실험실 (@bodeuri_ailab-w8h)</div>
@@ -996,6 +1024,10 @@ footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:cent
       footerCredit: 'Powered by 보들이 AI 실험실 (@bodeuri_ailab-w8h)',
       footerLine: '0원부터 시작하는 보들이의 AI 실험실 · 무료 웹툴 4호',
       footerTag: '천천히, 오래 같이 가요.',
+      ebTitle: '보들이 위로 에세이 10권',
+      ebSub: '크몽 판매중 · 각 10,000원 · 104쪽 위로 에세이',
+      ebBtn: '10권 전체 보기 →',
+      ebLink: '대표작 크몽에서 보기',
       toastCopied: '카피를 복사했어요!',
       toastAllCopied: '전체 카피를 복사했어요!',
       toastShare: '공유 링크를 복사했어요!',
@@ -1166,6 +1198,10 @@ footer{max-width:960px;margin:26px auto 0;padding:22px 20px 42px;text-align:cent
       footerCredit: 'Powered by 보들이 AI 실험실 (@bodeuri_ailab-w8h)',
       footerLine: "Bodeuri's AI Lab, starting from ₩0 · Free Tool #4",
       footerTag: 'Slowly, together, for a long time.',
+      ebTitle: '10 Comfort Essays by Bodeuri',
+      ebSub: 'On sale on Kmong · ₩10,000 each · 104-page comfort essays',
+      ebBtn: 'See all 10 books →',
+      ebLink: 'View the first book on Kmong',
       toastCopied: 'Copy copied!',
       toastAllCopied: 'Copied the full copy pack!',
       toastShare: 'Share link copied!',
