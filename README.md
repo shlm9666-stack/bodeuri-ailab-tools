@@ -15,6 +15,7 @@
 - 무료 웹툴 11호 (1인 부업 상품·전자책 14일 런칭 체크리스트 · 전환율 점검기): `webtool11.html` → https://shlm9666-stack.github.io/bodeuri-ailab-tools/webtool11.html
 - 프로 웹툴 (이용 코드 잠금): `pro.html` → https://shlm9666-stack.github.io/bodeuri-ailab-tools/pro.html
 - 📚 보들이 위로 에세이 10권 모아보기: `ebooks.html` → https://shlm9666-stack.github.io/bodeuri-ailab-tools/ebooks.html
+- 🔗 보들이 링크모음 허브 (모바일 카드형): `links.html` → https://shlm9666-stack.github.io/bodeuri-ailab-tools/links.html
 
 ## 📚 보들이 위로 에세이 10권 (크몽 판매중 · 각 10,000원)
 
